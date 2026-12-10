@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Module & Experiment Layout.
 - **References**: `docs/assignments/Lab1.pdf`, `docs/DEFINE.md`, `docs/DESIGN.md`, `agents/rules/RESULTS_REPORTING.md`.
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-09T16:30:00+07:00
+- **Last Updated**: 2026-12-10T18:30:00+07:00
 
 ---
 
@@ -68,4 +68,5 @@
 - Tests: `labs/lab1_rl_foundations/tests/`
 - Configs: `labs/lab1_rl_foundations/configs/`
 - Notebooks (analysis/plots only): `labs/lab1_rl_foundations/notebooks/`
+- Docs: `labs/lab1_rl_foundations/docs/` (`phases/`, `progress/`, `experiments/`, `bugs/`)
 - Experiment outputs: `labs/lab1_rl_foundations/experiments/<experiment>/` (`runs/`, `results/`, `plots/`, `checkpoints/`)

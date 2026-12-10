@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Objectives; §2 Environments & Important Note; §3 Core Components & Ablations; §4 Required Analysis Questions; §5 Lab Layout.
 - **References**: `docs/assignments/Lab4.pdf`, `docs/DEFINE.md`, `docs/DESIGN.md`, `agents/rules/LOGGING_CHECKPOINT_RULES.md`.
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-09T16:30:00+07:00
+- **Last Updated**: 2026-12-10T18:30:00+07:00
 
 ---
 
@@ -62,4 +62,5 @@
 - Tests: `labs/lab4_dqn/tests/`
 - Configs: `labs/lab4_dqn/configs/`
 - Notebooks (analysis/plots only): `labs/lab4_dqn/notebooks/`
+- Docs: `labs/lab4_dqn/docs/` (`phases/`, `progress/`, `experiments/`, `bugs/`)
 - Experiment outputs: `labs/lab4_dqn/experiments/<experiment>/` (`runs/`, `results/`, `plots/`, `checkpoints/`)

@@ -6,7 +6,7 @@
 - **Team Members (7):** Vuong, Manh, Uyen, Tuan, Huy, Thanh, Nhat
 - **References**: `docs/DEFINE.md`, `docs/DESIGN.md`, `docs/assignments/`, `docs/AI-Human-logs/`, `agents/rules/`.
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-09T16:30:00+07:00
+- **Last Updated**: 2026-12-10T18:30:00+07:00
 
 ---
 
@@ -55,16 +55,14 @@ Reinforcement_Learning_Course/
 │   ├── DESIGN.md                  # Multi-Track architecture, APIs, milestones, risks
 │   ├── assignments/               # Original lab PDFs (Lab1.pdf .. Lab4.pdf)
 │   ├── AI-Human-logs/             # Per-member AI usage accountability logs (7 members)
-│   ├── bugs/                      # Debug intake & root-cause reports
-│   ├── phases/ & progress/        # Optional phase specs and live status trackers
+│   ├── references/                # Tool guides, API recipes, & Git/CI SOPs
 │   └── shared/                    # Agent setup SOP & handoff template
 ├── labs/                          # Multi-Track self-contained lab units
-│   ├── lab1_rl_foundations/       # src/, tests/, configs/, notebooks/, experiments/<exp>/
-│   ├── lab2_single_agent_rl/      # src/, tests/, configs/, notebooks/, experiments/<exp>/
-│   ├── lab3_value_based_rl/       # src/, tests/, configs/, notebooks/, experiments/<exp>/
-│   └── lab4_dqn/                  # src/, tests/, configs/, notebooks/, experiments/<exp>/
+│   ├── lab1_rl_foundations/       # src/, tests/, configs/, notebooks/, docs/, experiments/<exp>/
+│   ├── lab2_single_agent_rl/      # src/, tests/, configs/, notebooks/, docs/, experiments/<exp>/
+│   ├── lab3_value_based_rl/       # src/, tests/, configs/, notebooks/, docs/, experiments/<exp>/
+│   └── lab4_dqn/                  # src/, tests/, configs/, notebooks/, docs/, experiments/<exp>/
 ├── src/                           # Shared repository utilities (src/utils/)
-├── experiments/                   # Cross-lab benchmark outputs (example/ template)
 ├── requirements/                  # Dependency specs (base.txt includes gymnasium & torch)
 ├── pyproject.toml                 # Editable packaging discovering src* and labs*
 └── tests/                         # Global repository smoke tests (tests/test_smoke.py)
@@ -141,4 +139,4 @@ Every member documents AI tool usage, prompt goals, AI-generated components, hum
 ## 9. Limitations & Future Improvements
 
 - **Known Caveat:** Lab 4's assignment sheet mentions `BipedalWalker`, whose Gymnasium action space is continuous (`Box(4,)`) whereas vanilla DQN handles discrete actions; verify discrete action environments (`CartPole-v1`, `LunarLander-v3`) first and explicitly document any discretization or continuous-control extension.
-- **Future Improvements:** Add cross-lab shared plotting/benchmarking scripts under `src/eval/` once all 4 lab MVPs pass.
+- **Future Improvements:** Add cross-lab shared plotting/benchmarking helpers under [`src/utils/`](src/utils/README.md) once all 4 lab MVPs pass.

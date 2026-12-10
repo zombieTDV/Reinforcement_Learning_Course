@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Objectives; §2 Environment & Stack; §3 Exercises (3.1, 3.2, 3.3); §4 Key Analysis Questions; §5 Lab Layout.
 - **References**: `docs/assignments/Lab3.pdf`, `docs/DEFINE.md`, `docs/DESIGN.md`, `agents/rules/PYTORCH_FRAMEWORK_RULES.md`.
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-09T16:30:00+07:00
+- **Last Updated**: 2026-12-10T18:30:00+07:00
 
 ---
 
@@ -59,4 +59,5 @@
 - Tests: `labs/lab3_value_based_rl/tests/`
 - Configs: `labs/lab3_value_based_rl/configs/`
 - Notebooks (analysis/plots only): `labs/lab3_value_based_rl/notebooks/`
+- Docs: `labs/lab3_value_based_rl/docs/` (`phases/`, `progress/`, `experiments/`, `bugs/`)
 - Experiment outputs: `labs/lab3_value_based_rl/experiments/<experiment>/` (`runs/`, `results/`, `plots/`, `checkpoints/`)

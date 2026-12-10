@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Objectives; §2 Environment; §3 Exercises; §4 Analysis Questions; §5 Lab Layout.
 - **References**: `docs/assignments/Lab2.pdf`, `docs/DEFINE.md`, `docs/DESIGN.md`, `agents/rules/RESULTS_REPORTING.md`.
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-09T16:30:00+07:00
+- **Last Updated**: 2026-12-10T18:30:00+07:00
 
 ---
 
@@ -59,4 +59,5 @@
 - Tests: `labs/lab2_single_agent_rl/tests/`
 - Configs: `labs/lab2_single_agent_rl/configs/`
 - Notebooks (analysis/plots only): `labs/lab2_single_agent_rl/notebooks/`
+- Docs: `labs/lab2_single_agent_rl/docs/` (`phases/`, `progress/`, `experiments/`, `bugs/`)
 - Experiment outputs: `labs/lab2_single_agent_rl/experiments/<experiment>/` (`runs/`, `results/`, `plots/`, `checkpoints/`)

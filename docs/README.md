@@ -7,7 +7,7 @@
 | **Owner** | Research Team & AI Agent |
 | **Scope** | Global Research & Engineering Documentation |
 | **Created** | 2026-07-25T00:00:00+07:00 |
-| **Last Updated** | 2026-12-09T16:00:00+07:00 |
+| **Last Updated** | 2026-12-10T18:30:00+07:00 |
 | **Reference** | [agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md](../agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md), [agents/rules/MD_CONVENTION.md](../agents/rules/MD_CONVENTION.md) |
 
 ---
@@ -29,10 +29,6 @@ docs/
 ├── shared/                            # Universal agent setup and workflow SOPs
 │   ├── HOW_TO_SETUP_AI_AGENT.md       # Agent onboarding, prompting, debug, and MVP-first SOP
 │   └── HANDOFF_TEMPLATE.md            # Inter-agent task handoff specification
-├── phases/                            # Milestone & pipeline phase specifications (global/single-track)
-├── progress/                          # Active session status trackers (*_STATUS.md)
-├── experiments/                       # Comparative benchmarks & global experiment writeups
-├── bugs/                              # Debug intake & root-cause post-mortems
 ├── AI-Human-logs/                     # Per-contributor AI usage & modification accountability logs
 └── references/                        # Tool guides, API recipes, & Git/CI SOPs
     ├── GIT_AND_RELEASE_BEST_PRACTICES.md # Git commits, human approval gate, & releases
@@ -42,9 +38,8 @@ docs/
 
 ### Modular Track Documentation (For Multi-Lab / Multi-Feature Projects)
 
-- When a project is partitioned into distinct tracks, features, or labs (such as `labs/lab1_rl_foundations/` through `labs/lab4_dqn/`):
-- Unit-specific experiment notes, hypotheses, and local phase specs are **colocated** within that unit's folder (e.g., `<unit>/docs/` or namespaced in `docs/experiments/<unit>/`).
-- Cross-cutting benchmarks, system-wide roadmaps, and universal SOPs remain in the global `/docs` root.
+- All lab-specific phase specs, status trackers, experiment writeups, and bug reports are **colocated** inside each lab track under `labs/<lab>/docs/` (`phases/`, `progress/`, `experiments/`, `bugs/`).
+- Universal SOPs, course-wide specs (`DEFINE.md`, `DESIGN.md`), assignments, references, and per-member AI logs remain in the global `/docs` root.
 - All unit-scoped documents MUST be indexed in [docs/DESIGN.md](DESIGN.md) so they remain discoverable from the repository root.
 
 ---

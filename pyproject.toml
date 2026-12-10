@@ -14,7 +14,7 @@ where = ["."]
 include = ["src*", "labs*"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "labs"]
 python_files = ["test_*.py"]
 pythonpath = ["."]
 addopts = "-q"
@@ -25,21 +25,10 @@ markers = [
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-# Frozen one-shot experiment scripts carry legacy lint debt; they are excluded
-# from strict maintained architecture lint checks.
-extend-exclude = [
-    "src/experiments/exp_*.py",
-    "src/experiments/plot_*.py",
-]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "B"]
 ignore = ["E501"]
-
-[tool.ruff.lint.per-file-ignores]
-# CLI scripts bootstrap sys.path before importing src.* modules (E402)
-"src/training/*.py" = ["E402"]
-"src/experiments/*.py" = ["E402"]
 
 [tool.mypy]
 python_version = "3.12"

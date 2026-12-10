@@ -19,11 +19,7 @@ def test_src_packages_importable():
     import labs.lab2_single_agent_rl  # noqa: F401
     import labs.lab3_value_based_rl  # noqa: F401
     import labs.lab4_dqn  # noqa: F401
-    import src.data  # noqa: F401
-    import src.eval  # noqa: F401
-    import src.experiments  # noqa: F401
-    import src.models  # noqa: F401
-    import src.training  # noqa: F401
+    import src  # noqa: F401
     import src.utils  # noqa: F401
 
 
@@ -31,28 +27,34 @@ def test_core_directories_exist():
     for rel in (
         "agents/rules",
         "agents/templates",
-        "configs",
-        "data/raw",
-        "data/processed",
-        "data/external",
         "docs/assignments",
         "docs/AI-Human-logs",
+        "docs/references",
+        "docs/shared",
+        "labs",
+        "requirements",
+        "src/utils",
+        "tests",
+    ):
+        assert (PROJECT_ROOT / rel).is_dir(), f"missing directory: {rel}"
+
+    removed_archetype_a_dirs = (
+        "notebooks",
+        "experiments",
+        "configs",
+        "data",
         "docs/phases",
         "docs/progress",
         "docs/experiments",
         "docs/bugs",
-        "docs/references",
-        "docs/shared",
-        "notebooks",
-        "experiments/example/runs",
-        "experiments/example/results",
-        "experiments/example/plots",
-        "experiments/example/checkpoints",
-        "labs",
-        "requirements",
-        "tests",
-    ):
-        assert (PROJECT_ROOT / rel).is_dir(), f"missing directory: {rel}"
+        "src/data",
+        "src/models",
+        "src/training",
+        "src/eval",
+        "src/experiments",
+    )
+    for rel in removed_archetype_a_dirs:
+        assert not (PROJECT_ROOT / rel).exists(), f"stale Archetype A directory must not exist: {rel}"
 
 
 def test_multi_track_labs_layout():
@@ -64,6 +66,10 @@ def test_multi_track_labs_layout():
             "tests",
             "configs",
             "notebooks",
+            "docs/phases",
+            "docs/progress",
+            "docs/experiments",
+            "docs/bugs",
             "experiments/example/runs",
             "experiments/example/results",
             "experiments/example/plots",

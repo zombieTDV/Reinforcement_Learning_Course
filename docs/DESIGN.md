@@ -7,7 +7,7 @@
 | **Owner** | RL Team (Vuong, Manh, Uyen, Tuan, Huy, Thanh, Nhat) |
 | **Scope** | Global Course Repository (Archetype B: Multi-Track) |
 | **Created** | 2026-12-09T16:30:00+07:00 |
-| **Last Updated** | 2026-12-09T16:30:00+07:00 |
+| **Last Updated** | 2026-12-10T18:30:00+07:00 |
 | **Reference** | [docs/DEFINE.md](DEFINE.md), [docs/README.md](README.md), [agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md](../agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md) |
 
 ---
@@ -33,7 +33,7 @@ flowchart TB
     ROOT -->|"shared logging, seeding, rules"| L4
 ```
 
-- **Isolation Rule:** Each lab (`labs/lab*`) owns its own `src/`, `tests/`, `configs/`, `notebooks/`, and `experiments/<experiment>/`. Lab tracks never import internal modules from other lab tracks directly; any truly shared utility (seeding, plotting style, episode logger) lives in root `src/utils/`.
+- **Isolation Rule:** Each lab (`labs/lab*`) owns its own `src/`, `tests/`, `configs/`, `notebooks/`, `docs/`, and `experiments/<experiment>/`. Lab tracks never import internal modules from other lab tracks directly; any truly shared utility (seeding, plotting style, episode logger) lives in root `src/utils/`.
 
 ---
 
@@ -60,6 +60,11 @@ flowchart TB
   ├── tests/                     # Unit & smoke tests for this lab
   ├── configs/                   # YAML hyperparameter configs
   ├── notebooks/                 # Analysis & report plotting notebooks ONLY
+  ├── docs/                      # Lab-scoped phase specs, trackers, experiments, & bugs
+  │   ├── phases/
+  │   ├── progress/
+  │   ├── experiments/
+  │   └── bugs/
   └── experiments/
       └── <experiment>/          # Isolated per-experiment artifacts (see example/)
           ├── checkpoints/
@@ -94,7 +99,7 @@ Target clean, self-contained interfaces per lab:
 
 ## 6. Milestones & Phase Roadmap (MVP First)
 
-Track detailed specs in `docs/phases/` and live progress in `docs/progress/` as needed:
+Track detailed specs in `labs/<lab>/docs/phases/` and live progress in `labs/<lab>/docs/progress/` as needed:
 
 | Milestone | Lab Track | MVP Deliverable | Full / Ablation Deliverable | Status |
 | :--- | :--- | :--- | :--- | :--- |
