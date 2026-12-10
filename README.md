@@ -6,7 +6,7 @@
 - **Team Members (7):** Vuong, Manh, Uyen, Tuan, Huy, Thanh, Nhat
 - **References**: `docs/DEFINE.md`, `docs/DESIGN.md`, `docs/assignments/`, `docs/AI-Human-logs/`, `agents/rules/`.
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-10T18:30:00+07:00
+- **Last Updated**: 2026-12-10T23:32:00+07:00
 
 ---
 
@@ -108,8 +108,8 @@ python -c "import src, labs; print('Multi-track imports verified!')"
 ## 6. Example Input / Output
 
 ```bash
-# Example (once Lab 1 runner is implemented):
 python -m labs.lab1_rl_foundations.src.run_random --env CartPole-v1 --episodes 100 --seed 42
+python -m labs.lab1_rl_foundations.src.run_study
 ```
 - **Output Artifacts:** Run logs & JSONL history in `labs/lab1_rl_foundations/experiments/<exp>/runs/`, 5W1H summary JSON in `results/`, and reward curve PNG in `plots/`.
 
@@ -121,7 +121,7 @@ Populate as each lab milestone completes per [agents/rules/RESULTS_REPORTING.md]
 
 | Lab Track | Environment | Algorithm / Baseline | Key Metric | Artifact Path |
 | :--- | :--- | :--- | :---: | :--- |
-| Lab 1 | `CartPole-v1` / `MountainCar-v0` | Random vs. VI / PI | `TBD` | `labs/lab1_rl_foundations/experiments/` |
+| Lab 1 | `CartPole-v1` / `MountainCar-v0` | Random vs. VI / PI | [CartPole return, convergence, and model fit](labs/lab1_rl_foundations/docs/ANALYSIS_ANSWERS.md) | [Study results](labs/lab1_rl_foundations/experiments/lab1_foundations/results/README.md) |
 | Lab 2 | `FrozenLake-v1` (`is_slippery=True`) | Q-Learning vs. SARSA | `TBD` | `labs/lab2_single_agent_rl/experiments/` |
 | Lab 3 | `CartPole-v1` | TD(0) / n-step / Q-Net | `TBD` | `labs/lab3_value_based_rl/experiments/` |
 | Lab 4 | `CartPole-v1` / `LunarLander-v3` | DQN + Ablations | `TBD` | `labs/lab4_dqn/experiments/` |

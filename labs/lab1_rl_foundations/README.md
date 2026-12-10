@@ -3,10 +3,10 @@
 - **Motivation/Background**: Build foundational intuition for the Agent–Environment loop, Markov Decision Processes (MDPs), state discretization, empirical transition/reward estimation, and Dynamic Programming on continuous/discrete Gymnasium tasks.
 - **Purpose**: Track specification, implementation map, exercises, and analysis questions for Lab 1 ([docs/assignments/Lab1.pdf](../../docs/assignments/Lab1.pdf)).
 - **Overview Pipeline**: Env Inspection (`CartPole-v1`, `MountainCar-v0`) → Random Agent (`>= 100` episodes) → CartPole MDP + State Discretization (`10^4` bins) → Empirical Model-Based MDP ($\hat{P}, \hat{R}$) → Value Iteration & Policy Iteration vs. Random Agent.
-- **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Module & Experiment Layout.
-- **References**: `docs/assignments/Lab1.pdf`, `docs/DEFINE.md`, `docs/DESIGN.md`, `agents/rules/RESULTS_REPORTING.md`.
+- **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Module & Experiment Layout; §6 Reproduction.
+- **References**: [Assignment](../../docs/assignments/Lab1.pdf), [definition](../../docs/DEFINE.md), [design](../../docs/DESIGN.md), [reporting rules](../../agents/rules/RESULTS_REPORTING.md).
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-10T18:30:00+07:00
+- **Last Updated**: 2026-12-10T23:32:00+07:00
 
 ---
 
@@ -23,10 +23,10 @@
 
 ## 2. Environments & Libraries
 
-- **Libraries:** `gymnasium`, `numpy`, `matplotlib`
+- **Libraries:** Gymnasium, NumPy and Matplotlib for the experiments, PyYAML for configuration and PyTorch for portable checkpoints.
 - **Environments:**
-  - `CartPole-v1` (4-D continuous state: cart position, cart velocity, pole angle, pole angular velocity; discrete action space `{0, 1}`; reward `+1` per non-terminal step)
-  - `MountainCar-v0` (2-D continuous state; discrete action space `{0, 1, 2}`; negative step reward until goal)
+  - [CartPole-v1](https://gymnasium.farama.org/environments/classic_control/cart_pole/) has a four-dimensional continuous state, two discrete actions and a reward of `+1` per step, including the terminal step.
+  - [MountainCar-v0](https://gymnasium.farama.org/environments/classic_control/mountain_car/) has a two-dimensional continuous state, three discrete actions and a reward of `-1` per step, including the terminal step.
 
 ---
 
@@ -64,9 +64,22 @@
 
 ## 5. Lab Layout
 
-- Code: `labs/lab1_rl_foundations/src/`
-- Tests: `labs/lab1_rl_foundations/tests/`
-- Configs: `labs/lab1_rl_foundations/configs/`
-- Notebooks (analysis/plots only): `labs/lab1_rl_foundations/notebooks/`
-- Docs: `labs/lab1_rl_foundations/docs/` (`phases/`, `progress/`, `experiments/`, `bugs/`)
-- Experiment outputs: `labs/lab1_rl_foundations/experiments/<experiment>/` (`runs/`, `results/`, `plots/`, `checkpoints/`)
+- [Code](src/), [tests](tests/), [configuration](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
+- [Report and answers](docs/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md) and [results index](experiments/lab1_foundations/results/README.md).
+
+## 6. Implementation & Reproduction
+
+Run from the repository root in Python 3.11 or 3.12 after following [SETUP](../../SETUP.md).
+
+```powershell
+python -m labs.lab1_rl_foundations.src.env_inspection
+python -m labs.lab1_rl_foundations.src.run_random --env MountainCar-v0 --episodes 100 --seed 42
+python -m labs.lab1_rl_foundations.src.run_lab1
+python -m labs.lab1_rl_foundations.src.run_study
+python -m pytest tests labs/lab1_rl_foundations/tests -m "not gpu"
+ruff check src labs tests
+```
+
+The [single run CLI](src/run_lab1.py) reads the default [YAML](configs/config_lab1.yaml) and accepts overrides such as `--seed 123` and `--bins 12`. Add `--resume` with the same settings, or pass an explicit run directory, to continue from the last completed stage. `--force-resume` replays later stages from the checkpoint with the lowest observed Bellman residual. Each stage is seeded from the run config. The algorithms have no optimizer state.
+
+The [study CLI](src/run_study.py) runs 33 cases and exports stable CSV, JSON and PNG files. Add `--resume` to reuse finished cases and continue interrupted ones. Add `--output-root <folder>` for custom experiments. The [results index](experiments/lab1_foundations/results/README.md) describes the artifacts and the CPU evaluation protocol.

@@ -7,7 +7,7 @@
 | **Owner** | RL Course Team (7 Members) |
 | **Scope** | Per-Contributor AI Accountability |
 | **Created** | 2026-12-09T16:00:00+07:00 |
-| **Last Updated** | 2026-12-09T16:30:00+07:00 |
+| **Last Updated** | 2026-12-10T23:32:00+07:00 |
 | **Reference** | [agents/templates/AI_USAGE_LOG_TEMPLATE.md](../../agents/templates/AI_USAGE_LOG_TEMPLATE.md), [agents/rules/AGENT_AI.md](../../agents/rules/AGENT_AI.md) |
 
 ---
@@ -26,6 +26,6 @@
 | Manh | [`manh.md`](manh.md) | `[TBD — Lab / Module]` | Active |
 | Uyen | [`uyen.md`](uyen.md) | `[TBD — Lab / Module]` | Active |
 | Tuan | [`tuan.md`](tuan.md) | `[TBD — Lab / Module]` | Active |
-| Huy | [`huy.md`](huy.md) | `[TBD — Lab / Module]` | Active |
-| Thanh | [`thanh.md`](thanh.md) | `[TBD — Lab / Module]` | Active |
-| Nhat | [`nhat.md`](nhat.md) | `[TBD — Lab / Module]` | Active |
+| Huy | [`huy.md`](huy.md) | [Lab 1](../../labs/lab1_rl_foundations/README.md) | Active |
+| Thanh | [`thanh.md`](thanh.md) | [Lab 1](../../labs/lab1_rl_foundations/README.md) | Active |
+| Nhat | [`nhat.md`](nhat.md) | [Lab 1](../../labs/lab1_rl_foundations/README.md) | Active |

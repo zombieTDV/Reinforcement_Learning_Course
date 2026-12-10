@@ -1,4 +1,4 @@
-﻿# AI Usage Log — `Thanh`
+# AI Usage Log — `Thanh`
 
 - **Motivation/Background**: Transparent documentation of AI collaboration ensures academic/engineering integrity, traceability of design decisions, and clear accountability for every contributor.
 - **Purpose**: Record the AI tools, prompt goals, AI-generated components, human modifications, and validation methods for a single contributor.
@@ -6,38 +6,30 @@
 - **Detailed Plan**: §1 Contributor Summary; §2 AI Usage & Contribution Matrix; §3 Per-Task Log; §4 Validation Evidence.
 - **References**: `docs/AI-Human-logs/README.md`, `agents/rules/AGENT_AI.md`, `agents/rules/MD_CONVENTION.md`.
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-09T16:30:00+07:00
+- **Last Updated**: 2026-12-10T23:32:00+07:00
 
 ---
 
 ## 1. Contributor Summary
 
 - **Contributor / Student Name:** `Thanh`
-- **Assigned Scope / Modules:** `<e.g., docs/DEFINE.md, src/data/, tests/>`
-- **Tools Used:** `<e.g., Antigravity CLI, Claude / Gemini / GPT, GitHub Copilot, VS Code>`
-- **Main Purpose of AI Usage:** `<e.g., boilerplate scaffolding, debugging tracebacks, writing unit tests, doc review>`
-- **Student Contribution:** `<What you designed, decided, implemented, debugged, and owned yourself>`
+- **Assigned Scope / Modules:** [Lab 1](../../labs/lab1_rl_foundations/README.md)
+- **Tools Used:** OpenAI Codex (GPT-6.2)
+- **Main Purpose of AI Usage:** Triển khai, chạy thí nghiệm, kiểm tra và viết báo cáo Lab 1
+- **Student Contribution:** `Thành viên bổ sung phần việc cá nhân sau khi đối chiếu báo cáo.`
 
 ---
 
 ## 2. AI Usage & Contribution Record
 
-Fill out one row (or duplicate the structured block below) for each significant task/component:
+Bản ghi dưới đây mô tả phần hỗ trợ chung của Codex trong phiên hoàn thiện Lab 1.
 
 | # | Tools Used | Main Purpose | Student Contribution | Important AI-Generated Component | Prompt Purpose | Student Modification | Validation Method |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `<Tool / Model>` | `<Task goal>` | `<Design, logic, decisions>` | [`<file path>`](...) | `<Context + scope + criteria asked>` | `<What you fixed/rewrote/refactored>` | `<pytest / script output / manual check>` |
+| 1 | OpenAI Codex (GPT-6.2) | Hoàn thiện Lab 1 theo đề và quy ước repo | Người yêu cầu cung cấp đề, repo, thư mục đích và danh sách nhóm. Phần đóng góp riêng đang chờ thành viên xác nhận. | [CLI Lab 1](../../labs/lab1_rl_foundations/src/run_lab1.py), [thí nghiệm](../../labs/lab1_rl_foundations/src/run_study.py), [báo cáo](../../labs/lab1_rl_foundations/docs/ANALYSIS_ANSWERS.md) | Hoàn thiện Lab 1 từ khảo sát môi trường đến phân tích VI/PI | Chưa có sửa đổi cá nhân được xác nhận trong phiên này | Codex chạy Ruff, pytest, thử ngắt/khôi phục, kiểm tra 33 run và tệp tổng hợp. [Trạng thái](../../labs/lab1_rl_foundations/docs/progress/LAB1_STATUS.md) |
 
 ---
 
-## 3. Detailed Component Notes (Optional for Major Modules)
+## 3. Kiểm chứng và xác nhận cá nhân
 
-### Component 1: `<Component / File Name>`
-- **Tools Used:** `<Tool + Model>`
-- **Main Purpose:** `<Why AI was invoked here>`
-- **Student Contribution:** `<Specs written in DEFINE/DESIGN, architectural choices, edge cases identified>`
-- **Important AI-Generated Components:** [`src/...`](...)
-- **Prompt Purpose:** `<What the prompt specified (Context + Small Scope + Eval Criteria)>`
-- **Student Modifications:** `<Bugs fixed, unnecessary abstractions removed, edge cases added>`
-- **Validation Methods:** `<Exact test commands run and verified results>`
-
+Xem [lệnh và bằng chứng xác minh](../../labs/lab1_rl_foundations/docs/progress/LAB1_STATUS.md). Thành viên bổ sung phần tự triển khai, phần chỉnh sửa sau khi nhận kết quả và kiểm tra đã tự thực hiện.

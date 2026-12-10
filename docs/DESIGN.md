@@ -7,7 +7,7 @@
 | **Owner** | RL Team (Vuong, Manh, Uyen, Tuan, Huy, Thanh, Nhat) |
 | **Scope** | Global Course Repository (Archetype B: Multi-Track) |
 | **Created** | 2026-12-09T16:30:00+07:00 |
-| **Last Updated** | 2026-12-10T18:30:00+07:00 |
+| **Last Updated** | 2026-12-10T23:32:00+07:00 |
 | **Reference** | [docs/DEFINE.md](DEFINE.md), [docs/README.md](README.md), [agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md](../agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md) |
 
 ---
@@ -103,7 +103,7 @@ Track detailed specs in `labs/<lab>/docs/phases/` and live progress in `labs/<la
 
 | Milestone | Lab Track | MVP Deliverable | Full / Ablation Deliverable | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| Milestone 1 | [Lab 1](../../labs/lab1_rl_foundations/README.md) | Env inspection + Random Agent (`>=100` eps) + 10-bin CartPole VI/PI | Bin resolution trade-off, sample budget, VI vs. PI benchmarks + all answers | Ready to Start |
+| Milestone 1 | [Lab 1](../labs/lab1_rl_foundations/README.md) | Env inspection + Random Agent (`>=100` eps) + 10-bin CartPole VI/PI | Bin resolution trade-off, sample budget, VI vs. PI benchmarks + all answers | [Completed](../labs/lab1_rl_foundations/docs/progress/LAB1_STATUS.md) |
 | Milestone 2 | [Lab 2](../../labs/lab2_single_agent_rl/README.md) | `FrozenLake-v1` Q-Learning & SARSA scripts + combined curve | `is_slippery=True` safety test + $\epsilon$-decay sweeps + all 5 answers | Ready to Start |
 | Milestone 3 | [Lab 3](../../labs/lab3_value_based_rl/README.md) | `TD(0)` vs. MC + `n-step` (`n=1,3,5`) + basic MLP `Q_\theta` | Hyperparameter plots + all §3.1/3.2/3.3 analysis answers | Ready to Start |
 | Milestone 4 | [Lab 4](../../labs/lab4_dqn/README.md) | PyTorch DQN (`Replay` + `Target Net`) solving `CartPole-v1` | Replay/Target ablations, `lr`/`decay`/`batch` sweeps, `LunarLander-v3` | Ready to Start |

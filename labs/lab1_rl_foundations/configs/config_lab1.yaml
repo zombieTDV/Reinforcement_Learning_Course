@@ -1,0 +1,12 @@
+seed: 42
+baseline_episodes: 100
+evaluation_episodes: 100
+model_collection_episodes: 2000
+model_validation_episodes: 100
+bins_per_dimension: 10
+gamma: 0.99
+tolerance: 0.00001
+max_vi_sweeps: 2000
+max_pi_iterations: 100
+max_policy_evaluation_sweeps: 2000
+moving_average_window: 10
