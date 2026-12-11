@@ -7,7 +7,7 @@
 | **Owner** | RL Course Team (7 Members) |
 | **Scope** | Per-Contributor AI Accountability |
 | **Created** | 2026-12-09T16:00:00+07:00 |
-| **Last Updated** | 2026-12-10T23:32:00+07:00 |
+| **Last Updated** | 2026-12-11T08:00:00+07:00 |
 | **Reference** | [agents/templates/AI_USAGE_LOG_TEMPLATE.md](../../agents/templates/AI_USAGE_LOG_TEMPLATE.md), [agents/rules/AGENT_AI.md](../../agents/rules/AGENT_AI.md) |
 
 ---
@@ -16,7 +16,7 @@
 
 - **One File Per Contributor:** Every member maintains their own file under `docs/AI-Human-logs/<name>.md`.
 - **Template:** Instantiated from [agents/templates/AI_USAGE_LOG_TEMPLATE.md](../../agents/templates/AI_USAGE_LOG_TEMPLATE.md).
-- **Required Fields:** Tools used, main purpose, student contribution, important AI-generated components, prompt purpose, student modifications, and validation methods.
+- **Required Fields:** Tools used, main purpose, student contribution, important AI-generated components, prompt purpose, prompt excerpt / key instructions, student modifications, and validation methods.
 
 ## Contributor Logs (7 Members)
 
