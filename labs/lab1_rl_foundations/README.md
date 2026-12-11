@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Module & Experiment Layout; §6 Reproduction.
 - **References**: [Assignment](../../docs/assignments/Lab1.pdf), [definition](../../docs/DEFINE.md), [design](../../docs/DESIGN.md), [reporting rules](../../agents/rules/RESULTS_REPORTING.md).
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-10T23:32:00+07:00
+- **Last Updated**: 2026-12-11T15:39:00+07:00
 
 ---
 
@@ -65,7 +65,7 @@
 ## 5. Lab Layout
 
 - [Code](src/), [tests](tests/), [configuration](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
-- [Report and answers](docs/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md) and [results index](experiments/lab1_foundations/results/README.md).
+- [Phase 1 presentation report](docs/PHASE1_REPORT.md), [full report and answers](docs/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md) and [results index](experiments/lab1_foundations/results/README.md).
 
 ## 6. Implementation & Reproduction
 
@@ -73,7 +73,7 @@ Run from the repository root in Python 3.11 or 3.12 after following [SETUP](../.
 
 ```powershell
 python -m labs.lab1_rl_foundations.src.env_inspection
-python -m labs.lab1_rl_foundations.src.run_random --env MountainCar-v0 --episodes 100 --seed 42
+python -m labs.lab1_rl_foundations.src.run_random --env both --episodes 100 --seed 42
 python -m labs.lab1_rl_foundations.src.run_lab1
 python -m labs.lab1_rl_foundations.src.run_study
 python -m pytest tests labs/lab1_rl_foundations/tests -m "not gpu"
