@@ -6,7 +6,7 @@
 - **Team Members (7):** Vuong, Manh, Uyen, Tuan, Huy, Thanh, Nhat
 - **References**: `docs/DEFINE.md`, `docs/DESIGN.md`, `docs/assignments/`, `docs/AI-Human-logs/`, `agents/rules/`.
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-10T23:32:00+07:00
+- **Last Updated**: 2026-12-12T13:50:09+07:00
 
 ---
 
@@ -132,7 +132,7 @@ Populate as each lab milestone completes per [agents/rules/RESULTS_REPORTING.md]
 
 Every member documents AI tool usage, prompt goals, AI-generated components, human edits, and validation under [`docs/AI-Human-logs/`](docs/AI-Human-logs/README.md):
 
-- [Vuong](docs/AI-Human-logs/vuong.md) · [Manh](docs/AI-Human-logs/manh.md) · [Uyen](docs/AI-Human-logs/uyen.md) · [Tuan](docs/AI-Human-logs/tuan.md) · [Huy](docs/AI-Human-logs/huy.md) · [Thanh](docs/AI-Human-logs/thanh.md) · [Nhat](docs/AI-Human-logs/nhat.md)
+- [Vuong](docs/AI-Human-logs/vuong.md) · [Manh](docs/AI-Human-logs/manh.md) · [Uyen](docs/AI-Human-logs/uyen.md) · [Tuan](docs/AI-Human-logs/tuan.md) · [Thanh](docs/AI-Human-logs/thanh.md)
 
 ---
 
