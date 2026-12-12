@@ -50,10 +50,11 @@ def _save(fig, path):
     plt.close(fig)
 
 
-def plot_baseline(rows, window, title, path):
+def plot_baseline(rows, window, title, path, *, seed_count=1):
     rewards = [row["reward"] for row in rows]
     fig, ax = plt.subplots(figsize=(8, 3.4), layout="constrained")
-    ax.plot(range(1, len(rewards) + 1), rewards, alpha=0.35, label="Episode return")
+    label = "Episode return" if seed_count == 1 else f"Episode mean across {seed_count} seeds"
+    ax.plot(range(1, len(rewards) + 1), rewards, alpha=0.35, label=label)
     x, y = moving_average(rewards, window)
     ax.plot(x, y, color=COLORS["cartpole_random"], label=f"Moving average (up to {window})")
     ax.set(title=f"{title} · Random baseline", xlabel="Episode", ylabel="Return")

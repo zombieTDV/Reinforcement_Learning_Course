@@ -1,0 +1,176 @@
+{
+  "5W1H": {
+    "what": "Uniform random episodic return and end conditions",
+    "why": "Measure the baseline and compare both halves of the run",
+    "when": "2026-12-13T02:46:50+07:00",
+    "where": "Gymnasium classic control on CPU",
+    "who": "Lab 1 team with Codex assistance, for course evaluation",
+    "how": "100 episodes per environment and base seed [42, 1042, 2042]. Reset seed = base seed + zero-based episode index. Action RNG uses the base seed. Plot averages the return at each episode index across seeds and smooths over up to 10 episodes."
+  },
+  "runtime": {
+    "python": "3.12.13",
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "seeds": [
+    42,
+    1042,
+    2042
+  ],
+  "results_by_seed": {
+    "CartPole-v1": {
+      "42": {
+        "episodes": 100,
+        "mean_reward": 25.22,
+        "std_reward": 14.115650888287085,
+        "median_reward": 21.0,
+        "p10_reward": 11.0,
+        "min_reward": 9.0,
+        "max_reward": 87.0,
+        "first_half_mean": 27.32,
+        "second_half_mean": 23.12,
+        "terminated_episodes": 100,
+        "truncated_episodes": 0
+      },
+      "1042": {
+        "episodes": 100,
+        "mean_reward": 22.17,
+        "std_reward": 10.902343784709782,
+        "median_reward": 19.0,
+        "p10_reward": 12.0,
+        "min_reward": 8.0,
+        "max_reward": 61.0,
+        "first_half_mean": 19.9,
+        "second_half_mean": 24.44,
+        "terminated_episodes": 100,
+        "truncated_episodes": 0
+      },
+      "2042": {
+        "episodes": 100,
+        "mean_reward": 20.31,
+        "std_reward": 10.93589959719821,
+        "median_reward": 17.0,
+        "p10_reward": 11.9,
+        "min_reward": 10.0,
+        "max_reward": 83.0,
+        "first_half_mean": 20.78,
+        "second_half_mean": 19.84,
+        "terminated_episodes": 100,
+        "truncated_episodes": 0
+      }
+    },
+    "MountainCar-v0": {
+      "42": {
+        "episodes": 100,
+        "mean_reward": -200.0,
+        "std_reward": 0.0,
+        "median_reward": -200.0,
+        "p10_reward": -200.0,
+        "min_reward": -200.0,
+        "max_reward": -200.0,
+        "first_half_mean": -200.0,
+        "second_half_mean": -200.0,
+        "terminated_episodes": 0,
+        "truncated_episodes": 100
+      },
+      "1042": {
+        "episodes": 100,
+        "mean_reward": -200.0,
+        "std_reward": 0.0,
+        "median_reward": -200.0,
+        "p10_reward": -200.0,
+        "min_reward": -200.0,
+        "max_reward": -200.0,
+        "first_half_mean": -200.0,
+        "second_half_mean": -200.0,
+        "terminated_episodes": 0,
+        "truncated_episodes": 100
+      },
+      "2042": {
+        "episodes": 100,
+        "mean_reward": -200.0,
+        "std_reward": 0.0,
+        "median_reward": -200.0,
+        "p10_reward": -200.0,
+        "min_reward": -200.0,
+        "max_reward": -200.0,
+        "first_half_mean": -200.0,
+        "second_half_mean": -200.0,
+        "terminated_episodes": 0,
+        "truncated_episodes": 100
+      }
+    }
+  },
+  "environments": {
+    "CartPole-v1": {
+      "environment": "CartPole-v1",
+      "observation_space": "Box([-4.8               -inf -0.41887903        -inf], [4.8               inf 0.41887903        inf], (4,), float32)",
+      "observation_dimensions": 4,
+      "state_type": "continuous",
+      "observation_coordinates": [
+        "cart position",
+        "cart velocity",
+        "pole angle",
+        "pole angular velocity"
+      ],
+      "action_space": "Discrete(2)",
+      "action_type": "discrete",
+      "actions": [
+        "push left",
+        "push right"
+      ],
+      "reward": "+1 per step, including the failure step",
+      "terminated": "|cart position| > 2.4 or |pole angle| > 12 degrees",
+      "truncated": "TimeLimit at 500 steps"
+    },
+    "MountainCar-v0": {
+      "environment": "MountainCar-v0",
+      "observation_space": "Box([-1.2  -0.07], [0.6  0.07], (2,), float32)",
+      "observation_dimensions": 2,
+      "state_type": "continuous",
+      "observation_coordinates": [
+        "car position",
+        "car velocity"
+      ],
+      "action_space": "Discrete(3)",
+      "action_type": "discrete",
+      "actions": [
+        "accelerate left",
+        "coast",
+        "accelerate right"
+      ],
+      "reward": "-1 per step, including the step that reaches the goal",
+      "terminated": "position >= 0.5 and velocity >= 0",
+      "truncated": "TimeLimit at 200 steps"
+    }
+  },
+  "results": {
+    "CartPole-v1": {
+      "episodes": 300,
+      "mean_reward": 22.566666666666666,
+      "std_reward": 12.247403352910727,
+      "median_reward": 19.0,
+      "p10_reward": 11.900000000000002,
+      "min_reward": 8.0,
+      "max_reward": 87.0,
+      "first_half_mean": 22.666666666666668,
+      "second_half_mean": 22.46666666666667,
+      "terminated_episodes": 300,
+      "truncated_episodes": 0
+    },
+    "MountainCar-v0": {
+      "episodes": 300,
+      "mean_reward": -200.0,
+      "std_reward": 0.0,
+      "median_reward": -200.0,
+      "p10_reward": -200.0,
+      "min_reward": -200.0,
+      "max_reward": -200.0,
+      "first_half_mean": -200.0,
+      "second_half_mean": -200.0,
+      "terminated_episodes": 0,
+      "truncated_episodes": 300
+    }
+  }
+}

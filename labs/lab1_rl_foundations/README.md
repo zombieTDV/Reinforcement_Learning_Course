@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Module & Experiment Layout; §6 Reproduction.
 - **References**: [Assignment](../../docs/assignments/Lab1.pdf), [definition](../../docs/DEFINE.md), [design](../../docs/DESIGN.md), [reporting rules](../../agents/rules/RESULTS_REPORTING.md).
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-11T15:39:00+07:00
+- **Last Updated**: 2026-12-13T02:47:00+07:00
 
 ---
 
@@ -69,7 +69,17 @@
 
 ## 6. Implementation & Reproduction
 
-Run from the repository root in Python 3.11 or 3.12 after following [SETUP](../../SETUP.md).
+For Phase 1 only, open PowerShell at the repo root. If a virtual environment is needed, install the three dependencies at the versions used in the report.
+
+```powershell
+uv venv --python 3.12 .venv
+uv pip install --python .\.venv\Scripts\python.exe gymnasium==1.4.0 numpy==2.5.5 matplotlib==3.11.2
+& '.\.venv\Scripts\python.exe' -m labs.lab1_rl_foundations.src.run_random --env both --episodes 100 --seeds 42 1042 2042
+```
+
+If `.venv` already has the Phase 1 dependencies, run the last line. The command prints the summary path and saves episode logs, an example step trace for each environment, and reward curves in the run directory. Use `--seed 42` to reproduce the original single seed baseline.
+
+For the full lab, run from the repository root in Python 3.11 or 3.12 after following [SETUP](../../SETUP.md).
 
 ```powershell
 python -m labs.lab1_rl_foundations.src.env_inspection
