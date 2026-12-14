@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Module & Experiment Layout; §6 Reproduction.
 - **References**: [Assignment](../../docs/assignments/Lab1.pdf), [definition](../../docs/DEFINE.md), [design](../../docs/DESIGN.md), [reporting rules](../../agents/rules/RESULTS_REPORTING.md).
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-13T02:47:00+07:00
+- **Last Updated**: 2026-12-13T21:43:10+07:00
 
 ---
 
@@ -65,7 +65,7 @@
 ## 5. Lab Layout
 
 - [Code](src/), [tests](tests/), [configuration](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
-- [Phase 1 presentation report](docs/PHASE1_REPORT.md), [full report and answers](docs/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md) and [results index](experiments/lab1_foundations/results/README.md).
+- [Phase 1 presentation report](docs/PHASE1_REPORT.md), [Phase 2 presentation report](docs/PHASE2_REPORT.md), [full report and answers](docs/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md) and [results index](experiments/lab1_foundations/results/README.md).
 
 ## 6. Implementation & Reproduction
 
