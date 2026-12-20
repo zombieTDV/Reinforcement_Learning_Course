@@ -3,10 +3,10 @@
 - **Motivation/Background**: Transition from model-based DP to model-free Temporal Difference (TD) tabular control, contrasting off-policy Q-Learning and on-policy SARSA under stochastic transitions (`FrozenLake-v1`).
 - **Purpose**: Track specification, exercises, and analysis questions for Lab 2 ([docs/assignments/Lab2.pdf](../../docs/assignments/Lab2.pdf)).
 - **Overview Pipeline**: `FrozenLake-v1` (4×4 & 8×8, `is_slippery=True`) → Off-policy Q-Learning → On-policy SARSA → ε-decay sensitivity & safety comparison.
-- **Detailed Plan**: §1 Objectives; §2 Environment; §3 Exercises; §4 Analysis Questions; §5 Lab Layout.
+- **Detailed Plan**: §1 Objectives; §2 Environment; §3 Exercises; §4 Analysis Questions; §5 Lab Layout; §6 How to Run; §7 Code Map & Reading Order.
 - **References**: `docs/assignments/Lab2.pdf`, `docs/DEFINE.md`, `docs/DESIGN.md`, `agents/rules/RESULTS_REPORTING.md`.
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-10T18:30:00+07:00
+- **Last Updated**: 2026-12-20T21:00:00+07:00
 
 ---
 
@@ -61,3 +61,51 @@
 - Notebooks (analysis/plots only): `labs/lab2_single_agent_rl/notebooks/`
 - Docs: `labs/lab2_single_agent_rl/docs/` (`phases/`, `progress/`, `experiments/`, `bugs/`)
 - Experiment outputs: `labs/lab2_single_agent_rl/experiments/<experiment>/` (`runs/`, `results/`, `plots/`, `checkpoints/`)
+
+---
+
+## 6. How to Run
+
+Run from the repository root (Python ≥ 3.9, `gymnasium`, `numpy`, `matplotlib`, `pytest`):
+
+```bash
+# Smoke run (~30 s): fewer episodes, 2 seeds
+python -m labs.lab2_single_agent_rl.src.run_lab2 --quick
+
+# Full run (a few minutes on CPU): 5 seeds, EXP 1–4
+python -m labs.lab2_single_agent_rl.src.run_lab2
+
+# Full run + FrozenLake 8x8 (EXP 5, ~15 min on CPU)
+python -m labs.lab2_single_agent_rl.src.run_lab2 --with-8x8
+
+# Unit tests
+python -m pytest labs/lab2_single_agent_rl/tests -q
+```
+
+Each run writes a new timestamped folder `experiments/lab2_td_control/runs/<YYYYMMDD_HHMMSS>_<name>/` containing `plots/*.png`, `results/summary.json`, and `results/q_tables.npz`.
+
+| Experiment | Assignment item | Plot |
+|---|---|---|
+| EXP 1 | Bài 1: Q-learning, Q-table convergence, rising win rate, learned path | `exp1_q_learning.png` |
+| EXP 2 | Bài 2: Q-learning vs SARSA on the same figure, `is_slippery` False/True | `exp2_qlearning_vs_sarsa.png`, `exp2_policies_slippery.png` |
+| EXP 3 | Bài 2: varying ε decay | `exp3_epsilon_decay.png` |
+| EXP 4 | Bài 2 / Câu 4: why SARSA is "safer" (CliffWalking, same setting as the figure in the assignment) | `exp4_cliffwalking_safety.png` |
+| EXP 5 | Optional: FrozenLake 8x8 | `exp5_frozenlake_8x8.png` |
+
+Answers to the analysis questions: [docs/LAB2_ANSWERS.md](docs/LAB2_ANSWERS.md).
+
+---
+
+## 7. Code Map & Reading Order
+
+Read the files in this order. Each one is short and only depends on files above it:
+
+1. [src/common.py](src/common.py): environment factories, `TrainConfig` (hyperparameters), `TrainingResult` (what training returns), `is_fall()`.
+2. [src/exploration.py](src/exploration.py): `greedy_action` (random tie-breaking), `epsilon_greedy_action`, `decay_epsilon`.
+3. [src/evaluation.py](src/evaluation.py): greedy-policy evaluation (win rate) and greedy path extraction.
+4. [src/q_learning.py](src/q_learning.py): **Bài 1**, `q_learning_update` + `train_q_learning`.
+5. [src/sarsa.py](src/sarsa.py): **Bài 2**, `sarsa_update` + `train_sarsa`. Same structure as Q-learning; the 3 differences are tagged `[KHÁC 1..3]`.
+6. [src/value_iteration.py](src/value_iteration.py): exact V* (reference only, used to prove the Q-table converged).
+7. [src/plotting.py](src/plotting.py): plotting helpers.
+8. [src/run_lab2.py](src/run_lab2.py): runs EXP 1–5 and saves plots and results.
+9. [tests/test_td_agents.py](tests/test_td_agents.py): unit tests for every piece above.

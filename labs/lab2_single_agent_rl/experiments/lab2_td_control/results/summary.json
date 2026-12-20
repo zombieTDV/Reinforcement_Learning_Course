@@ -1,0 +1,534 @@
+{
+  "run_dir": "/Users/quangmanh/Project/Reinforcement_Learning_Course/labs/lab2_single_agent_rl/experiments/lab2_td_control/runs/20261220_202827_lab2_seeds5",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "configs": {
+    "frozenlake_4x4": {
+      "episodes": 20000,
+      "alpha": 0.1,
+      "gamma": 0.99,
+      "epsilon_start": 1.0,
+      "epsilon_min": 0.01,
+      "epsilon_decay": 0.9995,
+      "eval_every": 500,
+      "eval_episodes": 200,
+      "seed": 0
+    },
+    "cliffwalking": {
+      "episodes": 500,
+      "alpha": 0.5,
+      "gamma": 1.0,
+      "epsilon_start": 0.1,
+      "epsilon_min": 0.1,
+      "epsilon_decay": 1.0,
+      "eval_every": 50,
+      "eval_episodes": 1,
+      "seed": 0
+    },
+    "frozenlake_8x8": {
+      "episodes": 100000,
+      "alpha": 0.1,
+      "gamma": 0.99,
+      "epsilon_start": 1.0,
+      "epsilon_min": 0.01,
+      "epsilon_decay": 0.99995,
+      "eval_every": 2500,
+      "eval_episodes": 200,
+      "seed": 0
+    }
+  },
+  "exp1": {
+    "V*_is_slippery=False": [
+      0.951,
+      0.9606,
+      0.9703,
+      0.9606,
+      0.9606,
+      0.0,
+      0.9801,
+      0.0,
+      0.9703,
+      0.9801,
+      0.99,
+      0.0,
+      0.0,
+      0.99,
+      1.0,
+      0.0
+    ],
+    "greedy_path_not_slippery": [
+      0,
+      1,
+      2,
+      6,
+      10,
+      14,
+      15
+    ],
+    "V*_is_slippery=True": [
+      0.542,
+      0.4988,
+      0.4707,
+      0.4569,
+      0.5585,
+      0.0,
+      0.3583,
+      0.0,
+      0.5918,
+      0.6431,
+      0.6152,
+      0.0,
+      0.0,
+      0.7417,
+      0.8628,
+      0.0
+    ]
+  },
+  "exp2": {
+    "is_slippery=False": {
+      "Q-learning": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 1.0,
+        "final_greedy_win_rate_std": 0.0,
+        "final_greedy_win_rate_per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "final_greedy_mean_length": 6.0,
+        "train_success_last_1000": 0.9907999999999999,
+        "train_mean_reward_last_100": 0.994,
+        "train_total_falls_mean": 2380.0,
+        "final_epsilon": 0.01,
+        "final_value_error_mean": 0.0014396256780384808
+      },
+      "SARSA": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 1.0,
+        "final_greedy_win_rate_std": 0.0,
+        "final_greedy_win_rate_per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "final_greedy_mean_length": 6.0,
+        "train_success_last_1000": 0.9884000000000001,
+        "train_mean_reward_last_100": 0.992,
+        "train_total_falls_mean": 2389.2,
+        "final_epsilon": 0.01,
+        "final_value_error_mean": 0.037895994261228326
+      }
+    },
+    "is_slippery=True": {
+      "Q-learning": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 0.7512000000000001,
+        "final_greedy_win_rate_std": 0.0014696938456699082,
+        "final_greedy_win_rate_per_seed": [
+          0.753,
+          0.75,
+          0.75,
+          0.753,
+          0.75
+        ],
+        "final_greedy_mean_length": 45.5524,
+        "train_success_last_1000": 0.6794,
+        "train_mean_reward_last_100": 0.62,
+        "train_total_falls_mean": 7851.8,
+        "final_epsilon": 0.01,
+        "final_value_error_mean": 0.022381469539334987
+      },
+      "SARSA": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 0.7518,
+        "final_greedy_win_rate_std": 0.0014696938456699082,
+        "final_greedy_win_rate_per_seed": [
+          0.753,
+          0.753,
+          0.75,
+          0.753,
+          0.75
+        ],
+        "final_greedy_mean_length": 45.7316,
+        "train_success_last_1000": 0.6776,
+        "train_mean_reward_last_100": 0.6980000000000001,
+        "train_total_falls_mean": 8169.2,
+        "final_epsilon": 0.01,
+        "final_value_error_mean": 0.03375041243914835
+      }
+    }
+  },
+  "exp3": {
+    "decay=0.99": {
+      "Q-learning": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 0.7266,
+        "final_greedy_win_rate_std": 0.025326665789242746,
+        "final_greedy_win_rate_per_seed": [
+          0.676,
+          0.74,
+          0.737,
+          0.74,
+          0.74
+        ],
+        "final_greedy_mean_length": 42.472,
+        "train_success_last_1000": 0.6758000000000001,
+        "train_mean_reward_last_100": 0.6980000000000001,
+        "train_total_falls_mean": 8286.2,
+        "final_epsilon": 0.01,
+        "final_value_error_mean": 0.042454885623540384
+      },
+      "SARSA": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 0.7310000000000001,
+        "final_greedy_win_rate_std": 0.00622896460095898,
+        "final_greedy_win_rate_per_seed": [
+          0.734,
+          0.737,
+          0.737,
+          0.724,
+          0.723
+        ],
+        "final_greedy_mean_length": 42.47860000000001,
+        "train_success_last_1000": 0.6594,
+        "train_mean_reward_last_100": 0.666,
+        "train_total_falls_mean": 8724.6,
+        "final_epsilon": 0.01,
+        "final_value_error_mean": 0.06179947251743532
+      }
+    },
+    "decay=0.999": {
+      "Q-learning": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 0.7446000000000002,
+        "final_greedy_win_rate_std": 0.005713142742834285,
+        "final_greedy_win_rate_per_seed": [
+          0.753,
+          0.75,
+          0.74,
+          0.74,
+          0.74
+        ],
+        "final_greedy_mean_length": 43.725,
+        "train_success_last_1000": 0.6811999999999999,
+        "train_mean_reward_last_100": 0.688,
+        "train_total_falls_mean": 6635.4,
+        "final_epsilon": 0.01,
+        "final_value_error_mean": 0.03788509838827784
+      },
+      "SARSA": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 0.7086,
+        "final_greedy_win_rate_std": 0.08730773161639237,
+        "final_greedy_win_rate_per_seed": [
+          0.753,
+          0.534,
+          0.753,
+          0.753,
+          0.75
+        ],
+        "final_greedy_mean_length": 49.2774,
+        "train_success_last_1000": 0.6886,
+        "train_mean_reward_last_100": 0.694,
+        "train_total_falls_mean": 6699.8,
+        "final_epsilon": 0.01,
+        "final_value_error_mean": 0.03354963281412372
+      }
+    },
+    "decay=0.9995": {
+      "Q-learning": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 0.7512000000000001,
+        "final_greedy_win_rate_std": 0.0014696938456699082,
+        "final_greedy_win_rate_per_seed": [
+          0.753,
+          0.75,
+          0.75,
+          0.753,
+          0.75
+        ],
+        "final_greedy_mean_length": 45.5524,
+        "train_success_last_1000": 0.6794,
+        "train_mean_reward_last_100": 0.62,
+        "train_total_falls_mean": 7851.8,
+        "final_epsilon": 0.01,
+        "final_value_error_mean": 0.022381469539334987
+      },
+      "SARSA": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 0.7518,
+        "final_greedy_win_rate_std": 0.0014696938456699082,
+        "final_greedy_win_rate_per_seed": [
+          0.753,
+          0.753,
+          0.75,
+          0.753,
+          0.75
+        ],
+        "final_greedy_mean_length": 45.7316,
+        "train_success_last_1000": 0.6776,
+        "train_mean_reward_last_100": 0.6980000000000001,
+        "train_total_falls_mean": 8169.2,
+        "final_epsilon": 0.01,
+        "final_value_error_mean": 0.03375041243914835
+      }
+    },
+    "decay=0.9999": {
+      "Q-learning": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 0.7518,
+        "final_greedy_win_rate_std": 0.0014696938456699082,
+        "final_greedy_win_rate_per_seed": [
+          0.75,
+          0.753,
+          0.753,
+          0.75,
+          0.753
+        ],
+        "final_greedy_mean_length": 45.73160000000001,
+        "train_success_last_1000": 0.3076,
+        "train_mean_reward_last_100": 0.34800000000000003,
+        "train_total_falls_mean": 17337.2,
+        "final_epsilon": 0.13533528301106,
+        "final_value_error_mean": 0.02415295601607657
+      },
+      "SARSA": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 0.6859999999999999,
+        "final_greedy_win_rate_std": 0.10500857107874575,
+        "final_greedy_win_rate_per_seed": [
+          0.737,
+          0.737,
+          0.74,
+          0.74,
+          0.476
+        ],
+        "final_greedy_mean_length": 40.349599999999995,
+        "train_success_last_1000": 0.2856,
+        "train_mean_reward_last_100": 0.328,
+        "train_total_falls_mean": 17601.0,
+        "final_epsilon": 0.13533528301106,
+        "final_value_error_mean": 0.16036889532801304
+      }
+    }
+  },
+  "exp4": {
+    "CliffWalking": {
+      "Q-learning": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 1.0,
+        "final_greedy_win_rate_std": 0.0,
+        "final_greedy_win_rate_per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "final_greedy_mean_length": 13.0,
+        "train_success_last_1000": 0.0,
+        "train_mean_reward_last_100": -45.146,
+        "train_total_falls_mean": 174.4,
+        "final_epsilon": 0.1
+      },
+      "SARSA": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_greedy_win_rate_mean": 0.8,
+        "final_greedy_win_rate_std": 0.4,
+        "final_greedy_win_rate_per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "final_greedy_mean_length": 114.4,
+        "train_success_last_1000": 0.0,
+        "train_mean_reward_last_100": -32.838,
+        "train_total_falls_mean": 51.4,
+        "final_epsilon": 0.1
+      }
+    },
+    "paths": {
+      "greedy_path_Q-learning": [
+        36,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        47
+      ],
+      "greedy_path_SARSA": [
+        36,
+        24,
+        12,
+        13,
+        14,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        22,
+        23,
+        35,
+        47
+      ]
+    }
+  },
+  "exp5": {
+    "Q-learning": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "final_greedy_win_rate_mean": 0.8382,
+      "final_greedy_win_rate_std": 0.0666375269649167,
+      "final_greedy_win_rate_per_seed": [
+        0.868,
+        0.872,
+        0.871,
+        0.875,
+        0.705
+      ],
+      "final_greedy_mean_length": 87.8612,
+      "train_success_last_1000": 0.8068,
+      "train_mean_reward_last_100": 0.7820000000000001,
+      "train_total_falls_mean": 49836.0,
+      "final_epsilon": 0.01,
+      "final_value_error_mean": 0.02071645379409346
+    },
+    "SARSA": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "final_greedy_win_rate_mean": 0.8196,
+      "final_greedy_win_rate_std": 0.03929681920970194,
+      "final_greedy_win_rate_per_seed": [
+        0.857,
+        0.845,
+        0.748,
+        0.84,
+        0.808
+      ],
+      "final_greedy_mean_length": 84.3998,
+      "train_success_last_1000": 0.8093999999999999,
+      "train_mean_reward_last_100": 0.774,
+      "train_total_falls_mean": 48838.0,
+      "final_epsilon": 0.01,
+      "final_value_error_mean": 0.043806237766071246
+    }
+  }
+}
