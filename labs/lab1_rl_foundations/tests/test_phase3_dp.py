@@ -10,6 +10,7 @@ import re
 import numpy as np
 import pytest
 
+from labs.lab1_rl_foundations.src.config import CSR_CONFIG_PATH, load_csr_config
 from labs.lab1_rl_foundations.src.model_audit import (
     CARTPOLE_AUDIT_BOUNDS,
     StateDiscretizer,
@@ -241,6 +242,11 @@ def test_lab1_reports_links_and_phase3_metric_parity() -> None:
         LAB_ROOT / "docs" / "FINAL_REPORT.md",
         LAB_ROOT / "docs" / "INPUT_OUTPUT.md",
         LAB_ROOT / "docs" / "LAB1_KNOWLEDGE.md",
+        LAB_ROOT / "docs" / "RL_QA_NOTES.md",
+        LAB_ROOT / "docs" / "questions" / "README.md",
+        LAB_ROOT / "docs" / "questions" / "PHASE1_QUESTIONS.md",
+        LAB_ROOT / "docs" / "questions" / "PHASE2_QUESTIONS.md",
+        LAB_ROOT / "docs" / "questions" / "PHASE3_QUESTIONS.md",
         LAB_ROOT / "docs" / "progress" / "LAB1_STATUS.md",
         LAB_ROOT / "experiments" / "random_baseline" / "results" / "README.md",
         LAB_ROOT / "experiments" / "phase2_model_audit" / "results" / "README.md",
@@ -285,3 +291,49 @@ def test_lab1_reports_links_and_phase3_metric_parity() -> None:
     ]
     for snippet in expected_snippets:
         assert snippet in p3_text, f"Expected measured value {snippet!r} missing from PHASE3_REPORT.md"
+
+
+def test_csr_yaml_config_matches_final_report_artifacts_and_cli() -> None:
+    """Verify configs/config_lab1_csr.yaml stays 100% synced with published Phase 1-3 CSR artifacts."""
+    from labs.lab1_rl_foundations.src import (
+        phase1_random_baseline,
+        run_phase2_audit,
+        run_phase3_dp,
+    )
+
+    cfg = load_csr_config(CSR_CONFIG_PATH)
+    p1_summary = json.loads(
+        (LAB_ROOT / "experiments/random_baseline/results/phase1_summary.json").read_text(encoding="utf-8")
+    )
+    p2_meta = json.loads(
+        (LAB_ROOT / "experiments/phase2_model_audit/results/cartpole_500k.meta.json").read_text(encoding="utf-8")
+    )
+    p3_m10 = json.loads(
+        (LAB_ROOT / "experiments/phase3_dp/results/nb_10/metrics.json").read_text(encoding="utf-8")
+    )
+
+    # Parity with published artifacts (FINAL_REPORT.html)
+    assert cfg["seed"] == p1_summary["seed"] == p2_meta["seed"] == p3_m10["params"]["seed"] == 42
+    assert cfg["phase1"]["episodes"] == p1_summary["episodes"] == 200
+    assert cfg["phase1"]["moving_average_window"] == p1_summary["window"] == 20
+    assert cfg["phase2"]["sampling"] == p2_meta["sampling"] == "uniform"
+    assert cfg["phase2"]["n_samples"] == p2_meta["n_samples"] == 500_000
+    assert cfg["phase2"]["bins"] == (4, 6, 8, 10, 14, 18)
+    for (lo, hi), (exp_lo, exp_hi) in zip(cfg["phase2"]["bounds"], CARTPOLE_AUDIT_BOUNDS, strict=True):
+        assert lo == pytest.approx(exp_lo, abs=1e-12)
+        assert hi == pytest.approx(exp_hi, abs=1e-12)
+    assert cfg["phase3"]["bins"] == (10, 14)
+    assert cfg["phase3"]["gamma"] == pytest.approx(p3_m10["params"]["gamma"])
+    assert cfg["phase3"]["eps"] == pytest.approx(p3_m10["params"]["eps"])
+    assert cfg["phase3"]["eps_eval"] == pytest.approx(p3_m10["params"]["eps_eval"])
+    assert cfg["phase3"]["eval_episodes"] == p3_m10["params"]["eval_episodes"] == 100
+
+    # Parity with CLI default loading and explicit CLI override
+    a1 = phase1_random_baseline.parse_args([])
+    assert (a1.episodes, a1.seed, a1.window) == (200, 42, 20)
+    a2 = run_phase2_audit.parse_args([])
+    assert a2.sampling == "uniform" and a2.n_samples == 500_000 and a2.bins == [4, 6, 8, 10, 14, 18]
+    a2_override = run_phase2_audit.parse_args(["--sampling", "rollout", "--bins", "10"])
+    assert a2_override.sampling == "rollout" and a2_override.bins == [10]
+    a3 = run_phase3_dp.parse_args([])
+    assert a3.bins == [10, 14] and a3.gamma == pytest.approx(0.99) and a3.eps == pytest.approx(1e-6)
