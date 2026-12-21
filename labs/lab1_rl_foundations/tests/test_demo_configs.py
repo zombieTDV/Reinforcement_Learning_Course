@@ -6,9 +6,17 @@ import math
 import os
 
 from labs.lab1_rl_foundations.src.demo import (
+    basic_gym_pipeline,
     demo_cartpole_hud_config_terminate as cp_demo,
     demo_mountain_car_hud_config_terminate as mc_demo,
 )
+
+
+def test_basic_gym_pipeline_runs_headless(capsys):
+    basic_gym_pipeline.main(env_id="CartPole-v1", render_mode=None)
+    captured = capsys.readouterr().out
+    assert "Observation space:" in captured
+    assert "Kết thúc sau" in captured
 
 
 def test_cartpole_demo_presets_and_overrides():
