@@ -2,11 +2,11 @@
 
 - **Motivation/Background**: Build foundational intuition for the Agent–Environment loop, Markov Decision Processes (MDPs), state discretization, empirical transition/reward estimation, and Dynamic Programming on continuous/discrete Gymnasium tasks.
 - **Purpose**: Track specification, implementation map, exercises, and analysis questions for Lab 1 ([docs/assignments/Lab1.pdf](../../docs/assignments/Lab1.pdf)).
-- **Overview Pipeline**: Env Inspection (`CartPole-v1`, `MountainCar-v0`) → Random Agent (`>= 100` episodes) → CartPole MDP + State Discretization (`10^4` bins) → Empirical Model-Based MDP ($\hat{P}, \hat{R}$) → Value Iteration & Policy Iteration vs. Random Agent.
-- **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Module & Experiment Layout; §6 Reproduction.
-- **References**: [Assignment](../../docs/assignments/Lab1.pdf), [definition](../../docs/DEFINE.md), [design](../../docs/DESIGN.md), [reporting rules](../../agents/rules/RESULTS_REPORTING.md).
+- **Overview Pipeline**: Env Inspection (`CartPole-v1`, `MountainCar-v0`) → Random Agent (`200` episodes, `seed=42`) → CartPole MDP + State Discretization (`NB^4 + TERM`) + Model-Based MDP Estimation (`500,000` samples, no DP/VI) → Value Iteration & Policy Iteration vs. Random Agent (Phase 3 Study).
+- **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Lab Layout; §6 Implementation & Reproduction.
+- **References**: [Assignment](../../docs/assignments/Lab1.pdf), [requirements](docs/REQUIREMENT.md), [Q&A](docs/QUESTIONS.md), [definition](../../docs/DEFINE.md), [design](../../docs/DESIGN.md), [audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md), [reporting rules](../../agents/rules/RESULTS_REPORTING.md).
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-13T21:43:10+07:00
+- **Last Updated**: 2026-12-21T10:50:00+07:00
 
 ---
 
@@ -16,14 +16,14 @@
 - Work with **Gymnasium** environments (`CartPole-v1`, `MountainCar-v0`).
 - Analyze **State – Action – Reward – Episode** dynamics.
 - Implement a **Random Agent** baseline and plot its learning curve.
-- Model CartPole as an **MDP** and discretize its continuous 4D state space into bins (`10^4 = 10,000` states).
-- Estimate an empirical model ($\hat{P}(s' \mid s, a)$, $\hat{R}(s, a)$) from transitions and apply **Dynamic Programming** (**Value Iteration** & **Policy Iteration**).
+- Model CartPole as an **MDP** and discretize its continuous 4D state space into bins (`NB^4` states + absorbing `TERM`, e.g., `10^4 = 10,000` states).
+- Estimate an empirical model ($\hat{P}(s' \mid s, a)$, $\hat{R}(s, a)$) from transitions, audit sample coverage & rollout accuracy without DP, and apply **Dynamic Programming** (**Value Iteration** & **Policy Iteration**).
 
 ---
 
 ## 2. Environments & Libraries
 
-- **Libraries:** Gymnasium, NumPy and Matplotlib for the experiments, PyYAML for configuration and PyTorch for portable checkpoints.
+- **Libraries:** Gymnasium, NumPy, SciPy (CSR sparse matrices, KS & Wasserstein-1 statistics), and Matplotlib for experiments; PyYAML for configuration and PyTorch for portable Phase 3 checkpoints.
 - **Environments:**
   - [CartPole-v1](https://gymnasium.farama.org/environments/classic_control/cart_pole/) has a four-dimensional continuous state, two discrete actions and a reward of `+1` per step, including the terminal step.
   - [MountainCar-v0](https://gymnasium.farama.org/environments/classic_control/mountain_car/) has a two-dimensional continuous state, three discrete actions and a reward of `-1` per step, including the terminal step.
@@ -32,19 +32,15 @@
 
 ## 3. Practical Exercises
 
-1. **Setup & Environment Inspection (`CartPole-v1`, `MountainCar-v0`):**
-   - Print `observation_space`, `action_space`, `reward`, and episode termination/truncation conditions (`terminated`, `truncated`).
-2. **Random Agent & RL Loop (both environments):**
-   - Implement a Random Agent and run `>= 100` episodes on each environment.
-   - Plot learning curves (episode reward & moving average per episode).
-3. **MDP & Dynamic Programming for CartPole:**
-   - **Formulate MDP:** define $S, A, R$, and terminal condition.
-   - **State Discretization:** bin each of the 4 state dimensions (e.g., `10` bins per dimension $\rightarrow 10^4 = 10,000$ discrete states) and map continuous observations to a discrete state index.
-   - **Model-Based MDP Estimation:** collect transitions $(s, a, r, s')$ and estimate:
-     - $\hat{P}(s' \mid s, a) = \text{count}(s, a, s') / \text{count}(s, a)$
-     - $\hat{R}(s, a)$
-   - **Dynamic Programming:** implement **Value Iteration** ($V_{k+1}(s) = \max_a \sum_{s'} \hat{P}(s' \mid s, a)[\hat{R}(s, a) + \gamma V_k(s')]$) and **Policy Iteration** (Policy Evaluation + Policy Improvement).
-   - **Evaluate & Compare:** compare DP policy vs. Random Agent on mean reward, convergence speed, and stability.
+1. **Phase 1 — Setup, Environment Inspection & Random Agent (`CartPole-v1`, `MountainCar-v0`):**
+   - Inspect `observation_space`, `action_space`, `reward`, and termination/truncation conditions (`terminated`, `truncated`).
+   - Run a Random Agent for `200` episodes (`seed=42`, `window=20`) on each environment and plot learning curves.
+2. **Phase 2 — CartPole MDP, State Discretization & Model-Based MDP Audit (No DP/VI):**
+   - **Formulate MDP:** define $S, A, P, R, \gamma$ and absorbing terminal state `TERM = NB^4`.
+   - **State Discretization:** bin each of the 4 state dimensions across `NB ∈ {4, 6, 8, 10, 14, 18}` and build the discrete state index table (`0 .. NB^4 - 1` + `TERM`).
+   - **Model-Based MDP Estimation:** collect `500,000` transitions $(s, a, r, s', \text{terminated})$ and estimate CSR $\hat{P}(s' \mid s, a) = \text{count}(s, a, s') / \text{count}(s, a)$ and $\hat{R}(s, a)$; audit Q1 (Coverage vs $\lambda$) and Q2 (10k pure model rollouts vs 10k real episodes).
+3. **Phase 3 — Dynamic Programming & Control Evaluation:**
+   - Implement **Value Iteration** and **Policy Iteration** and compare DP policies vs. Random Agent on mean reward, convergence speed, and stability.
 
 ---
 
@@ -53,7 +49,7 @@
 1. **Environment Inspection:** Observation dimensionality? Continuous vs. discrete state/action spaces? Reward calculation? Episode termination conditions?
 2. **Random Agent:** What is the mean reward? Is there any upward trend? Does a random agent converge? Why is a learned policy necessary?
 3. **MDP & Discretization:** Why is CartPole not a finite MDP and why can't DP be applied directly? What happens as the number of bins increases (accuracy vs. compute cost trade-off)?
-4. **Empirical Model Estimation:** How many samples are needed for a good estimate? How accurate is the estimated transition/reward model?
+4. **Empirical Model Estimation:** What is a sample? How many samples are needed for a good estimate? How accurate is the estimated transition/reward model?
 5. **DP Comparison & Algorithm Nature:**
    - Which converges faster and which costs more compute: Value Iteration or Policy Iteration?
    - Does DP require an environment model and why must transition probabilities be estimated first?
@@ -64,32 +60,38 @@
 
 ## 5. Lab Layout
 
-- [Code](src/), [tests](tests/), [configuration](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
-- [Phase 1 presentation report](docs/PHASE1_REPORT.md), [Phase 2 presentation report](docs/PHASE2_REPORT.md), [full report and answers](docs/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md) and [results index](experiments/lab1_foundations/results/README.md).
+- [Code](src/), [tests](tests/), [walkthrough notebook](notebooks/01_lab1_foundations_walkthrough.ipynb), [Phase 3 study config](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
+- Reports: [Requirements](docs/REQUIREMENT.md), [Phase 1 report](docs/PHASE1_REPORT.md), [Phase 2 report](docs/PHASE2_REPORT.md), [Phase 3 CSR DP report](docs/PHASE3_REPORT.md), [Q&A](docs/QUESTIONS.md), [Standalone HTML report](docs/FINAL_REPORT.html), [Phase 3 3-seed study answers](docs/ANALYSIS_ANSWERS.md), [3-phase final report](docs/FINAL_REPORT.md), [status](docs/progress/LAB1_STATUS.md), and [formal Phase 1–2 audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
+- Result indices: [Phase 1 results & demo media index](experiments/random_baseline/results/README.md), [Phase 2 model audit results index](experiments/phase2_model_audit/results/README.md), [Phase 3 CSR DP results index](experiments/phase3_dp/results/README.md), and [Phase 3 study results index](experiments/lab1_foundations/results/README.md).
+
+---
 
 ## 6. Implementation & Reproduction
 
-For Phase 1 only, open PowerShell at the repo root. If a virtual environment is needed, install the three dependencies at the versions used in the report.
+Run all commands from the repository root after following [SETUP](../../SETUP.md):
 
 ```powershell
-uv venv --python 3.12 .venv
-uv pip install --python .\.venv\Scripts\python.exe gymnasium==1.4.0 numpy==2.5.5 matplotlib==3.11.2
-& '.\.venv\Scripts\python.exe' -m labs.lab1_rl_foundations.src.run_random --env both --episodes 100 --seeds 42 1042 2042
-```
+# Phase 1: Environment inspection + 200-episode Random Agent baseline (seed=42, window=20)
+python -m labs.lab1_rl_foundations.src.phase1_random_baseline --env both --episodes 200 --seed 42 --window 20
+# Interactive Pygame HUD demos (local desktop):
+python -m labs.lab1_rl_foundations.src.demo_cartpole_hud
+python -m labs.lab1_rl_foundations.src.demo_mountaincar_hud
 
-If `.venv` already has the Phase 1 dependencies, run the last line. The command prints the summary path and saves episode logs, an example step trace for each environment, and reward curves in the run directory. Use `--seed 42` to reproduce the original single seed baseline.
+# Phase 2: 500k uniform Model-Based MDP audit across 6 NB grids & 5 sample budgets (no DP/VI)
+python -m labs.lab1_rl_foundations.src.run_phase2_audit --sampling uniform --seed 42
 
-For the full lab, run from the repository root in Python 3.11 or 3.12 after following [SETUP](../../SETUP.md).
+# Phase 3 (CSR DP on Phase 2 empirical models): VI vs PI-iter vs PI-spsolve (NB in {10, 14})
+python -m labs.lab1_rl_foundations.src.run_phase3_dp --bins 10 14 --runs 3 --gamma 0.99 --eps 1e-6 --eps-eval 1e-7 --seed 42
 
-```powershell
-python -m labs.lab1_rl_foundations.src.env_inspection
-python -m labs.lab1_rl_foundations.src.run_random --env both --episodes 100 --seed 42
+# Phase 3 (3-seed study): VI vs PI vs Random on config_lab1.yaml
 python -m labs.lab1_rl_foundations.src.run_lab1
 python -m labs.lab1_rl_foundations.src.run_study
-python -m pytest tests labs/lab1_rl_foundations/tests -m "not gpu"
-ruff check src labs tests
+
+# Verification: Full smoke + Lab 1 unit & artifact integrity test suite
+python -m pytest tests labs/lab1_rl_foundations/tests -m "not gpu" -v
 ```
 
-The [single run CLI](src/run_lab1.py) reads the default [YAML](configs/config_lab1.yaml) and accepts overrides such as `--seed 123` and `--bins 12`. Add `--resume` with the same settings, or pass an explicit run directory, to continue from the last completed stage. `--force-resume` replays later stages from the checkpoint with the lowest observed Bellman residual. Each stage is seeded from the run config. The algorithms have no optimizer state.
-
-The [study CLI](src/run_study.py) runs 33 cases and exports stable CSV, JSON and PNG files. Add `--resume` to reuse finished cases and continue interrupted ones. Add `--output-root <folder>` for custom experiments. The [results index](experiments/lab1_foundations/results/README.md) describes the artifacts and the CPU evaluation protocol.
+- [phase1_random_baseline.py](src/phase1_random_baseline.py) publishes `experiments/random_baseline/results/phase1_summary.json` and two learning curve PNGs in `experiments/random_baseline/plots/` (alongside HUD demo screenshots and 3 MP4 demo videos in `experiments/random_baseline/media/`).
+- [run_phase2_audit.py](src/run_phase2_audit.py) generates the gitignored `cartpole_500k.npz` + per-NB CSR `.npz` matrices and publishes tracked `summary.csv`, `coverage_grid.csv`, `.meta.json`, `.sha256`, `nb_*/metrics.json`, and 2 PNG plots under `experiments/phase2_model_audit/`.
+- [run_phase3_dp.py](src/run_phase3_dp.py) reads read-only Phase 2 CSR matrices (`NB ∈ {10, 14}`), benchmarks `VI`, `PI-iter`, and `PI-spsolve` in isolated subprocesses with native OS Peak RSS (`psutil`), and publishes tracked JSON/CSV/PNG artifacts (plus gitignored `dp_solution.npz`) under `experiments/phase3_dp/`.
+- [run_lab1.py](src/run_lab1.py) and [run_study.py](src/run_study.py) execute the Phase 3 3-seed DP study (`--resume` supported via portable PyTorch checkpoints).
