@@ -228,6 +228,24 @@
       border-radius: 4px;
       color: #0f172a;
     }
+    pre.code-block {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin: 6px 0 14px;
+      overflow-x: auto;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #0f172a;
+    }
+    pre.code-block code {
+      background: transparent;
+      padding: 0;
+      font-size: inherit;
+    }
 
     /* Compact Q&A Grid */
     .qa-grid {
@@ -377,7 +395,7 @@
       body { background: #ffffff; font-size: 12.5px; }
       .topnav { display: none; }
       .container { max-width: 100%; padding: 0; }
-      section, .qa-card, figure, .kpi, .score-card, .table-wrap { break-inside: avoid; }
+      section, .qa-card, figure, .kpi, .score-card, .table-wrap, .code-block { break-inside: avoid; }
       section { border: 1px solid #cbd5e1; padding: 14px 16px; margin-bottom: 12px; }
       .hero { padding: 16px 20px; margin-bottom: 12px; }
     }
@@ -480,6 +498,35 @@
           </tbody>
         </table>
       </div>
+
+      <h3>Luồng code Gymnasium cơ bản nhất</h3>
+      <p style="font-size:12.5px; color:var(--muted); margin:-4px 0 8px;">
+        Chuẩn Gymnasium trả cố định <code>5</code> giá trị ở <code>env.step(action)</code> (bản đầy đủ có cửa sổ hiển thị: <a href="../src/demo/basic_gym_pipeline.py" style="color:var(--primary); font-weight:600;"><code>src/demo/basic_gym_pipeline.py</code></a>).
+      </p>
+      <pre class="code-block"><code>import gymnasium as gym
+
+# 1. Tạo môi trường (đổi sang "MountainCar-v0" nếu chạy bài xe leo núi)
+env = gym.make("CartPole-v1")
+
+# 2. Xem không gian trạng thái (observation) &amp; hành động (action)
+print("Observation space:", env.observation_space)
+print("Action space:", env.action_space)
+
+# 3. Vòng lặp 1 episode: reset -&gt; chọn action -&gt; env.step -&gt; kiểm tra kết thúc
+obs, info = env.reset(seed=42)
+steps, total_reward = 0, 0.0
+while True:
+    action = env.action_space.sample()                            # Lấy action ngẫu nhiên từ action_space
+    obs, reward, terminated, truncated, info = env.step(action)   # Trả 5 giá trị (Gymnasium chuẩn mới)
+    steps += 1
+    total_reward += float(reward)
+    if terminated or truncated:                                   # 1 trong 2 cờ True -&gt; kết thúc episode
+        break
+
+print(f"Kết thúc sau {steps} bước | Tổng reward: {total_reward:.0f} | terminated={terminated}, truncated={truncated}")
+
+# 4. Đóng môi trường
+env.close()</code></pre>
 
       <div class="fig-grid">
         <figure>

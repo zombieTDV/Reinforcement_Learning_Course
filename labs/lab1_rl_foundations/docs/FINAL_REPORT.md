@@ -4,9 +4,9 @@
 - **Purpose**: Trả lời trực diện, ngắn gọn, dễ hiểu toàn bộ câu hỏi trong [REQUIREMENT.md](REQUIREMENT.md) dựa trên kết quả thực nghiệm Phase 1 – Phase 3 (`CartPole-v1` & `MountainCar-v0`, `seed = 42`).
 - **Overview Pipeline**: Tổng hợp trực tiếp từ các hiện vật đã nghiệm thu ở [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md) và ánh xạ đầy đủ nguồn/đích tại [INPUT_OUTPUT.md](INPUT_OUTPUT.md).
 - **Detailed Plan**: Tổng quan KPI · §1 Cài đặt thư viện · §2 Môi trường `CartPole-v1` & `MountainCar-v0` (HUD & Video demo) · §3 Random Agent · §4 MDP & Dynamic Programming (`4.1`–`4.5`) · §5 Phân tích bản chất thuật toán (5 câu trọng tâm).
-- **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [FINAL_REPORT.html](FINAL_REPORT.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [basic_gym_pipeline.py](../src/demo/basic_gym_pipeline.py), [FINAL_REPORT.html](FINAL_REPORT.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T13:28:00+07:00
-- **Last Updated**: 2026-12-21T14:04:00+07:00
+- **Last Updated**: 2026-12-21T14:39:01+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -60,6 +60,37 @@
 | **Hành động (Action)** | Rời rạc 2 lựa chọn: `0` (Đẩy trái), `1` (Đẩy phải) | Rời rạc 3 lựa chọn: `0` (Trái), `1` (Thả trôi), `2` (Phải) |
 | **Điểm thưởng / bước** | `+1` mỗi bước giữ được gậy (tối đa `500`) | `-1` mỗi bước chưa lên tới cờ (tối thiểu `-200`) |
 | **Điều kiện kết thúc** | Xe ra quá `±2.4` hoặc gậy nghiêng quá `±12°`, hoặc hết `500` bước | Xe lên tới cờ (vị trí `≥ 0.5`), hoặc hết `200` bước |
+
+### Luồng code Gymnasium cơ bản nhất
+
+*(Chuẩn Gymnasium trả cố định `5` giá trị ở `env.step(action)` — bản đầy đủ có cửa sổ hiển thị tại [basic_gym_pipeline.py](../src/demo/basic_gym_pipeline.py).)*
+
+```python
+import gymnasium as gym
+
+# 1. Tạo môi trường (đổi sang "MountainCar-v0" nếu chạy bài xe leo núi)
+env = gym.make("CartPole-v1")
+
+# 2. Xem không gian trạng thái (observation) & hành động (action)
+print("Observation space:", env.observation_space)
+print("Action space:", env.action_space)
+
+# 3. Vòng lặp 1 episode: reset -> chọn action -> env.step -> kiểm tra kết thúc
+obs, info = env.reset(seed=42)
+steps, total_reward = 0, 0.0
+while True:
+    action = env.action_space.sample()                            # Lấy action ngẫu nhiên từ action_space
+    obs, reward, terminated, truncated, info = env.step(action)   # Trả 5 giá trị (Gymnasium chuẩn mới)
+    steps += 1
+    total_reward += float(reward)
+    if terminated or truncated:                                   # 1 trong 2 cờ True -> kết thúc episode
+        break
+
+print(f"Kết thúc sau {steps} bước | Tổng reward: {total_reward:.0f} | terminated={terminated}, truncated={truncated}")
+
+# 4. Đóng môi trường
+env.close()
+```
 
 ### Ảnh mẫu HUD & Video demo trực quan
 
