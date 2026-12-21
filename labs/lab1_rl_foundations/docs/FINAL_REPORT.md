@@ -4,9 +4,9 @@
 - **Purpose**: Trả lời trực diện, ngắn gọn, dễ hiểu toàn bộ câu hỏi trong [REQUIREMENT.md](REQUIREMENT.md) dựa trên kết quả thực nghiệm Phase 1 – Phase 3 (`CartPole-v1` & `MountainCar-v0`, `seed = 42`).
 - **Overview Pipeline**: Tổng hợp trực tiếp từ các hiện vật đã nghiệm thu ở [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md) và ánh xạ đầy đủ nguồn/đích tại [INPUT_OUTPUT.md](INPUT_OUTPUT.md).
 - **Detailed Plan**: Tổng quan KPI · §1 Cài đặt thư viện · §2 Môi trường `CartPole-v1` & `MountainCar-v0` (HUD & Video demo) · §3 Random Agent · §4 MDP & Dynamic Programming (`4.1`–`4.5`) · §5 Phân tích bản chất thuật toán (5 câu trọng tâm).
-- **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [basic_gym_pipeline.py](../src/demo/basic_gym_pipeline.py), [FINAL_REPORT.html](FINAL_REPORT.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [basic_gym_pipeline.py](../src/demo/basic_gym_pipeline.py), [infographic/DP_FLOW/CONTENT.md](infographic/DP_FLOW/CONTENT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T13:28:00+07:00
-- **Last Updated**: 2026-12-21T14:39:01+07:00
+- **Last Updated**: 2026-12-21T15:22:02+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -135,6 +135,8 @@ env.close()
 ---
 
 ## 4. MDP & Dynamic Programming cho CartPole-v1
+
+![Infographic luồng Sample -> Model-Based MDP -> Dynamic Programming -> Play (CartPole-v1, NB = 10)](infographic/DP_FLOW/mdp_dp_pipeline.png)
 
 ### 4.1. Mô hình hóa CartPole dưới dạng MDP
 

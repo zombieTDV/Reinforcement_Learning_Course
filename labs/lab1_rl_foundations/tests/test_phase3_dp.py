@@ -195,6 +195,10 @@ def test_demo_media_html_and_notebook_integrity() -> None:
         assert p.is_file()
         assert p.read_bytes().startswith(PNG_MAGIC)
 
+    infographic_png = LAB_ROOT / "docs" / "infographic" / "DP_FLOW" / "mdp_dp_pipeline.png"
+    assert infographic_png.is_file()
+    assert infographic_png.read_bytes().startswith(PNG_MAGIC)
+
     expected_videos = (
         "cart_poly_no_truncate.mp4",
         "cart_poly_truncate.mp4",
@@ -217,12 +221,14 @@ def test_demo_media_html_and_notebook_integrity() -> None:
     final_md = (LAB_ROOT / "docs" / "FINAL_REPORT.md").read_text(encoding="utf-8")
     for mp4_name in expected_videos:
         assert mp4_name in final_md
+    assert "infographic/DP_FLOW/mdp_dp_pipeline.png" in final_md
 
     nb_path = LAB_ROOT / "notebooks" / "01_lab1_foundations_walkthrough.ipynb"
     assert nb_path.is_file()
     nb_raw = nb_path.read_text(encoding="utf-8")
     for mp4_name in expected_videos:
         assert mp4_name in nb_raw
+    assert "../docs/infographic/DP_FLOW/mdp_dp_pipeline.png" in nb_raw
     nb = json.loads(nb_raw)
     assert len(nb["cells"]) >= 8
     first_cell_text = "".join(nb["cells"][0]["source"])
@@ -247,6 +253,7 @@ def test_lab1_reports_links_and_phase3_metric_parity() -> None:
         LAB_ROOT / "docs" / "questions" / "PHASE1_QUESTIONS.md",
         LAB_ROOT / "docs" / "questions" / "PHASE2_QUESTIONS.md",
         LAB_ROOT / "docs" / "questions" / "PHASE3_QUESTIONS.md",
+        LAB_ROOT / "docs" / "infographic" / "DP_FLOW" / "CONTENT.md",
         LAB_ROOT / "docs" / "progress" / "LAB1_STATUS.md",
         LAB_ROOT / "experiments" / "random_baseline" / "results" / "README.md",
         LAB_ROOT / "experiments" / "phase2_model_audit" / "results" / "README.md",
