@@ -4,9 +4,9 @@
 - **Purpose**: Lập chỉ mục 5W1H cho toàn bộ artifact kết quả của Phase 1 theo [RESULTS_REPORTING.md](../../../../../agents/rules/RESULTS_REPORTING.md).
 - **Overview Pipeline**: Chạy [phase1_random_baseline.py](../../../src/phase1_random_baseline.py) (`--env both --episodes 200 --seed 42 --window 20`) → lưu JSON tổng hợp vào `results/` và hai biểu đồ PNG vào `plots/`.
 - **Detailed Plan**: Giao thức 5W1H, bảng chỉ mục artifact và lệnh tái lập.
-- **References**: [PHASE1_REPORT.md](../../../docs/PHASE1_REPORT.md), [phase1_random_baseline.py](../../../src/phase1_random_baseline.py), [env_inspection.py](../../../src/env_inspection.py), [demo_cartpole_hud.py](../../../src/demo_cartpole_hud.py), [demo_mountaincar_hud.py](../../../src/demo_mountaincar_hud.py), [RESULTS_REPORTING.md](../../../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [PHASE1_REPORT.md](../../../docs/PHASE1_REPORT.md), [phase1_random_baseline.py](../../../src/phase1_random_baseline.py), [env_inspection.py](../../../src/env_inspection.py), [demo_cartpole_hud.py](../../../src/demo_cartpole_hud.py), [demo_mountaincar_hud.py](../../../src/demo_mountaincar_hud.py), [demo_cartpole_hud_config_terminate.py](../../../src/demo/demo_cartpole_hud_config_terminate.py), [demo_mountain_car_hud_config_terminate.py](../../../src/demo/demo_mountain_car_hud_config_terminate.py), [RESULTS_REPORTING.md](../../../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-14T19:50:00+07:00
-- **Last Updated**: 2026-12-21T10:50:00+07:00
+- **Last Updated**: 2026-12-21T13:28:00+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -33,6 +33,7 @@
 | [cartpole_hud_demo.png](../plots/cartpole_hud_demo.png) & [mountaincar_hud_demo.png](../plots/mountaincar_hud_demo.png) | **What**: Ảnh chụp giao diện Pygame HUD trực quan cho `CartPole-v1` (4 thông số state) và `MountainCar-v0` (2 thông số state). **How**: Sinh bằng [demo_cartpole_hud.py](../../../src/demo_cartpole_hud.py) và [demo_mountaincar_hud.py](../../../src/demo_mountaincar_hud.py). **Why**: Minh họa trực tiếp Mục 2 trong báo cáo Markdown, HTML và Notebook. |
 | [cart_poly_no_truncate.mp4](../media/cart_poly_no_truncate.mp4) & [cart_poly_truncate.mp4](../media/cart_poly_truncate.mp4) | **What**: Video demo `CartPole-v1` minh họa 2 trường hợp kết thúc `terminated` (không truncate) và `truncated` (đạt 500 bước). **How**: Quay từ cửa sổ HUD `CartPole-v1`. **Why**: Giúp quan sát trực tiếp điều kiện kết thúc episode ở Mục 2. |
 | [mountain_car_truncate.mp4](../media/mountain_car_truncate.mp4) | **What**: Video demo `MountainCar-v0` dùng chung cho cả `truncate` và `no truncate` *(riêng MountainCar: `no truncate = truncate` vì dễ nhìn)*. **How**: Quay từ cửa sổ HUD `MountainCar-v0`. **Why**: Minh họa trực quan động lực học leo dốc và giới hạn 200 bước. |
+| [cartpole_config_terminate.mp4](../media/cartpole_config_terminate.mp4) & [mountain_car_config_terminate.mp4](../media/mountain_car_config_terminate.mp4) | **What**: Video demo HUD 3 chế độ cấu hình (`default` / `relaxed` / `no_truncate`) cho `CartPole-v1` và `MountainCar-v0`. **How**: Quay trực tiếp từ [demo_cartpole_hud_config_terminate.py](../../../src/demo/demo_cartpole_hud_config_terminate.py) và [demo_mountain_car_hud_config_terminate.py](../../../src/demo/demo_mountain_car_hud_config_terminate.py). **Why**: Cho phép đối chiếu trực tiếp điều kiện dừng mặc định, nới lỏng ngưỡng `terminated`/`truncated`, và tắt hẳn `TimeLimit` (`max_episode_steps=-1`). |
 
 ## Tái lập
 

@@ -1,255 +1,194 @@
-# Lab 1 — Báo Cáo Tổng Hợp Trạng Thái, Chỉ Mục Báo Cáo & Bản Đồ Artifact (`FINAL_REPORT.md`)
+# Lab 1 — Báo Cáo Tổng Hợp: MDP & Dynamic Programming (`FINAL_REPORT.md`)
 
-- **Motivation/Background**: Đề bài Lab 1 được chia thành 3 phase theo [REQUIREMENT.md](REQUIREMENT.md#6-phân-chia-3-phase) để phân công nhóm, yêu cầu mỗi giai đoạn đều có báo cáo chuẩn hóa, mã thực thi tự tái lập, bằng chứng định lượng 5W1H và rà soát audit minh bạch.
-- **Purpose**: Rà soát trung thực trạng thái hoàn thành của cả 3 phase so với [REQUIREMENT.md](REQUIREMENT.md) sau khi hoàn thiện đầy đủ Phase 1 (kèm HUD demos & video), Phase 2 (không DP/VI), Phase 3 CSR Dynamic Programming ([PHASE3_REPORT.md](PHASE3_REPORT.md), [QUESTIONS.md](QUESTIONS.md), [FINAL_REPORT.html](FINAL_REPORT.html), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb)) song song với bộ Study 3-seed, đồng thời lập chỉ mục báo cáo, danh mục artifact và bản đồ Input → Xử lý → Output cho toàn bộ `lab1_rl_foundations`.
-- **Overview Pipeline**: Chuẩn hóa Phase 1 (`200` ep, `seed=42`, `window=20`, HUD demos + video) qua [phase1_random_baseline.py](../src/phase1_random_baseline.py) và Phase 2 (`500,000` uniform samples, 6 mức `NB` × 5 mức `N`, không DP/VI) qua [run_phase2_audit.py](../src/run_phase2_audit.py) → chạy Phase 3 CSR DP (`VI`, `PI-iter`, `PI-spsolve` qua `3` subprocess/phương pháp trên `NB ∈ {10, 14}`) qua [run_phase3_dp.py](../src/run_phase3_dp.py) song song với pipeline Study 3-seed → kiểm thử `pytest` toàn bộ repo → xuất báo cáo Markdown, HTML độc lập và walkthrough Notebook.
-- **Detailed Plan**: §1 Tổng quan trạng thái 3 Phase; §2 Chỉ mục Báo cáo (Report Index); §3 Bản đồ Input → Xử lý → Output & Chỉ mục Artifact; §4 Rà soát chi tiết từng Phase (Phase 1, Phase 2, Phase 3 CSR DP & 3-Seed Study); §5 Từ điển chỉ số (5W1H); §6 Tồn đọng & Hành động đề xuất trước khi nộp; §7 Lệnh tái lập & kiểm chứng.
-- **References**: [REQUIREMENT.md](REQUIREMENT.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [QUESTIONS.md](QUESTIONS.md), [Lab1.pdf](../../../docs/assignments/Lab1.pdf), [AUDIT_LAB1_PHASE1_PHASE2.md](../../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md), [config_lab1.yaml](../configs/config_lab1.yaml), [DEFINE.md](../../../docs/DEFINE.md), [DESIGN.md](../../../docs/DESIGN.md), [01_LAB1_FOUNDATIONS.md](phases/01_LAB1_FOUNDATIONS.md), [LAB1_STATUS.md](progress/LAB1_STATUS.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
-- **Created**: 2026-12-14T13:55:00+07:00
-- **Last Updated**: 2026-12-21T11:40:00+07:00
+- **Motivation/Background**: Cung cấp phiên bản Markdown chuẩn hóa, ngắn gọn và trực quan tương ứng hoàn toàn với [FINAL_REPORT.html](FINAL_REPORT.html) để người chấm bài và thành viên đọc trực tiếp ngay trên GitHub / IDE mà vẫn giữ trọn số liệu, biểu đồ, bảng so sánh và đường dẫn video demo của Phase 1–3.
+- **Purpose**: Trả lời trực diện, ngắn gọn, dễ hiểu toàn bộ câu hỏi trong [REQUIREMENT.md](REQUIREMENT.md) dựa trên kết quả thực nghiệm Phase 1 – Phase 3 (`CartPole-v1` & `MountainCar-v0`, `seed = 42`).
+- **Overview Pipeline**: Tổng hợp trực tiếp từ các hiện vật đã nghiệm thu ở [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md) và ánh xạ đầy đủ nguồn/đích tại [INPUT_OUTPUT.md](INPUT_OUTPUT.md).
+- **Detailed Plan**: Tổng quan KPI · §1 Cài đặt thư viện · §2 Môi trường `CartPole-v1` & `MountainCar-v0` (HUD & Video demo) · §3 Random Agent · §4 MDP & Dynamic Programming (`4.1`–`4.5`) · §5 Phân tích bản chất thuật toán (5 câu trọng tâm).
+- **References**: [REQUIREMENT.md](REQUIREMENT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **Created**: 2026-12-21T13:28:00+07:00
+- **Last Updated**: 2026-12-21T13:28:00+07:00
 
-`[STATUS: ACTIVE]`
+`[STATUS: COMPLETED]`
 
 ---
+
+> **Phiên bản đồng bộ trực quan:** [FINAL_REPORT.html](FINAL_REPORT.html) · **Bản đồ Input → Output & Chỉ mục Artifact:** [INPUT_OUTPUT.md](INPUT_OUTPUT.md) · **12 câu hỏi vấn đáp:** [QUESTIONS.md](QUESTIONS.md) · **Walkthrough Notebook:** [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb)
 
 ## Table of Contents
 
-- [1. Tổng quan trạng thái 3 Phase](#1-tổng-quan-trạng-thái-3-phase)
-- [2. Chỉ mục Báo cáo (Report Index)](#2-chỉ-mục-báo-cáo-report-index)
-- [3. Bản đồ Input → Xử lý → Output & Chỉ mục Artifact](#3-bản-đồ-input--xử-lý--output--chỉ-mục-artifact)
-  - [3.1. Ma trận Input / Script / Output theo từng Phase](#31-ma-trận-input--script--output-theo-từng-phase)
-  - [3.2. Chỉ mục Artifact đã lưu trên Git (Committed)](#32-chỉ-mục-artifact-đã-lưu-trên-git-committed)
-  - [3.3. Artifact Runtime & Binary (Sinh khi chạy local, bị `.gitignore`)](#33-artifact-runtime--binary-sinh-khi-chạy-local-bị-gitignore)
-- [4. Rà soát chi tiết từng Phase](#4-rà-soát-chi-tiết-từng-phase)
-  - [4.1. Phase 1 — Mục 1 đến Mục 3 (Cài đặt, Khảo sát môi trường, Random Agent)](#41-phase-1--mục-1-đến-mục-3-cài-đặt-khảo-sát-môi-trường-random-agent)
-  - [4.2. Phase 2 — Mục 4.1 đến Mục 4.3 (MDP, Rời rạc hóa, Ước lượng Model-Based MDP)](#42-phase-2--mục-41-đến-mục-43-mdp-rời-rạc-hóa-ước-lượng-model-based-mdp)
-  - [4.3. Phase 3 — Mục 4.4 đến hết Mục 5 (Dynamic Programming, Đánh giá & Bản chất thuật toán)](#43-phase-3--mục-44-đến-hết-mục-5-dynamic-programming-đánh-giá--bản-chất-thuật-toán)
-- [5. Từ điển chỉ số (5W1H Metric Description Pairs)](#5-từ-điển-chỉ-số-5w1h-metric-description-pairs)
-- [6. Tồn đọng, Rủi ro & Hành động đề xuất trước khi nộp](#6-tồn-đọng-rủi-ro--hành-động-đề-xuất-trước-khi-nộp)
-- [7. Lệnh tái lập & Kiểm chứng](#7-lệnh-tái-lập--kiểm-chứng)
+- [Tổng quan chỉ số chính (KPI Overview)](#tổng-quan-chỉ-số-chính-kpi-overview)
+- [1. Cài đặt thư viện](#1-cài-đặt-thư-viện)
+- [2. Môi trường CartPole-v1 & MountainCar-v0](#2-môi-trường-cartpole-v1--mountaincar-v0)
+- [3. Random Agent & Quy trình RL (200 ván, seed = 42)](#3-random-agent--quy-trình-rl-200-ván-seed--42)
+- [4. MDP & Dynamic Programming cho CartPole-v1](#4-mdp--dynamic-programming-cho-cartpole-v1)
+  - [4.1. Mô hình hóa CartPole dưới dạng MDP](#41-mô-hình-hóa-cartpole-dưới-dạng-mdp)
+  - [4.2. Rời rạc hóa trạng thái (State Discretization)](#42-rời-rạc-hóa-trạng-thái-state-discretization)
+  - [4.3. Xây dựng Model-Based MDP từ Samples (500,000 bước mẫu lấy đều, seed = 42)](#43-xây-dựng-model-based-mdp-từ-samples-500000-bước-mẫu-lấy-đều-seed--42)
+  - [4.4. Áp dụng Dynamic Programming (Value Iteration vs Policy Iteration)](#44-áp-dụng-dynamic-programming-value-iteration-vs-policy-iteration)
+  - [4.5. Đánh giá & So sánh Policy DP vs Random Agent (chơi trên CartPole-v1 thật, 100 ván)](#45-đánh-giá--so-sánh-policy-dp-vs-random-agent-chơi-trên-cartpole-v1-thật-100-ván)
+- [5. Phân tích bản chất thuật toán (5 câu trọng tâm)](#5-phân-tích-bản-chất-thuật-toán-5-câu-trọng-tâm)
 
 ---
 
-## 1. Tổng quan trạng thái 3 Phase
+## Tổng quan chỉ số chính (KPI Overview)
 
-Theo phân công tại [REQUIREMENT.md §6](REQUIREMENT.md#6-phân-chia-3-phase), trạng thái hiện tại của toàn bộ Lab 1:
+> **5W1H — Báo cáo Tổng hợp Lab 1 (`seed = 42`, CPU Windows)**
+> - **What**: Các chỉ số kết quả cốt lõi xuyên suốt Phase 1 (Random Agent), Phase 2 (Model-Based MDP 500k mẫu), và Phase 3 (VI / PI-iter / PI-spsolve & đánh giá trên `CartPole-v1` thật).
+> - **Why**: Trả lời ngắn gọn, định lượng toàn bộ yêu cầu Mục 1–5 trong [REQUIREMENT.md](REQUIREMENT.md).
+> - **When**: Tổng hợp từ hiện vật đã nghiệm thu ngày `2026-12-15` đến `2026-12-21`.
+> - **Where**: Hiện vật nguồn tại [random_baseline/results/README.md](../experiments/random_baseline/results/README.md), [phase2_model_audit/results/README.md](../experiments/phase2_model_audit/results/README.md), [phase3_dp/results/README.md](../experiments/phase3_dp/results/README.md); xem bản đồ chi tiết tại [INPUT_OUTPUT.md](INPUT_OUTPUT.md).
+> - **Who**: Nhóm Lab 1 — phục vụ thuyết trình, vấn đáp và chấm điểm học phần.
+> - **How**: Tái lập bằng CLI Phase 1–3 (`seed = 42`, `γ = 0.99`, `ε = 1e-6`, `ε_eval = 1e-7`, 3 subprocess độc lập đo Peak RSS).
 
-| Phase | Phạm vi theo [REQUIREMENT.md](REQUIREMENT.md) | Code & Test | Số liệu & Biểu đồ | Trả lời câu hỏi | Báo cáo riêng | Trạng thái tổng thể |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Phase 1** | Mục 1–3: Cài đặt thư viện, khảo sát `CartPole-v1` & `MountainCar-v0`, HUD demos & video, Random Agent (`≥ 100` ep) | Hoàn tất ([phase1_random_baseline.py](../src/phase1_random_baseline.py), [env_inspection.py](../src/env_inspection.py), [demo_cartpole_hud.py](../src/demo_cartpole_hud.py), [demo_mountaincar_hud.py](../src/demo_mountaincar_hud.py), [test_phase2_audit.py](../tests/test_phase2_audit.py)) | Đầy đủ (`200` ep/env, `seed=42`, `window=20`: CartPole `23.77 ± 14.05`, MountainCar `-200.00 ± 0.00` + 2 PNG learning curves + 2 HUD PNGs + 3 MP4 videos) | Đủ 9/9 câu | Đã có ([PHASE1_REPORT.md](PHASE1_REPORT.md)) | **HOÀN THÀNH ĐẦY ĐỦ** |
-| **Phase 2** | Mục 4.1–4.3: Mô hình hóa MDP, State Discretization + bảng chỉ số trạng thái, Model-Based MDP từ Samples (**không DP/VI**) | Hoàn tất ([model_audit.py](../src/model_audit.py), [audit_plots.py](../src/audit_plots.py), [run_phase2_audit.py](../src/run_phase2_audit.py), [test_phase2_audit.py](../tests/test_phase2_audit.py)) | Đầy đủ (`500,000` uniform samples, SHA-256 `ba5e0a7e...`, 6 mức `NB` × 5 mức `N`, 10k rollout thuần trong $\hat{P}$ vs 10k thật + 2 PNG) | Đủ 6/6 câu + định nghĩa Sample | Đã có ([PHASE2_REPORT.md](PHASE2_REPORT.md)) | **HOÀN THÀNH ĐẦY ĐỦ** |
-| **Phase 3** | Mục 4.4–4.5 & Mục 5: Value Iteration, Policy Iteration (`PI-iter`, `PI-spsolve`), so sánh DP vs Random, bản chất DP | Hoàn tất cả **CSR Phase 3 DP** ([phase3_dp_core.py](../src/phase3_dp_core.py), [phase3_dp_plots.py](../src/phase3_dp_plots.py), [run_phase3_dp.py](../src/run_phase3_dp.py), [test_phase3_dp.py](../tests/test_phase3_dp.py)) và **3-Seed Study** ([dynamic_programming.py](../src/dynamic_programming.py), [run_lab1.py](../src/run_lab1.py), [run_study.py](../src/run_study.py), [test_pipeline.py](../tests/test_pipeline.py)) | Đầy đủ: **CSR DP** (`NB=10`: `329.23 ± 114.11` vs Random `22.26 ± 11.92`, VI `0.905s`, PI-spsolve `227.3→516.5 MB`, 10 PNGs) & **3-Seed Study** (`33/33` runs, VI/PI `178.13 ± 9.98` vs Random `23.17 ± 1.63`, 4 PNGs) | Đủ 5/5 câu + 3 tiêu chí + 12 Q&A ([PHASE3_REPORT.md](PHASE3_REPORT.md), [QUESTIONS.md](QUESTIONS.md), [ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md)) | Đã có ([PHASE3_REPORT.md](PHASE3_REPORT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb)) | **HOÀN THÀNH ĐẦY ĐỦ** |
-
-> [!NOTE]
-> **Hai bộ thực nghiệm Phase 3 bổ trợ nhau sạch sẽ:**
-> - **Phase 3 CSR DP (Huy — `experiments/phase3_dp/`):** Nạp read-only trực tiếp ma trận thưa CSR của Phase 2 (`NB ∈ {10, 14}`, `500k` uniform samples trên `CARTPOLE_AUDIT_BOUNDS = [±2.4, ±3.0, ±12°, ±3.0]`, `TERM = NB^4`), đối chiếu `VI` vs `PI-iter` vs `PI-spsolve` qua `3` subprocess đo OS Peak RSS thật (`psutil`), báo cáo chi tiết tại [PHASE3_REPORT.md](PHASE3_REPORT.md) và [FINAL_REPORT.html](FINAL_REPORT.html).
-> - **Phase 3 Study 3-seed (nhóm — `experiments/lab1_foundations/`):** Giữ nguyên vẹn pipeline trong [config_lab1.yaml](../configs/config_lab1.yaml) (`seeds: [42, 10042, 20042]`, biên Gymnasium default `±4.8 / ±0.41888 / ±4.0`, thu mẫu rollout Random cho VI/PI), báo cáo tại [ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md). Toàn bộ unit & smoke tests kiểm chứng đồng thời cả hai pipeline đều pass sạch.
-
----
-
-## 2. Chỉ mục Báo cáo (Report Index)
-
-| # | Tài liệu | Loại | Phạm vi / Nội dung chính | Trạng thái hiện tại |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | [REQUIREMENT.md](REQUIREMENT.md) | Đề bài & Phân công | Yêu cầu chi tiết Mục 1–5 của Lab 1 và quy ước chia 3-phase ở Mục 6 | Hoàn thiện |
-| 2 | [Lab1.pdf](../../../docs/assignments/Lab1.pdf) | Đề gốc (PDF) | Bản lưu nguyên văn đề thực hành Lab 1 của giảng viên | Lưu trữ gốc |
-| 3 | [README.md](../README.md) | Hướng dẫn Lab 1 | Mục tiêu, môi trường, bài tập, sơ đồ module và lệnh tái lập cho cả 3 phase | Đã đồng bộ (`2026-12-21`) |
-| 4 | [01_LAB1_FOUNDATIONS.md](phases/01_LAB1_FOUNDATIONS.md) | Đặc tả thiết kế | Đặc tả thiết kế Lab 1 & giao thức Study 3-seed | `[STATUS: COMPLETED]` |
-| 5 | [LAB1_STATUS.md](progress/LAB1_STATUS.md) | Theo dõi tiến độ | Ma trận bằng chứng nghiệm thu và kết quả `pytest` | `[STATUS: COMPLETED]` |
-| 6 | [PHASE1_REPORT.md](PHASE1_REPORT.md) | Báo cáo Phase 1 | Mục 1–3 chuẩn hóa: khảo sát môi trường, HUD demos & video, Random Agent `200` ep (`seed=42`, `window=20`), 5W1H, 2 biểu đồ & vấn đáp | `[STATUS: COMPLETED]` (`2026-12-21`) |
-| 7 | [PHASE2_REPORT.md](PHASE2_REPORT.md) | Báo cáo Phase 2 | Mục 4.1–4.3 chuẩn hóa (không DP/VI): MDP, rời rạc hóa + bảng chỉ số `0..9999 + TERM`, `500k` uniform samples, CSR lookup `nb_10`, Q1 Coverage vs $\lambda$ & Q2 Model vs Real | `[STATUS: COMPLETED]` (`2026-12-21`) |
-| 8 | [PHASE3_REPORT.md](PHASE3_REPORT.md) | Báo cáo Phase 3 (CSR DP) | Mục 4.4–4.5 & Mục 5 trên mô hình CSR Phase 2 (`NB ∈ {10, 14}`): Toy gate, State `5595`, `VI` vs `PI-iter` vs `PI-spsolve` (OS Peak RSS), Eval thật `329.23` vs Random `22.26`, 10 biểu đồ PNG | `[STATUS: COMPLETED]` (`2026-12-21`) |
-| 9 | [QUESTIONS.md](QUESTIONS.md) | Tổng hợp Q&A Vấn đáp | 12 câu hỏi thực hành & phản biện giảng viên bám sát số liệu Lab 1 | `[STATUS: ACTIVE]` (`2026-12-21`) |
-| 10 | [FINAL_REPORT.html](FINAL_REPORT.html) | Báo cáo trực quan HTML | Bản HTML tự chứa 11 ảnh Base64 + `Demo:` video links, tối giản chữ, 0 lỗi LaTeX | `[STATUS: COMPLETED]` (`2026-12-21`) |
-| 11 | [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb) | Walkthrough Notebook | Notebook đọc hiện vật Phase 1–3, hiển thị HUD + `Demo:` video + biểu đồ (không chạy vòng huấn luyện) | `[STATUS: COMPLETED]` (`2026-12-21`) |
-| 12 | [ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md) | Báo cáo Study & Phase 3 | Trả lời đầy đủ toàn bộ câu hỏi Mục 1–5 kèm bảng 5W1H từ bộ Study 33 runs 3-seed (VI/PI vs Random) | Giữ nguyên vẹn cho Study 3-seed |
-| 13 | [AUDIT_LAB1_PHASE1_PHASE2.md](../../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md) | Báo cáo Audit chính thức | Kiểm định mã nguồn, SHA-256, dependency, Archetype B & ma trận tuân thủ `agents/rules/*` | `[STATUS: ACTIVE]` (`2026-12-15`) |
-| 14 | [random_baseline/results/README.md](../experiments/random_baseline/results/README.md) | Chỉ mục kết quả Phase 1 | Mô tả 5W1H cho `phase1_summary.json`, 2 biểu đồ Random, 2 HUD PNGs & 3 demo MP4 | Đã đồng bộ (`2026-12-21`) |
-| 15 | [phase2_model_audit/results/README.md](../experiments/phase2_model_audit/results/README.md) | Chỉ mục kết quả Phase 2 | Mô tả 5W1H cho `summary.csv`, `coverage_grid.csv`, `.meta.json`, `.sha256`, `nb_*/metrics.json` và 2 biểu đồ Q1/Q2 | Hoàn tất (`2026-12-15`) |
-| 16 | [phase3_dp/results/README.md](../experiments/phase3_dp/results/README.md) | Chỉ mục kết quả Phase 3 CSR | Mô tả 5W1H cho `toy_mdp_summary.json`, `summary.json`, `nb_{10,14}` CSV/JSON/PNG & `dp_solution.npz` | Mới bổ sung (`2026-12-21`) |
-| 17 | [lab1_foundations/results/README.md](../experiments/lab1_foundations/results/README.md) | Chỉ mục kết quả Phase 3 Study | Mô tả 5W1H giao thức Study 33 runs, bảng chỉ mục CSV/JSON/PNG cho VI/PI | Giữ nguyên vẹn |
-| 18 | [FINAL_REPORT.md](FINAL_REPORT.md) | Báo cáo rà soát tổng | Tài liệu này: tổng hợp trạng thái 3 phase, chỉ mục report, bản đồ Input/Output/Artifact và tồn đọng | `[STATUS: ACTIVE]` |
-| 19 | [huy.md](../../../docs/AI-Human-logs/huy.md) | Nhật ký AI–Human | Đã ghi đầy đủ quá trình làm việc & đồng bộ toàn bộ Lab 1 | Đã cập nhật (`2026-12-21`) |
-| 20 | [thanh.md](../../../docs/AI-Human-logs/thanh.md), [nhat.md](../../../docs/AI-Human-logs/nhat.md) | Nhật ký AI–Human | `thanh.md` đã ghi 2 phiên Codex; `nhat.md` đang là mẫu trống | Chờ thành viên bổ sung |
-| 21 | [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md) | Kiến thức tối thiểu Lab 1 | Tài liệu độc lập cô đọng kiến thức nền tối thiểu để hiểu cả 3 phase của Lab 1 | `[STATUS: ACTIVE]` (`2026-12-21`) |
+| Random Baseline | Mô hình MDP (10 bins) | DP Nhanh & Nhẹ nhất | Chiến lược DP (10 bins) |
+| :---: | :---: | :---: | :---: |
+| **`22.3 ± 11.9`**<br>CartPole (10k ván) · MountainCar: `-200` | **`Phủ 100%`**<br>500k mẫu · TB 25 mẫu/cặp · ít nhất 9 mẫu | **`VI: 0.905s`**<br>126.1 MB vs giải trực tiếp 120.2s (14 bins) | **`329.2 ± 114.1`**<br>Gấp 14.8× Random · 0/100 ván đổ gậy |
 
 ---
 
-## 3. Bản đồ Input → Xử lý → Output & Chỉ mục Artifact
+## 1. Cài đặt thư viện
 
-### 3.1. Ma trận Input / Script / Output theo từng Phase
-
-| Phase | Input (File & Nguồn đầu vào) | Module / Script xử lý | Output Committed (theo dõi trong Git) | Output Runtime / Binary (bị `.gitignore`) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Phase 1**<br>(Mục 1–3) | • Tham số chuẩn: `--env both --episodes 200 --seed 42 --window 20`<br>• [base.txt](../../../requirements/base.txt), [pyproject.toml](../../../pyproject.toml)<br>• Gymnasium envs: `CartPole-v1`, `MountainCar-v0` | • [env_inspection.py](../src/env_inspection.py)<br>• [phase1_random_baseline.py](../src/phase1_random_baseline.py)<br>• [demo_cartpole_hud.py](../src/demo_cartpole_hud.py)<br>• [demo_mountaincar_hud.py](../src/demo_mountaincar_hud.py)<br>• [run_logger.py](../../../src/utils/run_logger.py) | • [phase1_summary.json](../experiments/random_baseline/results/phase1_summary.json)<br>• [random_baseline/results/README.md](../experiments/random_baseline/results/README.md)<br>• [cartpole-v1_rewards.png](../experiments/random_baseline/plots/cartpole-v1_rewards.png), [mountaincar-v0_rewards.png](../experiments/random_baseline/plots/mountaincar-v0_rewards.png)<br>• [cartpole_hud_demo.png](../experiments/random_baseline/plots/cartpole_hud_demo.png), [mountaincar_hud_demo.png](../experiments/random_baseline/plots/mountaincar_hud_demo.png)<br>• Demo videos: [cart_poly_no_truncate.mp4](../experiments/random_baseline/media/cart_poly_no_truncate.mp4), [cart_poly_truncate.mp4](../experiments/random_baseline/media/cart_poly_truncate.mp4), [mountain_car_truncate.mp4](../experiments/random_baseline/media/mountain_car_truncate.mp4)<br>• [PHASE1_REPORT.md](PHASE1_REPORT.md) | Trong `experiments/random_baseline/runs/<ts>_phase1_random_200ep_seed42_*/`:<br>• `logs/*.log`<br>• `metrics/*_config.json`, `*_history.jsonl`, `summary.json`<br>• `plots/*.png` |
-| **Phase 2**<br>(Mục 4.1–4.3,<br>không DP/VI) | • Tham số chuẩn: `--sampling uniform --seed 42 --n-samples 500000 --bins 4 6 8 10 14 18 --n-grid 10000 50000 100000 250000 500000`<br>• `CARTPOLE_AUDIT_BOUNDS = [±2.4, ±3.0, ±12°, ±3.0]`<br>• Gymnasium env: `CartPole-v1` (baseline 10k ep) | • [model_audit.py](../src/model_audit.py)<br>• [audit_plots.py](../src/audit_plots.py)<br>• [run_phase2_audit.py](../src/run_phase2_audit.py)<br>• [run_logger.py](../../../src/utils/run_logger.py) | • [PHASE2_REPORT.md](PHASE2_REPORT.md)<br>• [phase2_model_audit/results/README.md](../experiments/phase2_model_audit/results/README.md)<br>• [summary.csv](../experiments/phase2_model_audit/results/summary.csv)<br>• [coverage_grid.csv](../experiments/phase2_model_audit/results/coverage_grid.csv)<br>• [cartpole_500k.meta.json](../experiments/phase2_model_audit/results/cartpole_500k.meta.json) & [cartpole_500k.sha256](../experiments/phase2_model_audit/results/cartpole_500k.sha256)<br>• `nb_{4,6,8,10,14,18}/metrics.json`<br>• [q1_coverage_vs_lambda.png](../experiments/phase2_model_audit/plots/q1_coverage_vs_lambda.png) & [q2_model_vs_real_dist.png](../experiments/phase2_model_audit/plots/q2_model_vs_real_dist.png) | Bị chặn tự động bởi `.gitignore:37` & `runs/`:<br>• `results/cartpole_500k.npz` (`~14.4 MB`)<br>• `results/nb_*/{counts_a0,counts_a1,n_sa}.npz`<br>• `runs/<ts>_phase2_audit_uniform_seed42_*/` |
-| **Phase 3 (CSR DP)**<br>(Mục 4.4–5,<br>trên Phase 2 CSR) | • Read-only Phase 2 CSR `nb_{10,14}/{counts_a0,counts_a1,n_sa}.npz`, `metrics.json`<br>• Tham số: `γ=0.99`, `ε=1e-6`, `ε_eval=1e-7`, `runs=3`, `seed=42`<br>• Gymnasium env: `CartPole-v1` (`100` ep eval vs `10k` Random) | • [phase3_dp_core.py](../src/phase3_dp_core.py)<br>• [phase3_dp_plots.py](../src/phase3_dp_plots.py)<br>• [run_phase3_dp.py](../src/run_phase3_dp.py)<br>• [run_logger.py](../../../src/utils/run_logger.py) | • [PHASE3_REPORT.md](PHASE3_REPORT.md), [QUESTIONS.md](QUESTIONS.md), [FINAL_REPORT.html](FINAL_REPORT.html)<br>• [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb)<br>• [phase3_dp/results/README.md](../experiments/phase3_dp/results/README.md)<br>• [toy_mdp_summary.json](../experiments/phase3_dp/results/toy_mdp_summary.json), [summary.json](../experiments/phase3_dp/results/summary.json)<br>• `nb_{10,14}/{metrics.json, convergence.csv, eval_vs_random.csv}`<br>• `10` biểu đồ PNG tại `experiments/phase3_dp/plots/nb_{10,14}/` | Bị chặn tự động bởi `.gitignore` & `runs/`:<br>• `results/nb_{10,14}/dp_solution.npz`<br>• `runs/<ts>_phase3_dp_seed42_*/` |
-| **Phase 3 (Study)**<br>(Mục 4.4–5,<br>3-seed Study) | • [config_lab1.yaml](../configs/config_lab1.yaml) (`seeds: [42, 10042, 20042]`, `gamma: 0.99`, `tolerance: 1e-5`, biên Gym default `±4.8 / ±0.41888 / ±4.0`)<br>• Gymnasium envs: `CartPole-v1`, `MountainCar-v0` | • [config.py](../src/config.py)<br>• [discretized_mdp.py](../src/discretized_mdp.py)<br>• [dynamic_programming.py](../src/dynamic_programming.py)<br>• [random_agent.py](../src/random_agent.py)<br>• [reporting.py](../src/reporting.py)<br>• [run_lab1.py](../src/run_lab1.py), [run_study.py](../src/run_study.py) | • [study_runs.csv](../experiments/lab1_foundations/results/study_runs.csv), [study_summary.json](../experiments/lab1_foundations/results/study_summary.json)<br>• [discrete_state_space_table.csv](../experiments/lab1_foundations/results/discrete_state_space_table.csv)<br>• [cartpole_comparison.png](../experiments/lab1_foundations/plots/cartpole_comparison.png), [dp_convergence.png](../experiments/lab1_foundations/plots/dp_convergence.png), [bin_sweep.png](../experiments/lab1_foundations/plots/bin_sweep.png), [sample_budget_sweep.png](../experiments/lab1_foundations/plots/sample_budget_sweep.png)<br>• [ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md) | Trong `experiments/lab1_foundations/runs/`:<br>• `checkpoints/*_{best,last}.pt`<br>• `metrics/empirical_mdp.npz`, `dp_trace.json`, `summary.json`<br>• `logs/*.log` |
-| **Kiểm thử & Audit** | • [pytest.ini](../../../pytest.ini), [pyproject.toml](../../../pyproject.toml), [conftest.py](../../../tests/conftest.py) | • [test_smoke.py](../../../tests/test_smoke.py)<br>• [test_foundations.py](../tests/test_foundations.py)<br>• [test_phase2_audit.py](../tests/test_phase2_audit.py)<br>• [test_phase3_dp.py](../tests/test_phase3_dp.py)<br>• [test_pipeline.py](../tests/test_pipeline.py) | • [AUDIT_LAB1_PHASE1_PHASE2.md](../../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md)<br>• Toàn bộ unit, smoke & artifact-integrity tests PASS | Tệp tạm trong `tmp_path` khi chạy `pytest` |
-
-### 3.2. Chỉ mục Artifact đã lưu trên Git (Committed)
-
-| Nhóm | Đường dẫn Artifact | Phase phục vụ | Vai trò / Nội dung chính |
-| :--- | :--- | :---: | :--- |
-| **Dữ liệu Phase 1** | [phase1_summary.json](../experiments/random_baseline/results/phase1_summary.json) | Phase 1 | Spec 2 môi trường và thống kê đầy đủ `200` episodes (`seed=42`, `window=20`) kèm 5W1H |
-| **Biểu đồ & Media Phase 1** | [cartpole-v1_rewards.png](../experiments/random_baseline/plots/cartpole-v1_rewards.png), [mountaincar-v0_rewards.png](../experiments/random_baseline/plots/mountaincar-v0_rewards.png), [cartpole_hud_demo.png](../experiments/random_baseline/plots/cartpole_hud_demo.png), [mountaincar_hud_demo.png](../experiments/random_baseline/plots/mountaincar_hud_demo.png) · Demo videos: [cart_poly_no_truncate.mp4](../experiments/random_baseline/media/cart_poly_no_truncate.mp4), [cart_poly_truncate.mp4](../experiments/random_baseline/media/cart_poly_truncate.mp4), [mountain_car_truncate.mp4](../experiments/random_baseline/media/mountain_car_truncate.mp4) *(MountainCar: `no truncate = truncate` vì dễ nhìn)* | Phase 1 | Đường return 200 ep, ảnh chụp HUD 2 môi trường và 3 video minh họa điều kiện dừng `terminated`/`truncated` |
-| **Dữ liệu Phase 2** | [summary.csv](../experiments/phase2_model_audit/results/summary.csv), [coverage_grid.csv](../experiments/phase2_model_audit/results/coverage_grid.csv) | Phase 2 | Tổng hợp 6 mức `NB` tại `500k` mẫu (Q1 & Q2) và lưới đầy đủ 30 điểm `(NB × N)` |
-| **Toàn vẹn Phase 2** | [cartpole_500k.meta.json](../experiments/phase2_model_audit/results/cartpole_500k.meta.json), [cartpole_500k.sha256](../experiments/phase2_model_audit/results/cartpole_500k.sha256), [nb_10/metrics.json](../experiments/phase2_model_audit/results/nb_10/metrics.json) *(cùng `nb_{4,6,8,14,18}`)* | Phase 2 | Metadata lấy mẫu, kiểm định `r==1.0`, checksum SHA-256 và chi tiết từng lưới `NB` |
-| **Biểu đồ Phase 2** | [q1_coverage_vs_lambda.png](../experiments/phase2_model_audit/plots/q1_coverage_vs_lambda.png), [q2_model_vs_real_dist.png](../experiments/phase2_model_audit/plots/q2_model_vs_real_dist.png) | Phase 2 | Hội tụ Coverage vs $\lambda$ lên $1 - e^{-\lambda}$ (Q1) và so sánh histogram 10k ep Model vs Real (Q2) |
-| **Dữ liệu & Biểu đồ Phase 3 (CSR DP)** | [toy_mdp_summary.json](../experiments/phase3_dp/results/toy_mdp_summary.json), [summary.json](../experiments/phase3_dp/results/summary.json), [nb_10/metrics.json](../experiments/phase3_dp/results/nb_10/metrics.json), [nb_14/metrics.json](../experiments/phase3_dp/results/nb_14/metrics.json), `nb_{10,14}/{convergence.csv, eval_vs_random.csv}` và `10` ảnh PNG ([convergence](../experiments/phase3_dp/plots/nb_10/convergence.png), [resources](../experiments/phase3_dp/plots/nb_10/resources.png), [eval_vs_random](../experiments/phase3_dp/plots/nb_10/eval_vs_random.png), [heatmap_V_pi](../experiments/phase3_dp/plots/nb_10/heatmap_V_pi.png), [visited_nsa_hist](../experiments/phase3_dp/plots/nb_10/visited_nsa_hist.png) cho cả `NB=10` & `NB=14`) | Phase 3 | Kiểm chứng Toy MDP, benchmark 3 subprocess (`VI`, `PI-iter`, `PI-spsolve` + OS Peak RSS), đánh giá `100` ep thật vs `10k` Random |
-| **Báo cáo trực quan & Notebook** | [FINAL_REPORT.html](FINAL_REPORT.html), [QUESTIONS.md](QUESTIONS.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb) | Phase 1–3 | Báo cáo HTML tự chứa 11 ảnh Base64 + `Demo:` video links, 12 Q&A phản biện và walkthrough notebook |
-| **Dữ liệu Phase 3 (Study)** | [study_runs.csv](../experiments/lab1_foundations/results/study_runs.csv), [study_summary.json](../experiments/lab1_foundations/results/study_summary.json), [discrete_state_space_table.csv](../experiments/lab1_foundations/results/discrete_state_space_table.csv) | Phase 3 | Bảng chi tiết 33 runs 3-seed, tổng hợp VI vs PI vs Random và bảng trạng thái study |
-| **Biểu đồ Phase 3** | [cartpole_comparison.png](../experiments/lab1_foundations/plots/cartpole_comparison.png), [dp_convergence.png](../experiments/lab1_foundations/plots/dp_convergence.png), [bin_sweep.png](../experiments/lab1_foundations/plots/bin_sweep.png), [sample_budget_sweep.png](../experiments/lab1_foundations/plots/sample_budget_sweep.png) | Phase 3 | So sánh điều khiển DP vs Random và tốc độ hội tụ Bellman residual của VI vs PI |
-| **Audit chính thức** | [AUDIT_LAB1_PHASE1_PHASE2.md](../../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md) | Phase 1, 2 | Báo cáo kiểm định mã nguồn, dữ liệu, kiến trúc Archetype B và ma trận tuân thủ quy tắc |
-
-### 3.3. Artifact Runtime & Binary (Sinh khi chạy local, bị `.gitignore`)
-
-Theo [.gitignore](../../../.gitignore#L33-L41) và [LOGGING_CHECKPOINT_RULES.md](../../../agents/rules/LOGGING_CHECKPOINT_RULES.md), toàn bộ thư mục `runs/` và mọi tệp `.npz`, `.pt` đều bị chặn tự động khỏi Git:
-- `labs/lab1_rl_foundations/experiments/phase2_model_audit/results/cartpole_500k.npz` (`~14.4 MB`) và `nb_{4,6,8,10,14,18}/{counts_a0,counts_a1,n_sa}.npz` (xác minh qua `git check-ignore -v`).
-- `labs/lab1_rl_foundations/experiments/phase3_dp/results/nb_{10,14}/dp_solution.npz` (mảng `V` & `pi` nén, bị chặn tự động bởi `.gitignore`).
-- `labs/lab1_rl_foundations/experiments/{random_baseline,phase2_model_audit,phase3_dp,lab1_foundations}/runs/*`.
+`Python 3.13.14` · `gymnasium 1.4.0` · `numpy 2.5.1` · `matplotlib 3.11.0` · `scipy 1.18.0` · `psutil 7.2.2` · `pygame 2.6.1`
 
 ---
 
-## 4. Rà soát chi tiết từng Phase
+## 2. Môi trường CartPole-v1 & MountainCar-v0
 
-### 4.1. Phase 1 — Mục 1 đến Mục 3 (Cài đặt, Khảo sát môi trường, Random Agent)
+| Thuộc tính | `CartPole-v1` | `MountainCar-v0` |
+| :--- | :--- | :--- |
+| **Trạng thái quan sát** | 4 số thực liên tục: vị trí xe, tốc độ xe, góc gậy, tốc độ nghiêng | 2 số thực liên tục: vị trí xe, tốc độ xe |
+| **Hành động (Action)** | Rời rạc 2 lựa chọn: `0` (Đẩy trái), `1` (Đẩy phải) | Rời rạc 3 lựa chọn: `0` (Trái), `1` (Thả trôi), `2` (Phải) |
+| **Điểm thưởng / bước** | `+1` mỗi bước giữ được gậy (tối đa `500`) | `-1` mỗi bước chưa lên tới cờ (tối thiểu `-200`) |
+| **Điều kiện kết thúc** | Xe ra quá `±2.4` hoặc gậy nghiêng quá `±12°`, hoặc hết `500` bước | Xe lên tới cờ (vị trí `≥ 0.5`), hoặc hết `200` bước |
 
-- **Trạng thái:** **HOÀN THÀNH ĐẦY ĐỦ** — chuẩn hóa theo [PHASE1_REPORT.md](PHASE1_REPORT.md) và tái lập hoàn toàn qua [phase1_random_baseline.py](../src/phase1_random_baseline.py).
+### Ảnh mẫu HUD & Video demo trực quan
 
-> **5W1H — Phase 1 Random Agent Baseline (`200` episodes/môi trường, `seed = 42`, `window = 20`)**
-> - **What**: Return trung bình ± SD, median, min/max, nửa đầu vs nửa sau (`100` ep đầu → `100` ep sau), tỉ lệ đạt mục tiêu và `terminated` / `truncated`.
-> - **Why**: Tạo mốc chuẩn Random Agent cho Mục 1–3 và kiểm chứng không có hội tụ học tập.
-> - **When**: Đo ngày `2026-12-15T23:13:05+07:00`, `200` episodes/môi trường, `seed = 42`.
-> - **Where**: [phase1_summary.json](../experiments/random_baseline/results/phase1_summary.json), [cartpole-v1_rewards.png](../experiments/random_baseline/plots/cartpole-v1_rewards.png), [mountaincar-v0_rewards.png](../experiments/random_baseline/plots/mountaincar-v0_rewards.png); CPU Windows (`Python 3.13.14`, `gymnasium==1.4.0`).
-> - **Who**: Nhóm Lab 1 — phục vụ báo cáo Phase 1 và đánh giá học phần.
-> - **How**: `action_space.seed(42)`, `reset(seed=42 + ep)`, `RandomAgent` chọn đều độc lập với quan sát, vẽ MA `window = 20`.
+![Demo CartPole-v1 (demo_cartpole_hud.py): hiển thị trực tiếp 4 thông số state & điều kiện thua](../experiments/random_baseline/plots/cartpole_hud_demo.png)
 
-| Môi trường | Observation / Action | Mean ± Std | Min / Max | Nửa đầu → Nửa sau | `terminated` / `truncated` | Đạt mục tiêu |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| `CartPole-v1` | `Box(4,)` / `Discrete(2)` | **23.77 ± 14.05** *(chính xác `23.765`)* | `9 / 91` | `25.22 → 22.31` | `200 / 0` | `0 / 200 (0.0%)` |
-| `MountainCar-v0` | `Box(2,)` / `Discrete(3)` | **-200.00 ± 0.00** | `-200 / -200` | `-200.00 → -200.00` | `0 / 200` | `0 / 200 (0.0%)` |
+![Demo MountainCar-v0 (demo_mountaincar_hud.py): hiển thị trực tiếp vị trí, tốc độ & đích cờ](../experiments/random_baseline/plots/mountaincar_hud_demo.png)
 
-- **Kiểm tra câu hỏi [REQUIREMENT.md](REQUIREMENT.md):** Đủ 5/5 câu Mục 2 (kèm 2 ảnh HUD & 3 demo video) và 4/4 câu Mục 3 trong [PHASE1_REPORT.md](PHASE1_REPORT.md).
+- **CartPole-v1 (terminated / no truncate):** Demo: [`../experiments/random_baseline/media/cart_poly_no_truncate.mp4`](../experiments/random_baseline/media/cart_poly_no_truncate.mp4)
+- **CartPole-v1 (truncate tại 500 bước):** Demo: [`../experiments/random_baseline/media/cart_poly_truncate.mp4`](../experiments/random_baseline/media/cart_poly_truncate.mp4)
+- **CartPole-v1 (HUD cấu hình 3 chế độ `default` / `relaxed` / `no_truncate` — [demo_cartpole_hud_config_terminate.py](../src/demo/demo_cartpole_hud_config_terminate.py)):** Demo: [`../experiments/random_baseline/media/cartpole_config_terminate.mp4`](../experiments/random_baseline/media/cartpole_config_terminate.mp4)
+- **MountainCar-v0 (truncate & no truncate):** Demo: [`../experiments/random_baseline/media/mountain_car_truncate.mp4`](../experiments/random_baseline/media/mountain_car_truncate.mp4) *(riêng MountainCar: `no truncate = truncate` vì dễ nhìn)*
+- **MountainCar-v0 (HUD cấu hình 3 chế độ `default` / `relaxed` / `no_truncate` — [demo_mountain_car_hud_config_terminate.py](../src/demo/demo_mountain_car_hud_config_terminate.py)):** Demo: [`../experiments/random_baseline/media/mountain_car_config_terminate.mp4`](../experiments/random_baseline/media/mountain_car_config_terminate.mp4)
 
----
+### Trả lời 5 câu hỏi khảo sát (Mục 2)
 
-### 4.2. Phase 2 — Mục 4.1 đến Mục 4.3 (MDP, Rời rạc hóa, Ước lượng Model-Based MDP)
-
-- **Trạng thái:** **HOÀN THÀNH ĐẦY ĐỦ** — chuẩn hóa theo [PHASE2_REPORT.md](PHASE2_REPORT.md) (tách bạch bảng chỉ số trạng thái rời rạc `0..9999 + TERM` ở Mục 4.2 với phần ước lượng & kiểm định $\hat{P}, \hat{R}$ ở Mục 4.3, **tuyệt đối không chạy DP/VI**).
-
-> **5W1H — Phase 2 Model-Based MDP Audit (`N = 500,000` uniform samples, `seed = 42`, `NO DP/VI`)**
-> - **What**: Độ phủ cặp $(s, a)$ thực đo vs lý thuyết Poisson $1 - e^{-\lambda}$, `n_min`, `SE_worst`, `nnz`, $\hat{R}$, và so sánh độ dài `10,000` episodes Random thuần trong $\hat{P}$ với `10,000` episodes thật (`22.26 ± 11.92`, `SE = 0.12`).
-> - **Why**: Trả lời định lượng tác động của số bins (Mục 4.2), số mẫu cần thiết Q1 và độ chính xác mô hình Q2 (Mục 4.3).
-> - **When**: Đo ngày `2026-12-15T23:13:27+07:00`, `seed = 42`, tập `cartpole_500k.npz` (SHA-256 `ba5e0a7e...`, `r == 1.0`, `0%` out-of-bounds, `7.72%` terminated).
-> - **Where**: [summary.csv](../experiments/phase2_model_audit/results/summary.csv), [coverage_grid.csv](../experiments/phase2_model_audit/results/coverage_grid.csv), [q1_coverage_vs_lambda.png](../experiments/phase2_model_audit/plots/q1_coverage_vs_lambda.png), [q2_model_vs_real_dist.png](../experiments/phase2_model_audit/plots/q2_model_vs_real_dist.png); CPU Windows.
-> - **Who**: Nhóm Lab 1 — phục vụ báo cáo Phase 2 và đánh giá học phần.
-> - **How**: Lấy `500,000` mẫu đều trên `CARTPOLE_AUDIT_BOUNDS = [±2.4, ±3.0, ±12°, ±3.0]`, ước lượng ma trận thưa CSR trên 30 tổ hợp `(NB, N)`, mô phỏng 10k episodes thuần trong $\hat{P}$ và đo KS / Wasserstein-1.
-
-| `NB` | $N_B^4$ | $\lambda$ | Coverage (%) | `n_min` (`SE_worst`) | Model Random (10k ep) | Wasserstein-1 / KS | `unseen_stop` (%) | Kết luận |
-| ---: | ---: | ---: | ---: | :---: | :---: | :---: | ---: | :--- |
-| `4` | `256` | `976.56` | `100.00` | `879` (`0.017`) | `13.53 ± 9.40` | `8.73 / 0.429` | `0.00` | Quá thô (discretization bias lớn) |
-| `6` | `1,296` | `192.90` | `100.00` | `146` (`0.041`) | `15.40 ± 9.80` | `6.85 / 0.335` | `0.00` | Thô, cải thiện dần |
-| `8` | `4,096` | `61.04` | `100.00` | `33` (`0.087`) | `16.81 ± 10.21` | `5.44 / 0.273` | `0.00` | Phủ dày, sai số vừa |
-| **`10`** | **`10,000`** | **`25.00`** | **`100.00`** | **`9` (`0.167`)** | **`17.48 ± 10.26`** | **`4.77 / 0.235`** | **`0.00`** | **Baseline chuẩn an toàn (khuyến nghị)** |
-| `14` | `38,416` | `6.51` | `99.86` | `0` (`N/A`) | `19.14 ± 10.89` | `3.12 / 0.158` | `1.18` | Gần thật nhất ở `500k`, bắt đầu hở đuôi |
-| `18` | `104,976` | `2.38` | `90.75` | `0` (`N/A`) | `9.02 ± 6.77` | `13.24 / 0.610` | **`81.80`** | **Sụp đổ do thưa mẫu (bác bỏ ở 500k)** |
-
-- **Kiểm tra câu hỏi [REQUIREMENT.md](REQUIREMENT.md):** Đủ 6/6 câu (4.1, 4.2, 4.3), có bảng chỉ số trạng thái rời rạc `0..9999 + TERM`, định nghĩa Sample và ví dụ tra cứu CSR thực tế (`5555`, `5595`) trong [PHASE2_REPORT.md](PHASE2_REPORT.md).
+1. **Observation có bao nhiêu chiều?** CartPole có **4 thông số** (vị trí xe, tốc độ xe, góc gậy, tốc độ nghiêng). MountainCar có **2 thông số** (vị trí và tốc độ xe).
+2. **State space liên tục hay rời rạc?** **Liên tục** ở cả 2 môi trường vì các thông số là số thực thay đổi mượt, không đếm được thành từng giá trị rời rạc.
+3. **Action space rời rạc hay liên tục?** **Rời rạc**: CartPole có `2` nút bấm (trái/phải), MountainCar có `3` nút bấm (trái/giữ/phải).
+4. **Reward được tính như thế nào?** CartPole cộng `+1` mỗi bước chưa thua (giữ càng lâu điểm càng cao). MountainCar trừ `-1` mỗi bước để ép xe leo tới đích càng sớm càng tốt.
+5. **Khi nào episode kết thúc?** Khi **kết thúc tự nhiên** (CartPole: xe vượt biên `±2.4` hoặc gậy đổ quá `±12°`; MountainCar: xe chạm cờ ở vị trí `≥ 0.5`) hoặc **hết giới hạn thời gian** (`500` bước ở CartPole, `200` bước ở MountainCar).
 
 ---
 
-### 4.3. Phase 3 — Mục 4.4 đến hết Mục 5 (Dynamic Programming, Đánh giá & Bản chất thuật toán)
+## 3. Random Agent & Quy trình RL (200 ván, seed = 42)
 
-- **Trạng thái:** **HOÀN THÀNH ĐẦY ĐỦ** — gồm báo cáo chuyên sâu [PHASE3_REPORT.md](PHASE3_REPORT.md) trên ma trận CSR Phase 2 (`NB ∈ {10, 14}`, `experiments/phase3_dp/`) song song với pipeline Study 3-seed ([ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md), `experiments/lab1_foundations/`).
+| Môi trường | Điểm TB ± độ lệch (200 ván) | Thấp nhất / Cao nhất | 100 ván đầu → 100 ván sau | Tỉ lệ hoàn thành |
+| :--- | :---: | :---: | :---: | :---: |
+| **`CartPole-v1`** | **`23.76 ± 14.05`** *(đo 10k ván: `22.26 ± 11.92`)* | `9 / 91` | `25.22 → 22.31` | `0% (0/200)` |
+| **`MountainCar-v0`** | **`-200.00 ± 0.00`** | `-200 / -200` | `-200.00 → -200.00` | `0% (0/200)` |
 
-#### Bảng 4.3a — Phase 3 CSR Dynamic Programming trên mô hình Phase 2 (`NB ∈ {10, 14}`, `γ = 0.99`, `ε = 1e-6`, `ε_eval = 1e-7`, `3` subprocess/phương pháp)
+![CartPole-v1: điểm trung bình đi ngang quanh ~23, không hề cải thiện](../experiments/random_baseline/plots/cartpole-v1_rewards.png)
 
-| `NB` | Phương pháp | Vòng ngoài | Tổng sweep | Wall-clock (`mean ± std`) | Peak RSS (`+Δ` bộ giải) | Eval thật `100 ep` vs Random `22.26 ± 11.92` |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`10`** | **`VI`** | `969` | `969` | **`0.905 ± 0.051s`** | **`126.1 MB`** (`+0.2 MB`) | **`329.23 ± 114.11`** (`14.8×`, `min=157`, `17%` đạt `500`, `0/100` đổ gậy) |
-| **`10`** | **`PI-iter`** | **`8`** | `4,676` | `1.015 ± 0.036s` | `129.4 MB` (`+3.7 MB`) | Khớp `100.00%` `π_VI` (`max\|V_iter - V_direct\| = 6.64e-6 < 1e-5`) |
-| **`10`** | **`PI-spsolve`** | **`8`** | `8` solves | `10.099 ± 0.365s` | **`227.3 MB`** (`+101.6 MB`) | Khớp `100.00%` `π_VI` (tốn RAM do LU fill-in) |
-| **`14`** | **`VI`** | `1,376` | `1,376` | **`4.240 ± 0.442s`** | **`132.9 MB`** (`+6.2 MB`) | `325.32 ± 119.64` (`14.6×`, `min=138`, `18%` đạt `500`, `21.98%` state `V≥99`) |
-| **`14`** | **`PI-iter`** | **`11`** | `9,774` | `6.310 ± 0.066s` | `140.4 MB` (`+13.1 MB`) | Khớp `100.00%` `π_direct` (`max\|V_iter - V_direct\| = 1.96e-6 < 1e-5`) |
-| **`14`** | **`PI-spsolve`** | **`11`** | `11` solves | **`120.201 ± 11.126s`** | **`516.5 MB`** (`+389.0 MB`) | Bùng nổ thời gian (`28.3×` VI) & Peak RSS do LU fill-in |
+![MountainCar-v0: đường điểm phẳng lì tại -200 (thua 100%)](../experiments/random_baseline/plots/mountaincar-v0_rewards.png)
 
-> **5W1H — Phase 3 Dynamic Programming (VI vs PI) & Control Evaluation vs Random (3-Seed Study)**
-> - **What**: Chi phí lập kế hoạch (`iterations`, `evaluation_sweeps`, `backups`, `wall_seconds`, tỷ lệ hội tụ) và hiệu năng điều khiển trên Gymnasium thực (`mean_reward`, `paired_gain`, `std_reward`, `p10_reward`, `max_reward`, `truncated_episodes`).
-> - **Why**: So sánh VI vs PI (Mục 4.4), chứng minh mức cải thiện của DP so với Random Agent (Mục 4.5) và kiểm chứng khả năng mở rộng (Mục 5).
-> - **When**: Đo ngày `2026-12-14T20:54:14+07:00`, 3 base seeds `[42, 10042, 20042]`, cấu hình tham chiếu `10` bins (biên Gym default `±4.8 / ±0.41888 / ±4.0`), `2.000` ep thu mẫu rollout, $\gamma=0.99$, tolerance $10^{-5}$.
-> - **Where**: [study_summary.json](../experiments/lab1_foundations/results/study_summary.json), [study_runs.csv](../experiments/lab1_foundations/results/study_runs.csv), [cartpole_comparison.png](../experiments/lab1_foundations/plots/cartpole_comparison.png), [dp_convergence.png](../experiments/lab1_foundations/plots/dp_convergence.png); CPU Windows.
-> - **Who**: Nhóm Lab 1 — phục vụ đánh giá học phần.
-> - **How**: VI và PI giải trên cùng `EmpiricalMDP` với cùng ngưỡng dừng; thời gian đo bằng `perf_counter`; đánh giá điều khiển dùng `100` episodes ghép cặp `reset_seed` trên `CartPole-v1`.
+### Trả lời 4 câu hỏi Random Agent (Mục 3)
 
-#### Bảng 4.3b — So sánh Value Iteration vs Policy Iteration (Mục 4.4, Study 3-seed `10` bins)
-
-| Thuật toán | Hội tụ (33 runs) | Vòng lặp ngoài | Lượt Policy Evaluation | Tổng Backups | Thời gian (`perf_counter`) | Khớp hành động VI–PI | $\max \|V_{\text{VI}} - V_{\text{PI}}\|$ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Value Iteration (VI)** | `33 / 33` | `1.146,0 ± 0,0` | — | `443.507 ± 27.368` | **`83,92 ± 56,39 ms`** | `98,31 ± 1,47%` | `0,000995` |
-| **Policy Iteration (PI)** | `33 / 33` | **`6,67 ± 0,58`** | `5.566,3 ± 517,1` | `1.075.057 ± 49.156` | `130,74 ± 63,66 ms` | `98,31 ± 1,47%` | `0,000995` |
-
-#### Bảng 4.3c — Đánh giá & so sánh Policy DP vs Random Agent trên `CartPole-v1` (Mục 4.5, Study 3-seed)
-
-| Chiến lược | Mean Return ± SD giữa seed | Mức tăng ghép cặp (`paired_gain`) | SD giữa episode (TB) | Phân vị 10% (`p10`) | Max Return (TB) | Chạm TimeLimit 500 (`truncated`) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Random Agent** | `23,17 ± 1,63` | `0,00` *(mốc 3-seed)* | `13,71` | `11,63` | `79,33` | `0,00 / 100` |
-| **Value Iteration** | **`178,13 ± 9,98`** | **`+154,96 ± 8,74`** (`~7,69×`) | `73,64` | **`111,23`** | **`500,00`** | `2,67 / 100` |
-| **Policy Iteration** | **`178,13 ± 9,98`** | **`+154,96 ± 8,74`** (`~7,69×`) | `73,64` | **`111,23`** | **`500,00`** | `2,67 / 100` |
-
-- **Kiểm tra câu hỏi [REQUIREMENT.md](REQUIREMENT.md):** Đủ 2/2 câu so sánh Mục 4.4, đủ 3/3 tiêu chí đánh giá Mục 4.5 và đủ 5/5 câu hỏi bản chất thuật toán Mục 5 trong cả [PHASE3_REPORT.md](PHASE3_REPORT.md) (kèm [QUESTIONS.md](QUESTIONS.md) & [FINAL_REPORT.html](FINAL_REPORT.html)) và [ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md#5-value-iteration-và-policy-iteration).
+1. **Reward trung bình của Random Agent?** CartPole đạt **`23.76 ± 14.05`** (chưa tới 5% mức tối đa 500). MountainCar luôn nhận mức tệ nhất **`-200.00`**.
+2. **Có xu hướng tăng theo thời gian không?** **Không.** Nửa sau (`22.31`) còn thấp hơn nhẹ nửa đầu (`25.22`); MountainCar đứng yên ở `-200` từ đầu tới cuối.
+3. **Random Agent có hội tụ không?** **Không hội tụ về cách chơi tốt** vì không học hỏi gì sau mỗi ván — điểm trung bình chỉ ổn định quanh mức ăn may cố định.
+4. **Vì sao cần một policy học được?** Vì bấm ngẫu nhiên bỏ qua hoàn toàn góc gậy và điểm thưởng. Một chiến lược học được sẽ biết nhìn tình huống thực tế để đẩy đúng hướng và giữ thăng bằng lâu dài.
 
 ---
 
-## 5. Từ điển chỉ số (5W1H Metric Description Pairs)
+## 4. MDP & Dynamic Programming cho CartPole-v1
 
-Theo quy chuẩn [RESULTS_REPORTING.md §3](../../../agents/rules/RESULTS_REPORTING.md#3-metric-description-pairs):
+### 4.1. Mô hình hóa CartPole dưới dạng MDP
 
-| Chỉ số | Mô tả 5W1H (What / How / Why) |
-| :--- | :--- |
-| `mean_reward` / `std_reward` | **What**: Trung bình và độ lệch chuẩn tổng reward chưa chiết khấu mỗi episode. **How**: Phase 1 trên `200` ep (`seed=42`); Phase 3 trên `100` ep × 3 seeds. **Why**: Thước đo hiệu năng và độ ổn định chính. |
-| `lam` ($\lambda$) | **What**: Số mẫu trung bình trên mỗi cặp $(s, a)$ ở Phase 2. **How**: $\lambda = N / (2 N_B^4)$. **Why**: Biến điều khiển trực tiếp độ phủ Poisson $1 - e^{-\lambda}$ và phương sai ước lượng. |
-| `coverage_pct` / `n_min` / `se_worst` | **What**: Tỷ lệ cặp $(s, a)$ có ít nhất 1 mẫu, số mẫu ít nhất tại cặp yếu nhất và cận trên sai số chuẩn `0.5 / sqrt(n_min)`. **How**: Tính trên ma trận đếm CSR `n_sa`. **Why**: Phát hiện lỗ hổng dữ liệu và sai số đuôi. |
-| `wasserstein_dist` / `ks_stat` / `unseen_stop_pct` | **What**: Khoảng cách phân phối giữa `10k` ep Random trong $\hat{P}$ với `10k` ep thật và tỉ lệ dừng sớm do gặp cặp chưa từng thấy. **How**: `scipy.stats.wasserstein_distance`, `ks_2samp` và đếm `unseen_stops`. **Why**: Đo độ trung thực động lực học đa bước mà không cần DP. |
-| `paired_gain` | **What**: Mức tăng return của DP so với Random trên cùng tập `reset_seed` CartPole (Phase 3). **How**: $\frac{1}{N}\sum_i (R_{\text{DP}}^{(i)} - R_{\text{Random}}^{(i)})$. **Why**: Loại bỏ nhiễu trạng thái khởi tạo. |
-| `iterations` / `evaluation_sweeps` / `backups` / `wall_seconds` | **What**: Chi phí vòng lặp, số lượt quét, tổng số cập nhật Bellman và thời gian CPU (`perf_counter`) của VI vs PI. **How**: Ghi trực tiếp trong `solve_vi` / `solve_pi`. **Why**: So sánh tốc độ hội tụ và chi phí tính toán. |
+- **Trạng thái:** `4 biến liên tục` (vị trí, tốc độ, góc, tốc độ nghiêng) · **Hành động:** `Trái / Phải` · **Thưởng:** `+1 / bước` · **Hệ số chiết khấu:** `0.99` · **Kết thúc:** vượt biên `±2.4` hoặc đổ quá `±12°`.
+- **Vì sao CartPole không phải MDP hữu hạn?** Vì 4 thông số trạng thái đều là **số thực liên tục** nên có vô số tình huống khác nhau, không thể đếm hay liệt kê thành một bảng hữu hạn.
+- **Vì sao không áp dụng trực tiếp DP được?** DP dạng bảng cần 2 điều kiện mà CartPole không có sẵn: **(1) danh sách trạng thái hữu hạn** để lập bảng tính điểm, và **(2) biết trước luật chuyển trạng thái** sau mỗi hành động.
 
----
+### 4.2. Rời rạc hóa trạng thái (State Discretization)
 
-## 6. Tồn đọng, Rủi ro & Hành động đề xuất trước khi nộp
-
-*(Đối chiếu đầy đủ với kế hoạch hành động trong [AUDIT_LAB1_PHASE1_PHASE2.md §12](../../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md#12-prioritized-action-plan).)*
-
-| # | Hạng mục tồn đọng | Mức độ | Phạm vi | Trạng thái / Hành động đề xuất |
-| :-: | :--- | :---: | :--- | :--- |
-| 1 | **Tách báo cáo Phase 3 & nối Phase 2 CSR sang Phase 3 DP** | Đã xử lý | Phase 3 | **HOÀN TẤT (`2026-12-21`)** — đã bổ sung [PHASE3_REPORT.md](PHASE3_REPORT.md), [run_phase3_dp.py](../src/run_phase3_dp.py), [FINAL_REPORT.html](FINAL_REPORT.html), [QUESTIONS.md](QUESTIONS.md) và [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb) (`L1A-3`). |
-| 2 | **Nhật ký AI–Human của các thành viên khác** | Trung bình | Quản trị nhóm | [huy.md](../../../docs/AI-Human-logs/huy.md) đã hoàn tất; cần hoàn thiện [nhat.md](../../../docs/AI-Human-logs/nhat.md) và cập nhật [thanh.md](../../../docs/AI-Human-logs/thanh.md) (`L1A-8`). |
-| 3 | **Vệ sinh cấu hình repo chung** | Nhỏ | Repo chung | Đồng bộ `requires-python` trong [pyproject.toml](../../../pyproject.toml#L10) (`L1A-5`), sửa 3 liên kết `../../labs/...` trong [DESIGN.md](../../../docs/DESIGN.md#L107-L109) và gộp [pytest.ini](../../../pytest.ini) (`L1A-8`). |
-
----
-
-## 7. Lệnh tái lập & Kiểm chứng
-
-Chạy từ thư mục gốc repository (`Reinforcement_Learning_Course`):
-
-```powershell
-# 1. Tái lập Phase 1 (khảo sát môi trường + Random Agent 200 ep, seed=42, window=20)
-python -m labs.lab1_rl_foundations.src.phase1_random_baseline --env both --episodes 200 --seed 42 --window 20
-# Demo HUD trực quan (chạy cục bộ có giao diện Pygame):
-python -m labs.lab1_rl_foundations.src.demo_cartpole_hud
-python -m labs.lab1_rl_foundations.src.demo_mountaincar_hud
-
-# 2. Tái lập Phase 2 (500k uniform samples, 6 NB x 5 N, Q1 Coverage vs lambda & Q2 Model vs Real, NO DP/VI)
-python -m labs.lab1_rl_foundations.src.run_phase2_audit --sampling uniform --seed 42
-
-# 3. Tái lập Phase 3 CSR Dynamic Programming trên mô hình Phase 2 (NB=10 & 14, 3 subprocess/phương pháp)
-python -m labs.lab1_rl_foundations.src.run_phase3_dp --bins 10 14 --runs 3 --gamma 0.99 --eps 1e-6 --eps-eval 1e-7 --seed 42
-
-# 4. Tái lập Phase 3 Study 3-seed (VI/PI vs Random trên config_lab1.yaml)
-python -m labs.lab1_rl_foundations.src.run_lab1
-python -m labs.lab1_rl_foundations.src.run_study
-
-# 5. Kiểm thử tự động toàn dự án & kiểm tra import
-python -c "import src, labs; print('Imports OK')"
-python -m pytest tests labs/lab1_rl_foundations/tests -m "not gpu" -v
+```text
+Giới hạn 4 chiều (vị trí ±2.4 · tốc độ ±3 · góc ±12° · tốc độ góc ±3)
+  → Chia đều thành NB khoảng (gán mỗi chiều 1 số thứ tự)
+  → Gộp thành 1 mã ô duy nhất: 0 .. NB^4 - 1 + 1 ô thua (TERM)
+  → Ví dụ 10 bins: 10,000 ô thường + 1 ô thua
 ```
+
+- **Nếu tăng số bins thì điều gì xảy ra?** Tổng số ô tăng vọt theo lũy thừa bậc 4 (**`10k → 38.4k → 105k` ô**). Ô nhỏ hơn giúp mô tả tình huống sát thực tế hơn, nhưng nếu giữ nguyên 500k mẫu thì **mỗi ô bị chia quá ít dữ liệu**, sinh nhiều ô trống và dự đoán nhiễu.
+- **Trade-off độ chính xác vs chi phí tính toán?** Tăng từ **10 lên 14 bins** (cùng 500k mẫu): VI chậm hơn **`4.7×`** (`0.91s → 4.24s`), giải trực tiếp chậm hơn **`11.9×`** (`10.1s → 120.2s`, tốn thêm `389 MB` RAM), trong khi điểm chơi thật không tăng mà còn giảm nhẹ (**`329.2 → 325.3`**). ⇒ **`10 bins`** là điểm cân bằng hợp lý nhất.
+
+### 4.3. Xây dựng Model-Based MDP từ Samples (500,000 bước mẫu lấy đều, seed = 42)
+
+$$\hat{P}(s' \mid s, a) = \frac{\text{Số lần đi } (s, a \to s')}{\text{Tổng số lần gặp } (s, a)}, \qquad \hat{R}(s, a) = 1.000 \text{ (mọi cặp đã gặp)}$$
+
+| Số bins | Tổng số ô | TB mẫu / cặp | Độ phủ (Coverage) | Ô ít mẫu nhất | Điểm mô phỏng (10k ván) | Dừng do gặp ô trống |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `4` | `256` | `976.6` | `100.00%` | `879 mẫu` | `13.5 ± 9.4` | `0.0%` |
+| `6` | `1,296` | `192.9` | `100.00%` | `146 mẫu` | `15.4 ± 9.8` | `0.0%` |
+| `8` | `4,096` | `61.0` | `100.00%` | `33 mẫu` | `16.8 ± 10.2` | `0.0%` |
+| **`10`** | **`10,000`** | **`25.0`** | **`100.00%`** | **`9 mẫu`** | **`17.5 ± 10.3`** | **`0.0%`** |
+| `14` | `38,416` | `6.5` | `99.86%` | `0 mẫu` | `19.1 ± 10.9` | `1.2%` |
+| `18` | `104,976` | `2.4` | `90.75%` | `0 mẫu` | `9.0 ± 6.8` | `81.8%` |
+
+![Q1: Khi mật độ vượt 5–25 mẫu/cặp, độ phủ tiến sát 100% đúng đường lý thuyết](../experiments/phase2_model_audit/plots/q1_coverage_vs_lambda.png)
+
+![Q2: Mô phỏng tiến sát game thật (22.3 bước) ở 14 bins (19.1), rồi gãy mạnh ở 18 bins (9.0)](../experiments/phase2_model_audit/plots/q2_model_vs_real_dist.png)
+
+- **Cần bao nhiêu samples để ước lượng tốt?** Cần trung bình từ **5 mẫu/cặp** để phủ gần kín (`~99.3%`), và từ **25 mẫu/cặp** để phủ **100% không còn ô trống**. Với 500k mẫu chỉ lưới tối đa **`10 bins`** đạt mức này (lưới 18 bins cần tới **`~5.25 triệu mẫu`**).
+- **Model ước lượng có chính xác không?** **Chỉ là bản xấp xỉ, không tuyệt đối.** Điểm thưởng ước lượng đúng 100% (vì luôn `+1`), còn luật chuyển trạng thái bị lệch do **gộp ô quá thô** ở lưới nhỏ (chết sớm hơn game thật `22.3` bước) và **thiếu dữ liệu** ở 18 bins (`81.8%` ván dừng vì gặp ô trống).
+
+### 4.4. Áp dụng Dynamic Programming (Value Iteration vs Policy Iteration)
+
+- **Kiểm chứng:** Bài toán mẫu 2 trạng thái khớp chuẩn ✓ · Lặp vs Giải trực tiếp sai lệch `< 0.00001` ✓ · Chiến lược VI & PI khớp `100%` (`10 bins`) và `99.97%` (`14 bins`) ✓ · Đo RAM thật trên 3 tiến trình độc lập.
+
+| Số bins | Phương pháp | Số vòng ngoài | Tổng lượt quét | Thời gian chạy (3 lần) | RAM đỉnh (tăng thêm) | Chi phí / vòng |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`10`** | **Value Iteration (VI)** | `969` | `969` | **`0.905 ± 0.051s`** | **`126.1 MB` (`+0.2 MB`)** | `0.93 ms` |
+| `10` | **PI — Đánh giá lặp (PI-iter)** | **`8`** | `4,676` | `1.015 ± 0.036s` | `129.4 MB` (`+3.7 MB`) | `126.9 ms` |
+| `10` | **PI — Giải trực tiếp (spsolve)** | **`8`** | `8 lần giải hệ` | `10.099 ± 0.365s` | **`227.3 MB` (`+101.6 MB`)** | **`1,262 ms`** |
+| **`14`** | **Value Iteration (VI)** | `1,376` | `1,376` | **`4.240 ± 0.442s`** | **`132.9 MB` (`+6.2 MB`)** | `3.08 ms` |
+| `14` | **PI — Đánh giá lặp (PI-iter)** | **`11`** | `9,774` | `6.310 ± 0.066s` | `140.4 MB` (`+13.1 MB`) | `573.6 ms` |
+| `14` | **PI — Giải trực tiếp (spsolve)** | **`11`** | `11 lần giải hệ` | **`120.201 ± 11.126s`** | **`516.5 MB` (`+389.0 MB`)** | **`10,927 ms`** |
+
+![Q1 (10 bins): VI cần 969 lượt quét, ít hơn nhiều so với PI lặp (4,676)](../experiments/phase3_dp/plots/nb_10/convergence.png)
+
+![Q2 (10 bins): giải trực tiếp chậm gấp 11.2× và tốn thêm 101.6 MB RAM](../experiments/phase3_dp/plots/nb_10/resources.png)
+
+![Q2 (14 bins): giải trực tiếp vọt lên 120.2 giây và tốn thêm 389 MB RAM](../experiments/phase3_dp/plots/nb_14/resources.png)
+
+- **Q1. Phương pháp nào hội tụ nhanh hơn?** **Theo số vòng đổi chiến lược:** PI ít hơn hẳn (chỉ `8` vòng so với `969` vòng của VI). **Theo thời gian chạy thật:** **VI nhanh nhất** (`0.905s` / `4.24s`), sát sau là PI lặp (`1.015s` / `6.31s`); còn PI giải trực tiếp chậm nhất (**chậm hơn VI `11×–28×`**).
+- **Q2. Phương pháp nào tốn tài nguyên hơn?** **PI giải trực tiếp (`spsolve`) tốn tài nguyên nhất:** ngốn `227.3 MB` (`10 bins`) rồi vọt lên `516.5 MB` (`+389 MB`) và `10.9 giây/vòng` ở `14 bins` vì bảng trung gian khi giải hệ phương trình 4 chiều bị phình dày rất mạnh (LU fill-in). **VI nhẹ nhất.**
+
+### 4.5. Đánh giá & So sánh Policy DP vs Random Agent (chơi trên CartPole-v1 thật, 100 ván)
+
+| Tiêu chí | Kết quả nổi bật | Chi tiết |
+| :--- | :---: | :--- |
+| **1. Reward trung bình** | **`329.2 vs 22.3` (gấp `14.8×`)** | `10 bins` đạt `329.2 ± 114.1` (ván tệ nhất `157` vẫn cao hơn ván tốt nhất của Random là `113`; `17%` đạt tối đa `500`). `14 bins` đạt `325.3 ± 119.6` (`18%` đạt `500`). |
+| **2. Tốc độ hội tụ** | **`0.905s` vs Không học** | Random không học nên không hội tụ. DP tìm ra chiến lược tối ưu chỉ sau `0.905 giây` (`969` lượt quét VI hoặc `8` vòng PI ở `10 bins`). |
+| **3. Độ ổn định** | **`0/100` ván bị đổ gậy** | Ổn định hơn rõ rệt so với Random (độ dao động tương đối `34.7%` vs `53.6%`). Cả 100 ván đều giữ gậy đứng vững; các ván dừng sớm chỉ do xe trôi chạm biên ngang (vì dữ liệu lấy đều thay vì tập trung vào đường đi thật). |
+
+![Biểu đồ hộp trên CartPole-v1 thật: chiến lược DP vượt xa Random Agent (~14.8×)](../experiments/phase3_dp/plots/nb_10/eval_vs_random.png)
+
+![Bản đồ giá trị & quyết định (góc gậy × tốc độ nghiêng): DP tự học quy tắc đẩy xe đón theo hướng gậy đổ](../experiments/phase3_dp/plots/nb_10/heatmap_V_pi.png)
+
+---
+
+## 5. Phân tích bản chất thuật toán (5 câu trọng tâm)
+
+1. **DP có cần mô hình môi trường không?**
+   **Có — bắt buộc.** Muốn chọn hành động tốt nhất, DP phải biết trước xác suất rơi vào từng tình huống kế tiếp và phần thưởng tương ứng. Khi chạy DP ở Phase 3, thuật toán chỉ tính toán trên bảng mô hình đã ước lượng ở Phase 2 chứ không chơi thử trên môi trường thật.
+2. **Vì sao phải ước lượng xác suất chuyển trạng thái trước khi chạy DP?**
+   Vì môi trường thật như CartPole là hộp đen vật lý, không cung cấp sẵn bảng xác suất "bấm nút này sẽ sang ô nào". Không ước lượng trước thì DP không có đầu vào — và nếu ước lượng thiếu mẫu (như ở 14 bins), mô hình bị ảo tưởng (`22%` số ô tưởng sống mãi) khiến chiến lược bị lệch.
+3. **Với 100,000 trạng thái (18 bins), DP còn khả thi không?**
+   **Không còn khả thi thực tế.** Cách giải trực tiếp sẽ quá tải RAM và thời gian. Nhưng rào cản lớn hơn là **thiếu dữ liệu**: với 500k mẫu chia cho 105 nghìn ô, trung bình chỉ có `2.4` mẫu/cặp nên tới **`81.8%`** ván mô phỏng gãy do ô trống; muốn đủ dữ liệu phải thu tới **`~5.25 triệu mẫu`**.
+4. **Vì sao DP khó áp dụng trực tiếp cho môi trường liên tục?**
+   DP dạng bảng phải lưu điểm cho từng ô rời rạc, còn môi trường liên tục có vô số trạng thái. Khi ép chia ô đều, số lượng ô phình to theo cấp số mũ ("lời nguyền số chiều"): chia ít ô thì thô và mất chi tiết (làm xe trôi biên), chia nhiều ô thì thiếu dữ liệu nghiêm trọng.
+5. **Ưu điểm và nhược điểm lớn nhất của Model-Based DP?**
+   - **Ưu điểm lớn nhất:** Khi đã có mô hình đủ tốt, DP tìm ra chiến lược tối ưu rất nhanh, ổn định và không cần chơi thử thêm trên môi trường thật (chỉ `0.905 giây` đã nâng điểm lên `329.2`, gấp `14.8×` Random).
+   - **Nhược điểm lớn nhất:** Phụ thuộc hoàn toàn vào chất lượng mô hình ước lượng (mô hình sai thì chiến lược sai theo) và nhanh chóng bế tắc khi bài toán liên tục hoặc có nhiều chiều trạng thái.

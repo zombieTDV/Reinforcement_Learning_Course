@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Lab Layout; §6 Implementation & Reproduction.
 - **References**: [Assignment](../../docs/assignments/Lab1.pdf), [requirements](docs/REQUIREMENT.md), [Q&A](docs/QUESTIONS.md), [definition](../../docs/DEFINE.md), [design](../../docs/DESIGN.md), [audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md), [reporting rules](../../agents/rules/RESULTS_REPORTING.md).
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-21T11:40:00+07:00
+- **Last Updated**: 2026-12-21T13:28:00+07:00
 
 ---
 
@@ -61,7 +61,7 @@
 ## 5. Lab Layout
 
 - [Code](src/), [tests](tests/), [walkthrough notebook](notebooks/01_lab1_foundations_walkthrough.ipynb), [Phase 3 study config](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
-- Reports: [Requirements](docs/REQUIREMENT.md), [Minimum knowledge guide](docs/LAB1_KNOWLEDGE.md), [Phase 1 report](docs/PHASE1_REPORT.md), [Phase 2 report](docs/PHASE2_REPORT.md), [Phase 3 CSR DP report](docs/PHASE3_REPORT.md), [Q&A](docs/QUESTIONS.md), [Standalone HTML report](docs/FINAL_REPORT.html), [Phase 3 3-seed study answers](docs/ANALYSIS_ANSWERS.md), [3-phase final report](docs/FINAL_REPORT.md), [status](docs/progress/LAB1_STATUS.md), and [formal Phase 1–2 audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
+- Reports: [Requirements](docs/REQUIREMENT.md), [Minimum knowledge guide](docs/LAB1_KNOWLEDGE.md), [Phase 1 report](docs/PHASE1_REPORT.md), [Phase 2 report](docs/PHASE2_REPORT.md), [Phase 3 CSR DP report](docs/PHASE3_REPORT.md), [Q&A](docs/QUESTIONS.md), [Final report (Markdown)](docs/FINAL_REPORT.md), [Standalone HTML report](docs/FINAL_REPORT.html), [Input/Output & artifact map](docs/INPUT_OUTPUT.md), [Phase 3 3-seed study answers](docs/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md), and [formal Phase 1–2 audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
 - Result indices: [Phase 1 results & demo media index](experiments/random_baseline/results/README.md), [Phase 2 model audit results index](experiments/phase2_model_audit/results/README.md), [Phase 3 CSR DP results index](experiments/phase3_dp/results/README.md), and [Phase 3 study results index](experiments/lab1_foundations/results/README.md).
 
 ---
@@ -76,6 +76,9 @@ python -m labs.lab1_rl_foundations.src.phase1_random_baseline --env both --episo
 # Interactive Pygame HUD demos (local desktop):
 python -m labs.lab1_rl_foundations.src.demo_cartpole_hud
 python -m labs.lab1_rl_foundations.src.demo_mountaincar_hud
+# Configurable 3-mode HUD demos (default / relaxed / no_truncate):
+python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_hud_config_terminate --mode all --episodes 3
+python -m labs.lab1_rl_foundations.src.demo.demo_mountain_car_hud_config_terminate --mode all --episodes 3
 
 # Phase 2: 500k uniform Model-Based MDP audit across 6 NB grids & 5 sample budgets (no DP/VI)
 python -m labs.lab1_rl_foundations.src.run_phase2_audit --sampling uniform --seed 42
@@ -91,7 +94,7 @@ python -m labs.lab1_rl_foundations.src.run_study
 python -m pytest tests labs/lab1_rl_foundations/tests -m "not gpu" -v
 ```
 
-- [phase1_random_baseline.py](src/phase1_random_baseline.py) publishes `experiments/random_baseline/results/phase1_summary.json` and two learning curve PNGs in `experiments/random_baseline/plots/` (alongside HUD demo screenshots and 3 MP4 demo videos in `experiments/random_baseline/media/`).
+- [phase1_random_baseline.py](src/phase1_random_baseline.py) publishes `experiments/random_baseline/results/phase1_summary.json` and two learning curve PNGs in `experiments/random_baseline/plots/` (alongside HUD demo screenshots and 5 MP4 demo videos in `experiments/random_baseline/media/`).
 - [run_phase2_audit.py](src/run_phase2_audit.py) generates the gitignored `cartpole_500k.npz` + per-NB CSR `.npz` matrices and publishes tracked `summary.csv`, `coverage_grid.csv`, `.meta.json`, `.sha256`, `nb_*/metrics.json`, and 2 PNG plots under `experiments/phase2_model_audit/`.
 - [run_phase3_dp.py](src/run_phase3_dp.py) reads read-only Phase 2 CSR matrices (`NB ∈ {10, 14}`), benchmarks `VI`, `PI-iter`, and `PI-spsolve` in isolated subprocesses with native OS Peak RSS (`psutil`), and publishes tracked JSON/CSV/PNG artifacts (plus gitignored `dp_solution.npz`) under `experiments/phase3_dp/`.
 - [run_lab1.py](src/run_lab1.py) and [run_study.py](src/run_study.py) execute the Phase 3 3-seed DP study (`--resume` supported via portable PyTorch checkpoints).

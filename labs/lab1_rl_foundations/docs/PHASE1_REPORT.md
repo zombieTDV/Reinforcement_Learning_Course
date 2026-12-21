@@ -4,9 +4,9 @@
 - **Purpose**: Trình bày đầy đủ kết quả Mục 1–3 của đề Lab 1 (cài đặt thư viện, khảo sát hai môi trường, thực nghiệm Random Agent 200 episodes/môi trường với `seed=42`, `window=20` và trả lời toàn bộ câu hỏi phân tích).
 - **Overview Pipeline**: Cài đặt `gymnasium` / `numpy` / `matplotlib` → khảo sát metadata môi trường qua [env_inspection.py](../src/env_inspection.py) → chạy Random Agent 200 episodes qua [phase1_random_baseline.py](../src/phase1_random_baseline.py) → xuất JSON tổng hợp và hai biểu đồ đường học.
 - **Detailed Plan**: §1 Chuẩn bị thư viện & cấu hình thực nghiệm; §2 Khảo sát môi trường (Mục 2 & trả lời 5 câu hỏi); §3 Random Agent 200 episodes (Mục 3, khối 5W1H, biểu đồ & trả lời 4 câu hỏi); §4 Kiểm tra hoàn thành Phase 1 & lệnh tái lập.
-- **References**: [Lab1.pdf](../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](REQUIREMENT.md), [phase1_random_baseline.py](../src/phase1_random_baseline.py), [env_inspection.py](../src/env_inspection.py), [demo_cartpole_hud.py](../src/demo_cartpole_hud.py), [demo_mountaincar_hud.py](../src/demo_mountaincar_hud.py), [phase1_summary.json](../experiments/random_baseline/results/phase1_summary.json), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [Lab1.pdf](../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](REQUIREMENT.md), [phase1_random_baseline.py](../src/phase1_random_baseline.py), [env_inspection.py](../src/env_inspection.py), [demo_cartpole_hud.py](../src/demo_cartpole_hud.py), [demo_mountaincar_hud.py](../src/demo_mountaincar_hud.py), [demo_cartpole_hud_config_terminate.py](../src/demo/demo_cartpole_hud_config_terminate.py), [demo_mountain_car_hud_config_terminate.py](../src/demo/demo_mountain_car_hud_config_terminate.py), [phase1_summary.json](../experiments/random_baseline/results/phase1_summary.json), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-11T15:39:00+07:00
-- **Last Updated**: 2026-12-21T10:50:00+07:00
+- **Last Updated**: 2026-12-21T13:28:00+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -59,7 +59,7 @@ Metadata của hai môi trường được trích xuất trực tiếp từ Gymn
 
 ### Trực quan demo HUD & Video minh họa
 
-Hai script chạy trực quan kèm HUD hiển thị trạng thái, hành động, reward theo thời gian thực (`30 FPS`): [demo_cartpole_hud.py](../src/demo_cartpole_hud.py) và [demo_mountaincar_hud.py](../src/demo_mountaincar_hud.py).
+Hai script chạy trực quan kèm HUD hiển thị trạng thái, hành động, reward theo thời gian thực (`30 FPS`): [demo_cartpole_hud.py](../src/demo_cartpole_hud.py) và [demo_mountaincar_hud.py](../src/demo_mountaincar_hud.py); cùng hai bản mở rộng cấu hình trực tiếp 3 chế độ (`default` / `relaxed` / `no_truncate`) và `N_EPISODES`: [demo_cartpole_hud_config_terminate.py](../src/demo/demo_cartpole_hud_config_terminate.py) và [demo_mountain_car_hud_config_terminate.py](../src/demo/demo_mountain_car_hud_config_terminate.py).
 
 ![CartPole-v1 Live State HUD Demo](../experiments/random_baseline/plots/cartpole_hud_demo.png)
 
@@ -67,7 +67,9 @@ Hai script chạy trực quan kèm HUD hiển thị trạng thái, hành động
 
 - **CartPole-v1 (terminated / không truncate):** Demo: [`../experiments/random_baseline/media/cart_poly_no_truncate.mp4`](../experiments/random_baseline/media/cart_poly_no_truncate.mp4)
 - **CartPole-v1 (truncate tại 500 bước):** Demo: [`../experiments/random_baseline/media/cart_poly_truncate.mp4`](../experiments/random_baseline/media/cart_poly_truncate.mp4)
+- **CartPole-v1 (HUD cấu hình 3 chế độ `default` / `relaxed` / `no_truncate`):** Demo: [`../experiments/random_baseline/media/cartpole_config_terminate.mp4`](../experiments/random_baseline/media/cartpole_config_terminate.mp4)
 - **MountainCar-v0 (truncate & no truncate):** Demo: [`../experiments/random_baseline/media/mountain_car_truncate.mp4`](../experiments/random_baseline/media/mountain_car_truncate.mp4) *(riêng MountainCar: `no truncate = truncate` vì dễ nhìn)*
+- **MountainCar-v0 (HUD cấu hình 3 chế độ `default` / `relaxed` / `no_truncate`):** Demo: [`../experiments/random_baseline/media/mountain_car_config_terminate.mp4`](../experiments/random_baseline/media/mountain_car_config_terminate.mp4)
 
 ### Trả lời 5 câu hỏi khảo sát môi trường (Mục 2)
 

@@ -180,6 +180,8 @@ def test_hud_demos_import_cleanly_headless() -> None:
     for mod_name in (
         "labs.lab1_rl_foundations.src.demo_cartpole_hud",
         "labs.lab1_rl_foundations.src.demo_mountaincar_hud",
+        "labs.lab1_rl_foundations.src.demo.demo_cartpole_hud_config_terminate",
+        "labs.lab1_rl_foundations.src.demo.demo_mountain_car_hud_config_terminate",
     ):
         mod = importlib.import_module(mod_name)
         assert callable(getattr(mod, "main", None))
@@ -192,7 +194,14 @@ def test_demo_media_html_and_notebook_integrity() -> None:
         assert p.is_file()
         assert p.read_bytes().startswith(PNG_MAGIC)
 
-    for mp4_name in ("cart_poly_no_truncate.mp4", "cart_poly_truncate.mp4", "mountain_car_truncate.mp4"):
+    expected_videos = (
+        "cart_poly_no_truncate.mp4",
+        "cart_poly_truncate.mp4",
+        "cartpole_config_terminate.mp4",
+        "mountain_car_truncate.mp4",
+        "mountain_car_config_terminate.mp4",
+    )
+    for mp4_name in expected_videos:
         v = rb_root / "media" / mp4_name
         assert v.is_file()
         assert v.stat().st_size > 100_000
@@ -201,12 +210,19 @@ def test_demo_media_html_and_notebook_integrity() -> None:
     assert html_path.is_file()
     html_text = html_path.read_text(encoding="utf-8")
     assert "$" not in html_text
-    assert "cart_poly_no_truncate.mp4" in html_text
-    assert "mountain_car_truncate.mp4" in html_text
+    for mp4_name in expected_videos:
+        assert mp4_name in html_text
+
+    final_md = (LAB_ROOT / "docs" / "FINAL_REPORT.md").read_text(encoding="utf-8")
+    for mp4_name in expected_videos:
+        assert mp4_name in final_md
 
     nb_path = LAB_ROOT / "notebooks" / "01_lab1_foundations_walkthrough.ipynb"
     assert nb_path.is_file()
-    nb = json.loads(nb_path.read_text(encoding="utf-8"))
+    nb_raw = nb_path.read_text(encoding="utf-8")
+    for mp4_name in expected_videos:
+        assert mp4_name in nb_raw
+    nb = json.loads(nb_raw)
     assert len(nb["cells"]) >= 8
     first_cell_text = "".join(nb["cells"][0]["source"])
     assert "## References & Consumed Artifacts" in first_cell_text
@@ -223,6 +239,8 @@ def test_lab1_reports_links_and_phase3_metric_parity() -> None:
         LAB_ROOT / "docs" / "PHASE3_REPORT.md",
         LAB_ROOT / "docs" / "QUESTIONS.md",
         LAB_ROOT / "docs" / "FINAL_REPORT.md",
+        LAB_ROOT / "docs" / "INPUT_OUTPUT.md",
+        LAB_ROOT / "docs" / "LAB1_KNOWLEDGE.md",
         LAB_ROOT / "docs" / "progress" / "LAB1_STATUS.md",
         LAB_ROOT / "experiments" / "random_baseline" / "results" / "README.md",
         LAB_ROOT / "experiments" / "phase2_model_audit" / "results" / "README.md",
