@@ -19,6 +19,7 @@ from labs.lab1_rl_foundations.src.audit_plots import (
     plot_coverage_vs_lambda,
     plot_model_vs_real_distribution,
 )
+from labs.lab1_rl_foundations.src.config import CSR_CONFIG_PATH, load_csr_config
 from labs.lab1_rl_foundations.src.model_audit import (
     CARTPOLE_AUDIT_BOUNDS,
     SamplingMode,
@@ -56,15 +57,22 @@ def _load_or_generate_raw(
     sampling: SamplingMode,
     seed: int,
     force_regen: bool,
+    bounds: tuple[tuple[float, float], ...] = CARTPOLE_AUDIT_BOUNDS,
 ):
     meta_path = meta_dir / f"{raw_path.stem}.meta.json"
     can_reuse = False
     if not force_regen and raw_path.exists() and meta_path.exists():
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        meta_bounds = tuple((float(lo), float(hi)) for lo, hi in meta.get("bounds", []))
         if (
             meta.get("sampling") == sampling
             and int(meta.get("seed", -1)) == seed
             and int(meta.get("n_samples", -1)) == n_samples
+            and len(meta_bounds) == len(bounds)
+            and all(
+                np.isclose(m_lo, b_lo, atol=1e-9) and np.isclose(m_hi, b_hi, atol=1e-9)
+                for (m_lo, m_hi), (b_lo, b_hi) in zip(meta_bounds, bounds, strict=True)
+            )
         ):
             can_reuse = True
 
@@ -74,7 +82,7 @@ def _load_or_generate_raw(
     dataset = generate_raw_cartpole_dataset(
         n_samples=n_samples,
         sampling=sampling,
-        bounds=CARTPOLE_AUDIT_BOUNDS,
+        bounds=bounds,
         seed=seed,
     )
     saved = save_raw_dataset(
@@ -82,25 +90,38 @@ def _load_or_generate_raw(
         npz_path=raw_path,
         sampling=sampling,
         seed=seed,
-        bounds=CARTPOLE_AUDIT_BOUNDS,
+        bounds=bounds,
         repo_root=REPO_ROOT,
         meta_dir=meta_dir,
     )
     return dataset, saved.metadata
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sampling", choices=("uniform", "rollout"), default="uniform")
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--n-samples", type=int, default=500_000)
-    parser.add_argument("--bins", type=int, nargs="+", default=list(DEFAULT_BINS_GRID))
-    parser.add_argument("--n-grid", type=int, nargs="+", default=list(DEFAULT_N_GRID))
-    parser.add_argument("--real-episodes", type=int, default=10_000)
-    parser.add_argument("--model-episodes", type=int, default=10_000)
+    parser.add_argument("--config", type=Path, default=CSR_CONFIG_PATH)
+    parser.add_argument("--sampling", choices=("uniform", "rollout"), default=None)
+    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--n-samples", type=int, default=None)
+    parser.add_argument("--bins", type=int, nargs="+", default=None)
+    parser.add_argument("--n-grid", type=int, nargs="+", default=None)
+    parser.add_argument("--real-episodes", type=int, default=None)
+    parser.add_argument("--model-episodes", type=int, default=None)
     parser.add_argument("--output-root", type=Path, default=DEFAULT_EXPERIMENT_ROOT)
     parser.add_argument("--force-regen", action="store_true")
-    return parser.parse_args()
+    args = parser.parse_args(argv)
+
+    cfg = load_csr_config(args.config)
+    p2 = cfg["phase2"]
+    args.sampling = p2["sampling"] if args.sampling is None else args.sampling
+    args.seed = cfg["seed"] if args.seed is None else args.seed
+    args.n_samples = p2["n_samples"] if args.n_samples is None else args.n_samples
+    args.bins = list(p2["bins"]) if args.bins is None else args.bins
+    args.n_grid = list(p2["n_grid"]) if args.n_grid is None else args.n_grid
+    args.real_episodes = p2["real_episodes"] if args.real_episodes is None else args.real_episodes
+    args.model_episodes = p2["model_episodes"] if args.model_episodes is None else args.model_episodes
+    args.bounds = p2["bounds"]
+    return args
 
 
 def main() -> None:
@@ -130,6 +151,7 @@ def main() -> None:
             sampling=args.sampling,
             seed=args.seed,
             force_regen=args.force_regen,
+            bounds=args.bounds,
         )
         run.info(
             "Loaded raw dataset %s: N=%d, sampling=%s, terminated=%.2f%%",
@@ -153,7 +175,7 @@ def main() -> None:
         model_plot_entries: dict[int, dict[str, Any]] = {}
 
         for nb in bins_grid:
-            discretizer = StateDiscretizer(bins=nb, bounds=CARTPOLE_AUDIT_BOUNDS)
+            discretizer = StateDiscretizer(bins=nb, bounds=args.bounds)
             s_ids_full = discretizer.encode_batch(dataset.s)
             s2_ids_full = discretizer.encode_batch(dataset.s2)
             s2_ids_full = np.where(dataset.terminated, discretizer.terminal_state, s2_ids_full)
@@ -307,6 +329,7 @@ def main() -> None:
         write_json(
             run.directory / "metrics" / f"{run_name}_config.json",
             {
+                "config_file": args.config.name,
                 "sampling": args.sampling,
                 "seed": args.seed,
                 "n_samples": args.n_samples,

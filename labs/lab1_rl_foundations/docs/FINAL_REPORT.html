@@ -635,6 +635,28 @@
 
       <!-- 4.3 -->
       <h3 id="m43">4.3. Xây dựng Model-Based MDP từ Samples (500,000 bước mẫu lấy đều, seed = 42)</h3>
+      <div class="pills" style="margin: 8px 0 8px;">
+        <span class="pill">Config: <a href="../configs/config_lab1_csr.yaml"><b>configs/config_lab1_csr.yaml</b></a></span>
+        <span class="pill">Run: <a href="../src/run_phase2_audit.py"><b>python -m labs.lab1_rl_foundations.src.run_phase2_audit</b></a></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tham số</th>
+              <th>Giá trị</th>
+              <th>Ý nghĩa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>sampling</code> / <code>seed</code></td><td><code>uniform</code> / <code>42</code></td><td>Lấy mẫu đều 4 chiều (hỗ trợ <code>--sampling rollout</code>)</td></tr>
+            <tr><td><code>n_samples</code></td><td><code>500,000</code> bước</td><td>Tổng mẫu chuyển trạng thái dùng chung</td></tr>
+            <tr><td>5 mốc kiểm thử Q1</td><td><code>10k, 50k, 100k, 250k, 500k</code></td><td>Cắt tăng dần từ tập 500k mẫu để vẽ đường độ phủ</td></tr>
+            <tr><td><code>bins</code></td><td><code>4, 6, 8, 10, 14, 18</code></td><td>6 độ mịn lưới đánh giá song song</td></tr>
+            <tr><td><code>bounds</code> (4 chiều)</td><td><code>x: ±2.4</code>, <code>v: ±3.0</code>, <code>θ: ±12°</code>, <code>ω: ±3.0</code></td><td>Biên cắt trước khi chia bin</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="formula-box">
         <span>Xác suất chuyển ô P̂(s' | s, a) = Số lần đi (s, a → s') / Tổng số lần gặp (s, a)</span>
         <span>|</span>

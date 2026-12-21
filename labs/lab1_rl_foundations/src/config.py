@@ -2,11 +2,13 @@
 
 from dataclasses import dataclass, fields, replace
 from pathlib import Path
+from typing import Any
 
 import yaml
 
 LAB_ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = LAB_ROOT / "configs" / "config_lab1.yaml"
+CSR_CONFIG_PATH = LAB_ROOT / "configs" / "config_lab1_csr.yaml"
 DEFAULT_ROOT = LAB_ROOT / "experiments" / "lab1_foundations"
 
 DEFAULT_SEEDS: tuple[int, ...] = (42, 10_042, 20_042)
@@ -135,3 +137,67 @@ def load_settings(path: Path = CONFIG_PATH, **overrides) -> Settings:
         if value is not None
     }
     return replace(Settings(**normalized), **clean_overrides)
+
+
+def load_csr_config(path: Path = CSR_CONFIG_PATH) -> dict[str, Any]:
+    """Load and validate the unified Phase 1–3 CSR configuration YAML (synced with FINAL_REPORT)."""
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("Lab 1 CSR config must be a YAML mapping")
+    for section in ("phase1", "phase2", "phase3"):
+        if not isinstance(data.get(section), dict):
+            raise ValueError(f"Missing required config section: {section!r}")
+
+    seed = int(data["seed"])
+    if not 0 <= seed < 2**32:
+        raise ValueError(f"seed must be in [0, 2^32), got {seed}")
+
+    p2 = data["phase2"]
+    sampling = str(p2["sampling"])
+    if sampling not in ("uniform", "rollout"):
+        raise ValueError(f"phase2.sampling must be 'uniform' or 'rollout', got {sampling!r}")
+    raw_bounds = p2["bounds"]
+    if not isinstance(raw_bounds, list) or len(raw_bounds) != 4:
+        raise ValueError("phase2.bounds must be a list of 4 [low, high] pairs")
+    bounds = tuple((float(lo), float(hi)) for lo, hi in raw_bounds)
+    if any(not lo < hi for lo, hi in bounds):
+        raise ValueError(f"Each bound in phase2.bounds must satisfy low < high, got {bounds}")
+
+    p3 = data["phase3"]
+    gamma = float(p3["gamma"])
+    eps = float(p3["eps"])
+    eps_eval = float(p3["eps_eval"])
+    if not 0.0 <= gamma < 1.0 or not eps > 0.0 or not eps_eval > 0.0:
+        raise ValueError("phase3 requires 0 <= gamma < 1 and positive eps/eps_eval")
+
+    return {
+        "seed": seed,
+        "phase1": {
+            "environments": tuple(str(e) for e in data["phase1"]["environments"]),
+            "episodes": int(data["phase1"]["episodes"]),
+            "moving_average_window": int(data["phase1"]["moving_average_window"]),
+        },
+        "phase2": {
+            "environment": str(p2["environment"]),
+            "sampling": sampling,
+            "n_samples": int(p2["n_samples"]),
+            "n_grid": tuple(int(n) for n in p2["n_grid"]),
+            "bins": tuple(int(b) for b in p2["bins"]),
+            "bounds": bounds,
+            "real_episodes": int(p2["real_episodes"]),
+            "model_episodes": int(p2["model_episodes"]),
+        },
+        "phase3": {
+            "environment": str(p3["environment"]),
+            "bins": tuple(int(b) for b in p3["bins"]),
+            "gamma": gamma,
+            "eps": eps,
+            "eps_eval": eps_eval,
+            "toy_gamma": float(p3.get("toy_gamma", 0.9)),
+            "toy_eps": float(p3.get("toy_eps", 1e-6)),
+            "runs": int(p3["runs"]),
+            "eval_episodes": int(p3["eval_episodes"]),
+            "random_episodes": int(p3["random_episodes"]),
+            "worker_timeout": int(p3["worker_timeout"]),
+        },
+    }

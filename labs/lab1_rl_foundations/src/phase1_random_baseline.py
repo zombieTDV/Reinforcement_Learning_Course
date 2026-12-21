@@ -17,6 +17,7 @@ import numpy as np
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
+from labs.lab1_rl_foundations.src.config import CSR_CONFIG_PATH, load_csr_config
 from labs.lab1_rl_foundations.src.env_inspection import ENVIRONMENTS, inspect_environment
 from src.utils.run_logger import RunLogger, write_json, write_text
 
@@ -149,21 +150,33 @@ def plot_learning_curve(
     return output_path
 
 
-def main() -> None:
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(errors="backslashreplace")
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=CSR_CONFIG_PATH)
     parser.add_argument("--env", choices=(*ENVIRONMENTS, "both"), default="both")
-    parser.add_argument("--episodes", type=int, default=200)
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--window", type=int, default=20)
+    parser.add_argument("--episodes", type=int, default=None)
+    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--window", type=int, default=None)
     parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+
+    cfg = load_csr_config(args.config)
+    p1 = cfg["phase1"]
+    args.episodes = p1["episodes"] if args.episodes is None else args.episodes
+    args.seed = cfg["seed"] if args.seed is None else args.seed
+    args.window = p1["moving_average_window"] if args.window is None else args.window
 
     if args.episodes < 100:
         parser.error("Lab 1 Phase 1 requires at least 100 episodes.")
     if args.seed < 0 or args.window < 1:
         parser.error("seed must be nonnegative and window must be positive.")
+    return args
+
+
+def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
+    args = parse_args()
 
     environments = ENVIRONMENTS if args.env == "both" else (args.env,)
     name = f"phase1_random_{args.episodes}ep_seed{args.seed}"
@@ -196,6 +209,7 @@ def main() -> None:
         write_json(
             directory / config_rel,
             {
+                "config_file": args.config.name,
                 "environments": list(environments),
                 "episodes": args.episodes,
                 "seed": args.seed,

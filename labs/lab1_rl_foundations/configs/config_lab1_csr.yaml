@@ -1,0 +1,41 @@
+# Lab 1 — Unified Configuration synced with FINAL_REPORT.html / FINAL_REPORT.md
+# Consumed by:
+#   - Phase 1: labs/lab1_rl_foundations/src/phase1_random_baseline.py
+#   - Phase 2: labs/lab1_rl_foundations/src/run_phase2_audit.py
+#   - Phase 3: labs/lab1_rl_foundations/src/run_phase3_dp.py
+# Note: configs/config_lab1.yaml remains untouched for the parallel 3-seed study.
+
+seed: 42
+
+phase1:
+  environments: ["CartPole-v1", "MountainCar-v0"]
+  episodes: 200
+  moving_average_window: 20
+
+phase2:
+  environment: "CartPole-v1"
+  sampling: "uniform"               # "uniform" (default in FINAL_REPORT) | "rollout"
+  n_samples: 500000
+  n_grid: [10000, 50000, 100000, 250000, 500000]
+  bins: [4, 6, 8, 10, 14, 18]
+  # CartPole audit bounds: [x, x_dot, theta (±12 deg in rad), theta_dot]
+  bounds:
+    - [-2.4, 2.4]
+    - [-3.0, 3.0]
+    - [-0.20943951023931956, 0.20943951023931956]
+    - [-3.0, 3.0]
+  real_episodes: 10000
+  model_episodes: 10000
+
+phase3:
+  environment: "CartPole-v1"
+  bins: [10, 14]
+  gamma: 0.99
+  eps: 1.0e-6
+  eps_eval: 1.0e-7
+  toy_gamma: 0.9
+  toy_eps: 1.0e-6
+  runs: 3
+  eval_episodes: 100
+  random_episodes: 10000
+  worker_timeout: 180

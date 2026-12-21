@@ -4,9 +4,9 @@
 - **Purpose**: Trả lời trực diện, ngắn gọn, dễ hiểu toàn bộ câu hỏi trong [REQUIREMENT.md](REQUIREMENT.md) dựa trên kết quả thực nghiệm Phase 1 – Phase 3 (`CartPole-v1` & `MountainCar-v0`, `seed = 42`).
 - **Overview Pipeline**: Tổng hợp trực tiếp từ các hiện vật đã nghiệm thu ở [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md) và ánh xạ đầy đủ nguồn/đích tại [INPUT_OUTPUT.md](INPUT_OUTPUT.md).
 - **Detailed Plan**: Tổng quan KPI · §1 Cài đặt thư viện · §2 Môi trường `CartPole-v1` & `MountainCar-v0` (HUD & Video demo) · §3 Random Agent · §4 MDP & Dynamic Programming (`4.1`–`4.5`) · §5 Phân tích bản chất thuật toán (5 câu trọng tâm).
-- **References**: [REQUIREMENT.md](REQUIREMENT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [FINAL_REPORT.html](FINAL_REPORT.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T13:28:00+07:00
-- **Last Updated**: 2026-12-21T13:28:00+07:00
+- **Last Updated**: 2026-12-21T14:04:00+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -124,6 +124,16 @@ Giới hạn 4 chiều (vị trí ±2.4 · tốc độ ±3 · góc ±12° · t�
 - **Trade-off độ chính xác vs chi phí tính toán?** Tăng từ **10 lên 14 bins** (cùng 500k mẫu): VI chậm hơn **`4.7×`** (`0.91s → 4.24s`), giải trực tiếp chậm hơn **`11.9×`** (`10.1s → 120.2s`, tốn thêm `389 MB` RAM), trong khi điểm chơi thật không tăng mà còn giảm nhẹ (**`329.2 → 325.3`**). ⇒ **`10 bins`** là điểm cân bằng hợp lý nhất.
 
 ### 4.3. Xây dựng Model-Based MDP từ Samples (500,000 bước mẫu lấy đều, seed = 42)
+
+- **Config:** [`configs/config_lab1_csr.yaml`](../configs/config_lab1_csr.yaml) · **Run:** `python -m labs.lab1_rl_foundations.src.run_phase2_audit`
+
+| Tham số | Giá trị | Ý nghĩa |
+| :--- | :--- | :--- |
+| `sampling` / `seed` | `uniform` / `42` | Lấy mẫu đều 4 chiều (hỗ trợ `--sampling rollout`) |
+| `n_samples` | `500,000` bước | Tổng mẫu chuyển trạng thái dùng chung |
+| 5 mốc kiểm thử Q1 | `10k, 50k, 100k, 250k, 500k` | Cắt tăng dần từ tập 500k mẫu để vẽ đường độ phủ |
+| `bins` | `4, 6, 8, 10, 14, 18` | 6 độ mịn lưới đánh giá song song |
+| `bounds` (4 chiều) | `x: ±2.4`, `v: ±3.0`, `θ: ±12°`, `ω: ±3.0` | Biên cắt trước khi chia bin |
 
 $$\hat{P}(s' \mid s, a) = \frac{\text{Số lần đi } (s, a \to s')}{\text{Tổng số lần gặp } (s, a)}, \qquad \hat{R}(s, a) = 1.000 \text{ (mọi cặp đã gặp)}$$
 

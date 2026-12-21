@@ -29,6 +29,7 @@ import numpy as np
 import psutil
 import scipy
 
+from labs.lab1_rl_foundations.src.config import CSR_CONFIG_PATH, load_csr_config
 from labs.lab1_rl_foundations.src.model_audit import (
     evaluate_real_random_episodes,
     get_git_commit_hash,
@@ -922,30 +923,53 @@ def _replot_from_artifacts(
 
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Lab 1 Phase 3 — Dynamic Programming (VI vs PI)")
+    parser.add_argument("--config", type=str, default=str(CSR_CONFIG_PATH))
     parser.add_argument("--worker", choices=["vi", "pi_iter", "pi_spsolve"], default=None)
     parser.add_argument("--nb", type=int, default=10, help="Single NB when invoked in --worker mode")
     parser.add_argument("--dump-dir", type=str, default=None, help="Worker output directory (run 0 only)")
     parser.add_argument("--replot-only", action="store_true", help="Re-render PNGs from saved artifacts")
 
-    parser.add_argument("--bins", type=int, nargs="+", default=[10, 14])
-    parser.add_argument("--gamma", type=float, default=0.99)
-    parser.add_argument("--eps", type=float, default=1e-6)
-    parser.add_argument("--eps-eval", type=float, default=1e-7)
-    parser.add_argument("--runs", type=int, default=3)
-    parser.add_argument("--eval-episodes", type=int, default=100)
-    parser.add_argument("--random-episodes", type=int, default=10_000)
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--worker-timeout", type=int, default=180)
+    parser.add_argument("--bins", type=int, nargs="+", default=None)
+    parser.add_argument("--gamma", type=float, default=None)
+    parser.add_argument("--eps", type=float, default=None)
+    parser.add_argument("--eps-eval", type=float, default=None)
+    parser.add_argument("--runs", type=int, default=None)
+    parser.add_argument("--eval-episodes", type=int, default=None)
+    parser.add_argument("--random-episodes", type=int, default=None)
+    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--worker-timeout", type=int, default=None)
     parser.add_argument("--phase2-dir", type=str, default=str(DEFAULT_PHASE2_RESULTS))
     parser.add_argument("--output-root", type=str, default=str(DEFAULT_OUTPUT_ROOT))
     return parser
 
 
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = build_arg_parser()
+    args = parser.parse_args(argv)
+    cfg = load_csr_config(Path(args.config))
+    p3 = cfg["phase3"]
+    args.bins = list(p3["bins"]) if args.bins is None else args.bins
+    args.gamma = p3["gamma"] if args.gamma is None else args.gamma
+    args.eps = p3["eps"] if args.eps is None else args.eps
+    args.eps_eval = p3["eps_eval"] if args.eps_eval is None else args.eps_eval
+    args.runs = p3["runs"] if args.runs is None else args.runs
+    args.eval_episodes = p3["eval_episodes"] if args.eval_episodes is None else args.eval_episodes
+    args.random_episodes = (
+        p3["random_episodes"] if args.random_episodes is None else args.random_episodes
+    )
+    args.seed = cfg["seed"] if args.seed is None else args.seed
+    args.worker_timeout = (
+        p3["worker_timeout"] if args.worker_timeout is None else args.worker_timeout
+    )
+    args.toy_gamma = p3["toy_gamma"]
+    args.toy_eps = p3["toy_eps"]
+    return args
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="backslashreplace")
-    parser = build_arg_parser()
-    args = parser.parse_args()
+    args = parse_args()
 
     if args.worker is not None:
         return _run_worker(args)
@@ -969,7 +993,7 @@ def main() -> int:
 
     run_name = f"phase3_dp_seed{args.seed}"
     with RunLogger(output_root, run_name) as run:
-        toy_summary = run_toy_gate(gamma=0.9, eps=1e-6)
+        toy_summary = run_toy_gate(gamma=args.toy_gamma, eps=args.toy_eps)
         write_json(results_dir / "toy_mdp_summary.json", toy_summary)
         run.info(
             "Step 0 Toy gate PASSED: V*=(%.4f, %.4f), pi*=%s",
@@ -1025,6 +1049,7 @@ def main() -> int:
         write_json(
             run.directory / "metrics" / f"{run_name}_config.json",
             {
+                "config_file": Path(args.config).name,
                 "bins": [int(b) for b in args.bins],
                 "gamma": args.gamma,
                 "eps": args.eps,
