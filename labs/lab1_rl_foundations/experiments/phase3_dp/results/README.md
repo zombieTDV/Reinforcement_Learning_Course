@@ -4,9 +4,9 @@
 - **Purpose**: Lập chỉ mục 5W1H cho toàn bộ hiện vật kết quả của Phase 3 CSR Dynamic Programming theo [RESULTS_REPORTING.md](../../../../../agents/rules/RESULTS_REPORTING.md).
 - **Overview Pipeline**: Cổng kiểm chứng Step 0 Toy MDP 2-state → nạp read-only Phase 2 `nb_{10,14}` CSR → chạy `VI`, `PI-iter`, `PI-spsolve` qua `3` subprocess độc lập/phương pháp trong [run_phase3_dp.py](../../../src/run_phase3_dp.py) → đánh giá `100` episodes `CartPole-v1` thật vs `10,000` episodes Random → xuất JSON/CSV/PNG (tracked) và `dp_solution.npz` (gitignored).
 - **Detailed Plan**: Giao thức 5W1H, chỉ mục hiện vật được track, hiện vật nhị phân gitignored và lệnh tái lập.
-- **References**: [PHASE3_REPORT.md](../../../docs/PHASE3_REPORT.md), [PHASE2_REPORT.md](../../../docs/PHASE2_REPORT.md), [phase3_dp_core.py](../../../src/phase3_dp_core.py), [phase3_dp_plots.py](../../../src/phase3_dp_plots.py), [run_phase3_dp.py](../../../src/run_phase3_dp.py), [.gitignore](../../../../../.gitignore), [RESULTS_REPORTING.md](../../../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [PHASE3_REPORT.md](../../../docs/PHASE3_REPORT.md), [PHASE2_REPORT.md](../../../docs/PHASE2_REPORT.md), [phase3_dp_core.py](../../../src/phase3_dp_core.py), [phase3_dp_plots.py](../../../src/phase3_dp_plots.py), [run_phase3_dp.py](../../../src/run_phase3_dp.py), [demo_cartpole_dp_inference.py](../../../src/demo/demo_cartpole_dp_inference.py), [.gitignore](../../../../../.gitignore), [RESULTS_REPORTING.md](../../../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T10:50:00+07:00
-- **Last Updated**: 2026-12-21T10:50:00+07:00
+- **Last Updated**: 2026-12-21T17:06:35+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -36,6 +36,7 @@
 | `nb_{10,14}/eval_vs_random.png` ([NB=10](../plots/nb_10/eval_vs_random.png), [NB=14](../plots/nb_14/eval_vs_random.png)) | **What**: Boxplot phân phối độ dài episode `π_DP` vs Random Agent trên `CartPole-v1` thật. **How**: Vẽ bởi `plot_eval_vs_random`. **Why**: Minh họa Mục 4.5 (DP gấp `14.8×` Random). |
 | `nb_{10,14}/heatmap_V_pi.png` ([NB=10](../plots/nb_10/heatmap_V_pi.png), [NB=14](../plots/nb_14/heatmap_V_pi.png)) | **What**: Lát cắt 2D `θ × θ̇` của `V*(s)` và ranh giới quyết định `π*(s)` tại `x_bin = v_bin = NB//2`. **How**: Vẽ bởi `plot_value_policy_heatmap`. **Why**: Kiểm chứng trực giác vật lý và hiện tượng bão hòa ảo `V ≈ 100` ở `NB = 14`. |
 | `nb_{10,14}/visited_nsa_hist.png` ([NB=10](../plots/nb_10/visited_nsa_hist.png), [NB=14](../plots/nb_14/visited_nsa_hist.png)) | **What**: Histogram mật độ mẫu Phase 2 `n(s, a)` tại các bước mà `π_DP` đi qua trên môi trường thật. **How**: Vẽ bởi `plot_visited_nsa_histogram`. **Why**: Giải thích nguyên nhân trôi biên `|x| ≥ 2.4` bằng bằng chứng dữ liệu. |
+| [inference_3_algorithms.mp4](../media/inference_3_algorithms.mp4) | **What**: Video HUD quay trực tiếp Inference trên `CartPole-v1` (`NB = 10`, cùng seed) so sánh `Random` vs `VI` vs `PI-iter` vs `PI-spsolve`. **How**: Quay từ [demo_cartpole_dp_inference.py](../../../src/demo/demo_cartpole_dp_inference.py). **Why**: Minh họa trực quan Mục 4.5 (3 bản DP giữ gậy đứng thẳng và đi quỹ đạo y hệt nhau). |
 
 ## Hiện vật nhị phân được Gitignore (tái sinh cục bộ)
 

@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import math
 import os
+from pathlib import Path
+
+import numpy as np
 
 from labs.lab1_rl_foundations.src.demo import (
     basic_gym_pipeline,
+    demo_cartpole_dp_inference as dp_demo,
     demo_cartpole_hud_config_terminate as cp_demo,
     demo_mountain_car_hud_config_terminate as mc_demo,
 )
@@ -105,3 +109,48 @@ def test_pygame_hud_multimode_smoke(monkeypatch):
         seed=42,
     )
     assert os.environ.get("SDL_VIDEODRIVER") == "dummy"
+
+
+def test_dp_inference_demo_lookup_headless_and_pygame_smoke(tmp_path: Path, monkeypatch):
+    """Verify DP inference demo loads NB=10 tables, performs O(1) lookup, and runs headless & dummy HUD."""
+    # Always test with a deterministic synthetic NB=10 dp_solution.npz (works even in clean CI without .npz)
+    sol_path = tmp_path / "dp_solution.npz"
+    nsa_path = tmp_path / "n_sa.npz"
+    total_states = 10**4 + 1
+    pi_vi = np.ones(total_states, dtype=np.int64)
+    v_vi = np.full(total_states, 50.0, dtype=np.float64)
+    v_vi[-1] = 0.0
+    np.savez(
+        sol_path,
+        pi_vi=pi_vi,
+        V_vi=v_vi,
+        pi_pi_iter=pi_vi,
+        V_pi_iter=v_vi,
+        pi_pi_spsolve=pi_vi,
+        V_pi_spsolve=v_vi,
+    )
+    np.savez(nsa_path, n_sa=np.full((10**4, 2), 25, dtype=np.int32))
+
+    loaded = dp_demo.load_policies(nb=10, solution_path=sol_path, nsa_path=nsa_path)
+    queue = dp_demo.resolve_policy_queue(loaded, "all")
+    assert [p.key for p in queue] == ["random", "vi", "pi_iter", "pi_spsolve"]
+
+    results = dp_demo.run_headless(loaded, queue, n_episodes=1, seed=42)
+    assert set(results.keys()) == {"random", "vi", "pi_iter", "pi_spsolve"}
+    assert results["vi"] == results["pi_iter"] == results["pi_spsolve"]
+
+    monkeypatch.setenv("SDL_VIDEODRIVER", "dummy")
+    dp_demo.run_demo(loaded, queue[:2], n_episodes=1, fps=1000, pause_end_sec=0.0, seed=42)
+
+    # Also verify real nb_10/dp_solution.npz parity when present locally
+    real_sol = dp_demo.default_solution_path(10)
+    if real_sol.is_file():
+        real_loaded = dp_demo.load_policies(nb=10)
+        real_res = dp_demo.run_headless(
+            real_loaded,
+            dp_demo.resolve_policy_queue(real_loaded, "all"),
+            n_episodes=1,
+            seed=42,
+        )
+        assert real_res["vi"] == real_res["pi_iter"] == real_res["pi_spsolve"]
+        assert real_res["vi"][0] > real_res["random"][0]

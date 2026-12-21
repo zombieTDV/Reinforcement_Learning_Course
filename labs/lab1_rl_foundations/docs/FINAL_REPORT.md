@@ -4,9 +4,9 @@
 - **Purpose**: Trả lời trực diện, ngắn gọn, dễ hiểu toàn bộ câu hỏi trong [REQUIREMENT.md](REQUIREMENT.md) dựa trên kết quả thực nghiệm Phase 1 – Phase 3 (`CartPole-v1` & `MountainCar-v0`, `seed = 42`).
 - **Overview Pipeline**: Tổng hợp trực tiếp từ các hiện vật đã nghiệm thu ở [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md) và ánh xạ đầy đủ nguồn/đích tại [INPUT_OUTPUT.md](INPUT_OUTPUT.md).
 - **Detailed Plan**: Tổng quan KPI · §1 Cài đặt thư viện · §2 Môi trường `CartPole-v1` & `MountainCar-v0` (HUD & Video demo) · §3 Random Agent · §4 MDP & Dynamic Programming (`4.1`–`4.5`) · §5 Phân tích bản chất thuật toán (5 câu trọng tâm).
-- **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [basic_gym_pipeline.py](../src/demo/basic_gym_pipeline.py), [infographic/DP_FLOW/CONTENT.md](infographic/DP_FLOW/CONTENT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [basic_gym_pipeline.py](../src/demo/basic_gym_pipeline.py), [demo_cartpole_dp_inference.py](../src/demo/demo_cartpole_dp_inference.py), [infographic/DP_FLOW/CONTENT.md](infographic/DP_FLOW/CONTENT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T13:28:00+07:00
-- **Last Updated**: 2026-12-21T15:22:02+07:00
+- **Last Updated**: 2026-12-21T17:06:35+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -219,6 +219,8 @@ $$\hat{P}(s' \mid s, a) = \frac{\text{Số lần đi } (s, a \to s')}{\text{Tổ
 ![Biểu đồ hộp trên CartPole-v1 thật: chiến lược DP vượt xa Random Agent (~14.8×)](../experiments/phase3_dp/plots/nb_10/eval_vs_random.png)
 
 ![Bản đồ giá trị & quyết định (góc gậy × tốc độ nghiêng): DP tự học quy tắc đẩy xe đón theo hướng gậy đổ](../experiments/phase3_dp/plots/nb_10/heatmap_V_pi.png)
+
+- **Video demo Inference trực tiếp (`NB = 10` — Random vs VI vs PI-iter vs PI-spsolve, [demo_cartpole_dp_inference.py](../src/demo/demo_cartpole_dp_inference.py)):** Demo: [`../experiments/phase3_dp/media/inference_3_algorithms.mp4`](../experiments/phase3_dp/media/inference_3_algorithms.mp4) *(cả 3 phương pháp DP cho quỹ đạo y hệt nhau, giữ gậy đứng thẳng và vượt xa Random)*
 
 ---
 

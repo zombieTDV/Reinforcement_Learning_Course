@@ -183,6 +183,7 @@ def test_hud_demos_import_cleanly_headless() -> None:
         "labs.lab1_rl_foundations.src.demo_mountaincar_hud",
         "labs.lab1_rl_foundations.src.demo.demo_cartpole_hud_config_terminate",
         "labs.lab1_rl_foundations.src.demo.demo_mountain_car_hud_config_terminate",
+        "labs.lab1_rl_foundations.src.demo.demo_cartpole_dp_inference",
     ):
         mod = importlib.import_module(mod_name)
         assert callable(getattr(mod, "main", None))
@@ -211,17 +212,23 @@ def test_demo_media_html_and_notebook_integrity() -> None:
         assert v.is_file()
         assert v.stat().st_size > 100_000
 
+    p3_video = LAB_ROOT / "experiments" / "phase3_dp" / "media" / "inference_3_algorithms.mp4"
+    assert p3_video.is_file()
+    assert p3_video.stat().st_size > 100_000
+
     html_path = LAB_ROOT / "docs" / "FINAL_REPORT.html"
     assert html_path.is_file()
     html_text = html_path.read_text(encoding="utf-8")
     assert "$" not in html_text
     for mp4_name in expected_videos:
         assert mp4_name in html_text
+    assert "experiments/phase3_dp/media/inference_3_algorithms.mp4" in html_text
 
     final_md = (LAB_ROOT / "docs" / "FINAL_REPORT.md").read_text(encoding="utf-8")
     for mp4_name in expected_videos:
         assert mp4_name in final_md
     assert "infographic/DP_FLOW/mdp_dp_pipeline.png" in final_md
+    assert "../experiments/phase3_dp/media/inference_3_algorithms.mp4" in final_md
 
     nb_path = LAB_ROOT / "notebooks" / "01_lab1_foundations_walkthrough.ipynb"
     assert nb_path.is_file()
@@ -229,6 +236,7 @@ def test_demo_media_html_and_notebook_integrity() -> None:
     for mp4_name in expected_videos:
         assert mp4_name in nb_raw
     assert "../docs/infographic/DP_FLOW/mdp_dp_pipeline.png" in nb_raw
+    assert "../experiments/phase3_dp/media/inference_3_algorithms.mp4" in nb_raw
     nb = json.loads(nb_raw)
     assert len(nb["cells"]) >= 8
     first_cell_text = "".join(nb["cells"][0]["source"])

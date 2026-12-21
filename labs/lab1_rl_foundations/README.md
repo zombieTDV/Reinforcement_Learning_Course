@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Lab Layout; §6 Implementation & Reproduction.
 - **References**: [Assignment](../../docs/assignments/Lab1.pdf), [requirements](docs/REQUIREMENT.md), [Q&A](docs/QUESTIONS.md), [definition](../../docs/DEFINE.md), [design](../../docs/DESIGN.md), [audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md), [reporting rules](../../agents/rules/RESULTS_REPORTING.md).
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-21T15:22:02+07:00
+- **Last Updated**: 2026-12-21T16:56:00+07:00
 
 ---
 
@@ -79,6 +79,8 @@ python -m labs.lab1_rl_foundations.src.demo_mountaincar_hud
 # Configurable 3-mode HUD demos (default / relaxed / no_truncate):
 python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_hud_config_terminate --mode all --episodes 3
 python -m labs.lab1_rl_foundations.src.demo.demo_mountain_car_hud_config_terminate --mode all --episodes 3
+# Phase 3 DP policy inference HUD demo (NB=10: Random vs VI vs PI-iter vs PI-spsolve):
+python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_dp_inference --policy all --episodes 2
 
 # Phase 2: 500k uniform Model-Based MDP audit across 6 NB grids & 5 sample budgets (no DP/VI)
 python -m labs.lab1_rl_foundations.src.run_phase2_audit --sampling uniform --seed 42
