@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Lab Layout; §6 Implementation & Reproduction.
 - **References**: [Assignment](../../docs/assignments/Lab1.pdf), [requirements](docs/REQUIREMENT.md), [Q&A](docs/QUESTIONS.md), [definition](../../docs/DEFINE.md), [design](../../docs/DESIGN.md), [audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md), [reporting rules](../../agents/rules/RESULTS_REPORTING.md).
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-21T10:50:00+07:00
+- **Last Updated**: 2026-12-21T11:40:00+07:00
 
 ---
 
@@ -61,7 +61,7 @@
 ## 5. Lab Layout
 
 - [Code](src/), [tests](tests/), [walkthrough notebook](notebooks/01_lab1_foundations_walkthrough.ipynb), [Phase 3 study config](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
-- Reports: [Requirements](docs/REQUIREMENT.md), [Phase 1 report](docs/PHASE1_REPORT.md), [Phase 2 report](docs/PHASE2_REPORT.md), [Phase 3 CSR DP report](docs/PHASE3_REPORT.md), [Q&A](docs/QUESTIONS.md), [Standalone HTML report](docs/FINAL_REPORT.html), [Phase 3 3-seed study answers](docs/ANALYSIS_ANSWERS.md), [3-phase final report](docs/FINAL_REPORT.md), [status](docs/progress/LAB1_STATUS.md), and [formal Phase 1–2 audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
+- Reports: [Requirements](docs/REQUIREMENT.md), [Minimum knowledge guide](docs/LAB1_KNOWLEDGE.md), [Phase 1 report](docs/PHASE1_REPORT.md), [Phase 2 report](docs/PHASE2_REPORT.md), [Phase 3 CSR DP report](docs/PHASE3_REPORT.md), [Q&A](docs/QUESTIONS.md), [Standalone HTML report](docs/FINAL_REPORT.html), [Phase 3 3-seed study answers](docs/ANALYSIS_ANSWERS.md), [3-phase final report](docs/FINAL_REPORT.md), [status](docs/progress/LAB1_STATUS.md), and [formal Phase 1–2 audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
 - Result indices: [Phase 1 results & demo media index](experiments/random_baseline/results/README.md), [Phase 2 model audit results index](experiments/phase2_model_audit/results/README.md), [Phase 3 CSR DP results index](experiments/phase3_dp/results/README.md), and [Phase 3 study results index](experiments/lab1_foundations/results/README.md).
 
 ---
