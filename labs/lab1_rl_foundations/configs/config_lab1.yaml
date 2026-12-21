@@ -1,9 +1,14 @@
 seed: 42
+seeds: [42, 10042, 20042]
 baseline_episodes: 100
 evaluation_episodes: 100
 model_collection_episodes: 2000
 model_validation_episodes: 100
 bins_per_dimension: 10
+bin_sweep: [6, 8, 10, 12, 14, 18]
+budget_sweep: [250, 500, 1000, 2000, 4000, 8000]
+discretization_low: [-4.8, -4.0, -0.41888, -4.0]
+discretization_high: [4.8, 4.0, 0.41888, 4.0]
 gamma: 0.99
 tolerance: 0.00001
 max_vi_sweeps: 2000

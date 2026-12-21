@@ -3,6 +3,7 @@
 import argparse
 import json
 import platform
+import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -12,6 +13,7 @@ import gymnasium as gym
 import matplotlib
 import numpy as np
 
+from labs.lab1_rl_foundations.src.config import CONFIG_PATH, load_settings
 from labs.lab1_rl_foundations.src.env_inspection import ENVIRONMENTS, inspect_environment
 from labs.lab1_rl_foundations.src.random_agent import rollouts
 from labs.lab1_rl_foundations.src.reporting import plot_baseline, reward_stats
@@ -34,16 +36,26 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=CONFIG_PATH)
     parser.add_argument("--env", choices=(*ENVIRONMENTS, "both"), default=ENVIRONMENTS[0])
-    parser.add_argument("--episodes", type=int, default=100)
+    parser.add_argument("--episodes", type=int, default=None)
     seed_args = parser.add_mutually_exclusive_group()
-    seed_args.add_argument("--seed", type=int, default=42)
-    seed_args.add_argument("--seeds", type=int, nargs="+",
-                           help="Repeat the rollout for each base seed.")
+    seed_args.add_argument("--seed", type=int, default=None)
+    seed_args.add_argument("--seeds", type=int, nargs="+", default=None,
+                           help="Repeat the rollout for each base seed (default: config_lab1.yaml).")
     parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
     args = parser.parse_args()
-    seeds = args.seeds if args.seeds is not None else [args.seed]
-    if args.episodes < 1 or min(seeds) < 0:
+
+    settings = load_settings(args.config)
+    episodes = settings.baseline_episodes if args.episodes is None else args.episodes
+    if args.seeds is not None:
+        seeds = list(args.seeds)
+    elif args.seed is not None:
+        seeds = [args.seed]
+    else:
+        seeds = list(settings.seeds)
+
+    if episodes < 1 or min(seeds) < 0:
         parser.error("episodes must be positive and seeds must be nonnegative")
     if len(set(seeds)) != len(seeds):
         parser.error("seeds must be distinct")
@@ -61,27 +73,38 @@ def main():
     history_path = f"metrics/{name}_history.jsonl"
     summary_path = "metrics/summary.json"
     trace_path = "metrics/first_episode_trace.json"
+    window = settings.moving_average_window
+    seed_streams = {
+        env_name: {str(seed): settings.seed_for_env(env_name, base_seed=seed) for seed in seeds}
+        for env_name in environments
+    }
     metadata = {
         "what": "Uniform random episodic return and end conditions",
         "why": "Measure the baseline and compare both halves of the run",
         "when": datetime.now().astimezone().isoformat(timespec="seconds"),
         "where": "Gymnasium classic control on CPU",
-        "who": "Lab 1 team with Codex assistance, for course evaluation",
-        "how": (f"{args.episodes} episodes per environment and base seed {seeds}. "
-                "Reset seed = base seed + zero-based episode index. Action RNG uses the base seed. "
-                "Plot averages the return at each episode index across seeds and smooths over up to 10 episodes."),
+        "who": "Lab 1 team, for course evaluation",
+        "how": (
+            f"{episodes} episodes per environment and base seed {seeds} from {args.config.name}. "
+            "Uses the shared Lab 1 phase seed streams (CartPole: base+300000, MountainCar: base+400000); "
+            "reset seed = stream seed + zero-based episode index, action RNG = stream seed. "
+            f"Plot averages the return at each episode index across seeds and smooths over up to {window} episodes."
+        ),
     }
     runtime = {
         "python": platform.python_version(), "gymnasium": gym.__version__,
         "numpy": np.__version__, "matplotlib": matplotlib.__version__,
     }
-    with RunLogger(args.output_root, name) as run:
+    output_root = args.output_root.resolve()
+    with RunLogger(output_root, name) as run:
         directory = run.directory
         outputs = [config_path, history_path, summary_path, trace_path, *plot_paths.values(),
                    f"logs/{name}.log"]
         write_json(directory / config_path, {
-            "environment": args.env, "episodes": args.episodes, "seed": seeds[0], "seeds": seeds,
-            "environments": environments, "runtime": runtime, "5W1H": metadata, "outputs": outputs,
+            "config_file": args.config.name, "environment": args.env, "episodes": episodes,
+            "seed": seeds[0], "seeds": seeds, "seed_streams": seed_streams,
+            "moving_average_window": window, "environments": environments,
+            "runtime": runtime, "5W1H": metadata, "outputs": outputs,
         })
         specs, results, results_by_seed, examples = {}, {}, {}, {}
         history = []
@@ -93,7 +116,8 @@ def main():
                 specs[env_name] = spec
                 print(json.dumps(spec, indent=2), flush=True)
                 for seed in seeds:
-                    rows = rollouts(env, args.episodes, seed,
+                    stream_seed = settings.seed_for_env(env_name, base_seed=seed)
+                    rows = rollouts(env, episodes, stream_seed,
                                     first_episode_trace=first_trace if seed == seeds[0] else None)
                     rows_by_seed[seed] = rows
                     for row in rows:
@@ -110,14 +134,14 @@ def main():
                 {"reward": fmean(row["reward"] for row in episode_rows)}
                 for episode_rows in zip(*rows_by_seed.values(), strict=True)
             ]
-            plot_baseline(episode_means, 10, env_name, directory / plot_paths[env_name],
+            plot_baseline(episode_means, window, env_name, directory / plot_paths[env_name],
                           seed_count=len(seeds))
             run.info("%s: mean return %.2f over %d episodes", env_name, stats["mean_reward"],
                      stats["episodes"])
 
         write_text(directory / history_path, "".join(json.dumps(row) + "\n" for row in history))
         write_json(directory / trace_path, examples)
-        summary = {"5W1H": metadata, "runtime": runtime, "seeds": seeds}
+        summary = {"5W1H": metadata, "runtime": runtime, "seeds": seeds, "seed_streams": seed_streams}
         if multi_seed:
             summary["results_by_seed"] = results_by_seed
         if both:
@@ -125,6 +149,15 @@ def main():
         else:
             summary.update(environment=specs[args.env], results=results[args.env])
         write_json(directory / summary_path, summary)
+
+        if both:
+            (output_root / "results").mkdir(parents=True, exist_ok=True)
+            (output_root / "plots").mkdir(parents=True, exist_ok=True)
+            write_json(output_root / "results" / "phase1_summary.json", summary)
+            write_json(output_root / "results" / "first_episode_trace.json", examples)
+            for env_name, rel_plot in plot_paths.items():
+                shutil.copyfile(directory / rel_plot, output_root / "plots" / Path(rel_plot).name)
+
         print(directory / summary_path)
 
 

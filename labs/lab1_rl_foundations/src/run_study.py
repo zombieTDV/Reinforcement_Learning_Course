@@ -10,22 +10,42 @@ from pathlib import Path
 
 import numpy as np
 
-from labs.lab1_rl_foundations.src.config import CONFIG_PATH, DEFAULT_ROOT, load_settings
-from labs.lab1_rl_foundations.src.reporting import COLORS, LABELS, plt
+from labs.lab1_rl_foundations.src.config import (
+    CONFIG_PATH,
+    DEFAULT_BIN_SWEEP,
+    DEFAULT_BUDGET_SWEEP,
+    DEFAULT_ROOT,
+    DEFAULT_SEEDS,
+    load_settings,
+)
+from labs.lab1_rl_foundations.src.reporting import (
+    COLORS,
+    LABELS,
+    export_discrete_state_table,
+    plt,
+)
 from labs.lab1_rl_foundations.src.run_lab1 import now, run_experiment
 from src.utils.run_logger import write_json, write_text
 
-SEEDS = (42, 123, 2026)
-BINS = (6, 8, 10, 12, 14, 18)
-BUDGETS = (250, 500, 1_000, 2_000, 4_000, 8_000)
+SEEDS = DEFAULT_SEEDS
+BINS = DEFAULT_BIN_SWEEP
+BUDGETS = DEFAULT_BUDGET_SWEEP
 METHODS = ("value_iteration", "policy_iteration")
+_NON_SCALAR_SETTINGS = {"seeds", "bin_sweep", "budget_sweep", "discretization_low", "discretization_high"}
 
 
 def _extract(directory, root):
     summary = json.loads((directory / "metrics" / "summary.json").read_text(encoding="utf-8"))
-    row = {"run": directory.relative_to(root).as_posix(), **summary["settings"]}
+    scalar_settings = {
+        key: value for key, value in summary["settings"].items()
+        if key not in _NON_SCALAR_SETTINGS
+    }
+    row = {"run": directory.relative_to(root).as_posix(), **scalar_settings}
     model = summary["empirical_model"]
-    row.update({key: value for key, value in model.items() if key != "held_out_fit"})
+    row.update({
+        key: value for key, value in model.items()
+        if key not in {"held_out_fit", "discretization_low", "discretization_high"}
+    })
     row.update({f"held_out_{key}": value for key, value in model["held_out_fit"].items()})
     row.update(summary["dp_agreement"])
     for strategy, result in summary["strategies"].items():
@@ -134,6 +154,8 @@ def run_study(base, root, seeds, bins, budgets, resume):
         "design": {
             "reference_bins": base.bins_per_dimension, "reference_budget_episodes": base.model_collection_episodes,
             "seeds": list(seeds), "budget_episodes": budget_values, "bins": bin_values,
+            "discretization_low": list(base.discretization_low),
+            "discretization_high": list(base.discretization_high),
             "baseline_episodes_per_seed": base.baseline_episodes,
             "policy_evaluation_episodes_per_seed": base.evaluation_episodes,
             "held_out_episodes_per_seed": base.model_validation_episodes,
@@ -146,6 +168,10 @@ def run_study(base, root, seeds, bins, budgets, resume):
     })
     for filename in sorted((sample_run / "plots").glob("*.png")):
         shutil.copyfile(filename, root / "plots" / filename.name)
+    export_discrete_state_table(
+        sample_run / "metrics" / "empirical_mdp.npz",
+        root / "results" / "discrete_state_space_table.csv",
+    )
     _plot_sweep(bin_groups, "Bins per dimension", root / "plots" / "bin_sweep.png")
     _plot_sweep(budget_groups, "Model collection episodes", root / "plots" / "sample_budget_sweep.png")
     return len(rows)
@@ -155,13 +181,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG_PATH)
     parser.add_argument("--output-root", type=Path, default=DEFAULT_ROOT)
-    parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
-    parser.add_argument("--bins", type=int, nargs="+", default=BINS)
-    parser.add_argument("--budgets", type=int, nargs="+", default=BUDGETS)
+    parser.add_argument("--seeds", type=int, nargs="+", default=None)
+    parser.add_argument("--bins", type=int, nargs="+", default=None)
+    parser.add_argument("--budgets", type=int, nargs="+", default=None)
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
-    n = run_study(load_settings(args.config), args.output_root, tuple(dict.fromkeys(args.seeds)),
-                  args.bins, args.budgets, args.resume)
+    base = load_settings(args.config)
+    seeds = tuple(dict.fromkeys(base.seeds if args.seeds is None else args.seeds))
+    bins = base.bin_sweep if args.bins is None else args.bins
+    budgets = base.budget_sweep if args.budgets is None else args.budgets
+    n = run_study(base, args.output_root, seeds, bins, budgets, args.resume)
     print(f"Lab 1 study completed: {n} runs")
 
 

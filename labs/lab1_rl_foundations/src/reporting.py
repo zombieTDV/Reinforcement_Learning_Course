@@ -1,9 +1,14 @@
 """Reward summaries, plots and compact machine-readable run artifacts."""
 
+import csv
+import io
 from pathlib import Path
 
 import matplotlib
 import numpy as np
+
+from labs.lab1_rl_foundations.src.discretized_mdp import CartPoleDiscretizer
+from src.utils.run_logger import write_text
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -112,3 +117,83 @@ def save_empirical_model(path, discretizer, model):
         continuation_probability=edge_array[:, 4] / denominator,
         low=discretizer.low, high=discretizer.high, bins=discretizer.bins,
     )
+
+
+def _format_interval(low: float, width: float, idx: int, bins: int, decimals: int) -> str:
+    left = low + idx * width
+    right = low + (idx + 1) * width
+    left = 0.0 if abs(left) < 1e-12 else left
+    right = 0.0 if abs(right) < 1e-12 else right
+    bracket = "]" if idx == bins - 1 else ")"
+    return f"[{left:.{decimals}f}, {right:.{decimals}f}{bracket}"
+
+
+def export_discrete_state_table(npz_path: Path, csv_path: Path) -> int:
+    """Export a human-readable discrete state index and empirical sample table from empirical_mdp.npz."""
+    with np.load(npz_path, allow_pickle=False) as data:
+        bins = int(data["bins"])
+        low = tuple(float(v) for v in data["low"])
+        high = tuple(float(v) for v in data["high"])
+        pairs = data["pairs"]
+        counts = data["counts"]
+        mean_reward = data["mean_reward"]
+        successors = data["successors"]
+        t_prob = data["transition_probability"]
+        c_prob = data["continuation_probability"]
+
+    grid = CartPoleDiscretizer(bins, low, high)
+    widths = [(hi - lo) / bins for lo, hi in zip(low, high, strict=True)]
+    pair_info: dict[tuple[int, int], tuple[int, float]] = {
+        (int(s), int(a)): (int(c), float(r))
+        for (s, a), c, r in zip(pairs, counts, mean_reward, strict=True)
+    }
+    top_edge: dict[tuple[int, int], tuple[int, float, float]] = {}
+    for (s, a, ns), p, pc in zip(successors, t_prob, c_prob, strict=True):
+        key = (int(s), int(a))
+        cand = (int(ns), float(p), float(pc))
+        prev = top_edge.get(key)
+        if prev is None or (cand[1], -cand[0]) > (prev[1], -prev[0]):
+            top_edge[key] = cand
+
+    observed_states = {int(s) for s in pairs[:, 0]}
+    selected_states = sorted(observed_states | {0, grid.n_states - 1})
+
+    fieldnames = [
+        "state_id", "bin_x", "bin_xdot", "bin_theta", "bin_thetadot",
+        "x_range", "xdot_range", "theta_range", "thetadot_range",
+        "observed", "total_visits", "count_a0", "count_a1",
+        "mean_reward_a0", "mean_reward_a1",
+        "top_next_a0", "top_p_a0", "top_p_cont_a0",
+        "top_next_a1", "top_p_a1", "top_p_cont_a1",
+    ]
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=fieldnames, lineterminator="\n")
+    writer.writeheader()
+    for state_id in selected_states:
+        bx, bv, bt, bw = grid.decode(state_id)
+        c0, r0 = pair_info.get((state_id, 0), (0, None))
+        c1, r1 = pair_info.get((state_id, 1), (0, None))
+        e0 = top_edge.get((state_id, 0))
+        e1 = top_edge.get((state_id, 1))
+        writer.writerow({
+            "state_id": state_id,
+            "bin_x": bx, "bin_xdot": bv, "bin_theta": bt, "bin_thetadot": bw,
+            "x_range": _format_interval(low[0], widths[0], bx, bins, 2),
+            "xdot_range": _format_interval(low[1], widths[1], bv, bins, 2),
+            "theta_range": _format_interval(low[2], widths[2], bt, bins, 4),
+            "thetadot_range": _format_interval(low[3], widths[3], bw, bins, 2),
+            "observed": state_id in observed_states,
+            "total_visits": c0 + c1,
+            "count_a0": c0,
+            "count_a1": c1,
+            "mean_reward_a0": "" if r0 is None else f"{r0:.4f}",
+            "mean_reward_a1": "" if r1 is None else f"{r1:.4f}",
+            "top_next_a0": "" if e0 is None else e0[0],
+            "top_p_a0": "" if e0 is None else f"{e0[1]:.4f}",
+            "top_p_cont_a0": "" if e0 is None else f"{e0[2]:.4f}",
+            "top_next_a1": "" if e1 is None else e1[0],
+            "top_p_a1": "" if e1 is None else f"{e1[1]:.4f}",
+            "top_p_cont_a1": "" if e1 is None else f"{e1[2]:.4f}",
+        })
+    write_text(csv_path, buf.getvalue())
+    return len(selected_states)

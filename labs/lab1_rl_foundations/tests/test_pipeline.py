@@ -1,5 +1,6 @@
 """Fast I/O, lifecycle and Gymnasium contract checks for Lab 1."""
 
+import csv
 import json
 
 import gymnasium as gym
@@ -8,9 +9,11 @@ import pytest
 import torch
 
 from labs.lab1_rl_foundations.src import run_lab1
-from labs.lab1_rl_foundations.src.config import Settings
+from labs.lab1_rl_foundations.src.config import CONFIG_PATH, Settings, load_settings
 from labs.lab1_rl_foundations.src.discretized_mdp import CartPoleDiscretizer, collect_empirical_model
 from labs.lab1_rl_foundations.src.env_inspection import inspect
+from labs.lab1_rl_foundations.src.random_agent import rollouts
+from labs.lab1_rl_foundations.src.reporting import export_discrete_state_table
 
 
 @pytest.mark.parametrize(("env_id", "dimensions", "step_limit"), [
@@ -67,5 +70,46 @@ def test_interrupted_run_resumes_with_original_model_and_paired_seeds(tmp_path, 
     assert all((resumed / output).is_file() for output in summary["outputs"])
     with np.load(resumed / "metrics" / "empirical_mdp.npz", allow_pickle=False) as data:
         assert data["counts"].sum() == finished["model_state_dict"]["model"]["samples"]
+    table_csv = tmp_path / "discrete_state_space_table.csv"
+    row_count = export_discrete_state_table(resumed / "metrics" / "empirical_mdp.npz", table_csv)
+    table_rows = list(csv.DictReader(table_csv.open(encoding="utf-8")))
+    assert row_count == len(table_rows)
+    assert table_rows[0]["state_id"] == "0"
+    assert table_rows[-1]["state_id"] == str(settings.bins_per_dimension**4 - 1)
+    assert sum(int(r["total_visits"]) for r in table_rows) == finished["model_state_dict"]["model"]["samples"]
     best = next((directory / "checkpoints").glob("*_best.pt"))
     assert torch.load(best, weights_only=True)["best_epoch"] in (2, 3)
+
+
+def test_unified_config_has_disjoint_seed_streams_and_matches_phase1_phase3(tmp_path):
+    settings = load_settings(CONFIG_PATH)
+    assert settings.seeds == (42, 10_042, 20_042)
+    assert settings.discretization_low == (-4.8, -4.0, -0.41888, -4.0)
+    assert settings.discretization_high == (4.8, 4.0, 0.41888, 4.0)
+
+    # All reset seeds across all 3 seeds and all 4 phases must be strictly disjoint.
+    max_budget = max(settings.budget_sweep)
+    phase_counts = {
+        "sample": max_budget,
+        "validation": settings.model_validation_episodes,
+        "cartpole": max(settings.baseline_episodes, settings.evaluation_episodes),
+        "mountaincar": settings.baseline_episodes,
+    }
+    seen: set[int] = set()
+    for phase, count in phase_counts.items():
+        for seed in settings.seeds:
+            stream = settings.seed_for(phase, base_seed=seed)
+            block = set(range(stream, stream + count))
+            assert seen.isdisjoint(block), f"overlapping reset seeds in {phase} for seed {seed}"
+            seen.update(block)
+
+    # Phase 1 stream seed matches Phase 3 baseline rollouts bit-for-bit.
+    smoke = Settings(seed=42, baseline_episodes=3, evaluation_episodes=3,
+                     model_collection_episodes=5, model_validation_episodes=2, bins_per_dimension=4)
+    run_dir = run_lab1.run_experiment(smoke, tmp_path)
+    summary = json.loads((run_dir / "metrics" / "summary.json").read_text(encoding="utf-8"))
+    with gym.make("CartPole-v1") as env:
+        phase1_rows = rollouts(env, 3, smoke.seed_for_env("CartPole-v1"))
+    assert np.mean([r["reward"] for r in phase1_rows]) == pytest.approx(
+        summary["strategies"]["cartpole_random"]["mean_reward"],
+    )

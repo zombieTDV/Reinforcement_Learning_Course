@@ -8,6 +8,11 @@ from typing import Any
 
 import numpy as np
 
+from labs.lab1_rl_foundations.src.config import (
+    DEFAULT_DISCRETIZATION_HIGH,
+    DEFAULT_DISCRETIZATION_LOW,
+)
+
 
 @dataclass
 class EmpiricalMDP:
@@ -30,12 +35,21 @@ class EmpiricalMDP:
 class CartPoleDiscretizer:
     """Map CartPole's four continuous coordinates into an equal-width grid."""
 
-    def __init__(self, bins: int = 10) -> None:
+    def __init__(
+        self,
+        bins: int = 10,
+        low: tuple[float, ...] = DEFAULT_DISCRETIZATION_LOW,
+        high: tuple[float, ...] = DEFAULT_DISCRETIZATION_HIGH,
+    ) -> None:
         if bins < 2:
             raise ValueError("bins must be at least 2")
+        low_arr = np.asarray(low, dtype=np.float64)
+        high_arr = np.asarray(high, dtype=np.float64)
+        if low_arr.shape != (4,) or high_arr.shape != (4,) or not np.all(low_arr < high_arr):
+            raise ValueError("Expected 4D discretization bounds with low < high")
         self.bins = bins
-        self.low = np.array([-4.8, -4.0, -0.418, -4.0], dtype=np.float64)
-        self.high = np.array([4.8, 4.0, 0.418, 4.0], dtype=np.float64)
+        self.low = low_arr
+        self.high = high_arr
         self.n_states = bins**4
         self._scale = bins / (self.high - self.low)
 

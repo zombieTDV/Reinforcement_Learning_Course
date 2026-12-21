@@ -1,4 +1,4 @@
-"""Lab 1 experiment settings and YAML loading."""
+"""Lab 1 unified experiment settings and YAML loading across Phases 1-3."""
 
 from dataclasses import dataclass, fields, replace
 from pathlib import Path
@@ -9,15 +9,62 @@ LAB_ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = LAB_ROOT / "configs" / "config_lab1.yaml"
 DEFAULT_ROOT = LAB_ROOT / "experiments" / "lab1_foundations"
 
+DEFAULT_SEEDS: tuple[int, ...] = (42, 10_042, 20_042)
+DEFAULT_BIN_SWEEP: tuple[int, ...] = (6, 8, 10, 12, 14, 18)
+DEFAULT_BUDGET_SWEEP: tuple[int, ...] = (250, 500, 1_000, 2_000, 4_000, 8_000)
+DEFAULT_DISCRETIZATION_LOW: tuple[float, ...] = (-4.8, -4.0, -0.41888, -4.0)
+DEFAULT_DISCRETIZATION_HIGH: tuple[float, ...] = (4.8, 4.0, 0.41888, 4.0)
+
+PHASE_SEED_OFFSETS: dict[str, int] = {
+    "sample": 100_000,
+    "validation": 200_000,
+    "cartpole": 300_000,
+    "mountaincar": 400_000,
+}
+
+ENV_TO_PHASE: dict[str, str] = {
+    "CartPole-v1": "cartpole",
+    "MountainCar-v0": "mountaincar",
+}
+
+_INT_FIELDS = {
+    "seed",
+    "baseline_episodes",
+    "evaluation_episodes",
+    "model_collection_episodes",
+    "model_validation_episodes",
+    "bins_per_dimension",
+    "max_vi_sweeps",
+    "max_pi_iterations",
+    "max_policy_evaluation_sweeps",
+    "moving_average_window",
+}
+_INT_TUPLE_FIELDS = {"seeds", "bin_sweep", "budget_sweep"}
+_FLOAT_TUPLE_FIELDS = {"discretization_low", "discretization_high"}
+
+
+def _validate_int_sequence(name: str, values: tuple[int, ...], low: int, high: int) -> None:
+    if not isinstance(values, tuple) or not values:
+        raise ValueError(f"{name} must be a non-empty sequence of integers")
+    if any(type(v) is not int or not low <= v <= high for v in values):
+        raise ValueError(f"{name} values must be integers in [{low}, {high}]")
+    if len(set(values)) != len(values):
+        raise ValueError(f"{name} values must be distinct")
+
 
 @dataclass(frozen=True)
 class Settings:
     seed: int = 42
+    seeds: tuple[int, ...] = DEFAULT_SEEDS
     baseline_episodes: int = 100
     evaluation_episodes: int = 100
     model_collection_episodes: int = 2_000
     model_validation_episodes: int = 100
     bins_per_dimension: int = 10
+    bin_sweep: tuple[int, ...] = DEFAULT_BIN_SWEEP
+    budget_sweep: tuple[int, ...] = DEFAULT_BUDGET_SWEEP
+    discretization_low: tuple[float, ...] = DEFAULT_DISCRETIZATION_LOW
+    discretization_high: tuple[float, ...] = DEFAULT_DISCRETIZATION_HIGH
     gamma: float = 0.99
     tolerance: float = 1e-5
     max_vi_sweeps: int = 2_000
@@ -28,12 +75,29 @@ class Settings:
     def __post_init__(self):
         for field in fields(self):
             value = getattr(self, field.name)
-            if field.name not in {"gamma", "tolerance"} and type(value) is not int:
+            if field.name in _INT_FIELDS and type(value) is not int:
                 raise ValueError(f"{field.name} must be an integer")
         if not 0 <= self.seed < 2**32:
             raise ValueError("seed must be in [0, 2^32)")
+        _validate_int_sequence("seeds", self.seeds, 0, 2**32 - 1)
         if not 2 <= self.bins_per_dimension <= 32:
             raise ValueError("bins_per_dimension must be in [2, 32]")
+        _validate_int_sequence("bin_sweep", self.bin_sweep, 2, 32)
+        _validate_int_sequence("budget_sweep", self.budget_sweep, 1, 100_000)
+        if (
+            not isinstance(self.discretization_low, tuple)
+            or not isinstance(self.discretization_high, tuple)
+            or len(self.discretization_low) != 4
+            or len(self.discretization_high) != 4
+        ):
+            raise ValueError("discretization_low and discretization_high must be 4-tuples")
+        if any(
+            type(lo) not in (int, float)
+            or type(hi) not in (int, float)
+            or not lo < hi
+            for lo, hi in zip(self.discretization_low, self.discretization_high, strict=True)
+        ):
+            raise ValueError("Each discretization bound must satisfy finite low < high")
         if not 0 <= self.gamma < 1 or not 0 < self.tolerance < float("inf"):
             raise ValueError("Expected 0 <= gamma < 1 and finite positive tolerance")
         for field in fields(self):
@@ -44,15 +108,30 @@ class Settings:
             if getattr(self, name) < 1:
                 raise ValueError(f"{name} must be positive")
 
-    def seed_for(self, phase):
-        offsets = {"sample": 100_000, "validation": 200_000, "cartpole": 300_000,
-                   "mountaincar": 400_000}
-        return self.seed + offsets[phase]
+    def seed_for(self, phase: str, base_seed: int | None = None) -> int:
+        root_seed = self.seed if base_seed is None else base_seed
+        return root_seed + PHASE_SEED_OFFSETS[phase]
+
+    def seed_for_env(self, env_name: str, base_seed: int | None = None) -> int:
+        return self.seed_for(ENV_TO_PHASE[env_name], base_seed=base_seed)
 
 
-def load_settings(path: Path, **overrides):
+def _normalize_value(key: str, value):
+    if key in _INT_TUPLE_FIELDS and isinstance(value, (list, tuple)):
+        return tuple(value)
+    if key in _FLOAT_TUPLE_FIELDS and isinstance(value, (list, tuple)):
+        return tuple(float(v) for v in value)
+    return value
+
+
+def load_settings(path: Path = CONFIG_PATH, **overrides) -> Settings:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError("Lab config must be a YAML mapping")
-    return replace(Settings(**data), **{key: value for key, value in overrides.items()
-                                       if value is not None})
+    normalized = {key: _normalize_value(key, value) for key, value in data.items()}
+    clean_overrides = {
+        key: _normalize_value(key, value)
+        for key, value in overrides.items()
+        if value is not None
+    }
+    return replace(Settings(**normalized), **clean_overrides)

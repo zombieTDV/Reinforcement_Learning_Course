@@ -216,6 +216,8 @@ def _materialize(logger, settings, state, discretizer, model):
             "observed_states": len(active), "observed_pairs": len(model.counts),
             "pair_coverage": len(model.counts) / (model.n_states * model.n_actions),
             "successor_edges": sum(map(len, model.transitions.values())),
+            "discretization_low": list(settings.discretization_low),
+            "discretization_high": list(settings.discretization_high),
             "build_seconds": state["build_seconds"],
             "dense_probability_bytes_float64": 8 * model.n_states**2 * model.n_actions,
             "sparse_artifact_bytes": (metrics / "empirical_mdp.npz").stat().st_size,
@@ -238,7 +240,11 @@ def run_experiment(settings, output_root=DEFAULT_ROOT, resume=None, force_resume
     directory, state = _restore(output_root, name, resume, force_resume)
     if state is not None and state["config"]["settings"] != asdict(settings):
         raise ValueError("Resume settings differ from the saved configuration")
-    discretizer = CartPoleDiscretizer(settings.bins_per_dimension)
+    discretizer = CartPoleDiscretizer(
+        settings.bins_per_dimension,
+        settings.discretization_low,
+        settings.discretization_high,
+    )
     with RunLogger(output_root, name, directory) as logger:
         logger.info("Run %s", logger.directory.name)
         if state is None:
