@@ -788,6 +788,24 @@ env.close()</code></pre>
 
       <!-- 4.4 -->
       <h3 id="m44">4.4. Áp dụng Dynamic Programming (Value Iteration vs Policy Iteration)</h3>
+      <div class="qa-grid" style="margin: 8px 0 12px;">
+        <div class="qa-card">
+          <div class="qa-q">Value Iteration (VI)</div>
+          <div class="qa-a" style="font-family: 'Cambria Math', Georgia, serif; line-height: 1.75;">
+            <i>V</i><sub>k+1</sub>(<i>s</i>) = max<sub><i>a</i></sub> ∑<sub><i>s'</i></sub> P̂(<i>s'</i> | <i>s</i>, <i>a</i>) [ R̂(<i>s</i>, <i>a</i>) + γ<i>V</i><sub>k</sub>(<i>s'</i>) ]<br>
+            π*(<i>s</i>) = arg max<sub><i>a</i></sub> ∑<sub><i>s'</i></sub> P̂(<i>s'</i> | <i>s</i>, <i>a</i>) [ R̂(<i>s</i>, <i>a</i>) + γ<i>V</i>*(<i>s'</i>) ]<br>
+            <span style="font-family: inherit; font-size: 0.88em; color: var(--muted);">Dừng khi max<sub><i>s</i></sub> |<i>V</i><sub>k+1</sub>(<i>s</i>) − <i>V</i><sub>k</sub>(<i>s</i>)| &lt; ε (<code>1e-6</code>).</span>
+          </div>
+        </div>
+        <div class="qa-card">
+          <div class="qa-q">Policy Iteration (PI = Evaluation + Improvement)</div>
+          <div class="qa-a" style="font-family: 'Cambria Math', Georgia, serif; line-height: 1.75;">
+            <b>PE lặp (PI-iter):</b> <i>V</i><sub>k+1</sub>(<i>s</i>) = ∑<sub><i>s'</i></sub> P̂(<i>s'</i> | <i>s</i>, π(<i>s</i>)) [ R̂(<i>s</i>, π(<i>s</i>)) + γ<i>V</i><sub>k</sub>(<i>s'</i>) ]<br>
+            <b>PE giải thẳng (spsolve):</b> (<i>I</i> − γ<i>P</i><sub>π</sub>)<i>V</i><sup>π</sup> = <i>R</i><sub>π</sub> ⇒ <i>V</i><sup>π</sup> = (<i>I</i> − γ<i>P</i><sub>π</sub>)<sup>−1</sup><i>R</i><sub>π</sub><br>
+            <b>Improvement:</b> π'(<i>s</i>) = arg max<sub><i>a</i></sub> ∑<sub><i>s'</i></sub> P̂(<i>s'</i> | <i>s</i>, <i>a</i>) [ R̂(<i>s</i>, <i>a</i>) + γ<i>V</i><sup>π</sup>(<i>s'</i>) ] <span style="font-family: inherit; font-size: 0.88em; color: var(--muted);">(dừng khi π' = π)</span>
+          </div>
+        </div>
+      </div>
       <div class="pills" style="margin-bottom:10px;">
         <span class="pill green">Kiểm thử bài toán mẫu 2 trạng thái: Khớp chuẩn ✓</span>
         <span class="pill green">Lặp vs Giải trực tiếp: sai lệch &lt; 0.00001 ✓</span>

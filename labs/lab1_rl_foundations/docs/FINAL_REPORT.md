@@ -6,7 +6,7 @@
 - **Detailed Plan**: Tổng quan KPI · §1 Cài đặt thư viện · §2 Môi trường `CartPole-v1` & `MountainCar-v0` (HUD & Video demo) · §3 Random Agent · §4 MDP & Dynamic Programming (`4.1`–`4.5`) · §5 Phân tích bản chất thuật toán (5 câu trọng tâm).
 - **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [basic_gym_pipeline.py](../src/demo/basic_gym_pipeline.py), [demo_cartpole_dp_inference.py](../src/demo/demo_cartpole_dp_inference.py), [infographic/DP_FLOW/CONTENT.md](infographic/DP_FLOW/CONTENT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T13:28:00+07:00
-- **Last Updated**: 2026-12-22T08:20:00+07:00
+- **Last Updated**: 2026-12-22T09:24:00+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -210,6 +210,13 @@ $$\hat{P}(s' \mid s, a) = \frac{\text{Số lần đi } (s, a \to s')}{\text{Tổ
 - **Model ước lượng có chính xác không?** **Chỉ là bản xấp xỉ, không tuyệt đối.** Điểm thưởng ước lượng đúng 100% (vì luôn `+1`), còn luật chuyển trạng thái bị lệch do **gộp ô quá thô** ở lưới nhỏ (chết sớm hơn game thật `22.3` bước) và **thiếu dữ liệu** ở 18 bins (`81.8%` ván dừng vì gặp ô trống).
 
 ### 4.4. Áp dụng Dynamic Programming (Value Iteration vs Policy Iteration)
+
+- **Value Iteration (VI)** *(dừng khi $\max_s |V_{k+1}(s) - V_k(s)| < \varepsilon$)*:
+  $$V_{k+1}(s) = \max_a \sum_{s'} \hat{P}(s' \mid s, a)\big[\hat{R}(s, a) + \gamma V_k(s')\big], \qquad \pi^*(s) = \arg\max_a \sum_{s'} \hat{P}(s' \mid s, a)\big[\hat{R}(s, a) + \gamma V^*(s')\big]$$
+- **Policy Iteration (PI)** *(lặp **Policy Evaluation** + **Policy Improvement**, dừng khi $\pi' = \pi$)*:
+  - **PE lặp (`PI-iter`):** $V_{k+1}(s) = \sum_{s'} \hat{P}(s' \mid s, \pi(s))\big[\hat{R}(s, \pi(s)) + \gamma V_k(s')\big]$
+  - **PE giải thẳng (`PI-spsolve`):** $(I - \gamma P_\pi) V^\pi = R_\pi \;\Rightarrow\; V^\pi = (I - \gamma P_\pi)^{-1} R_\pi$
+  - **Policy Improvement:** $\pi'(s) = \arg\max_a \sum_{s'} \hat{P}(s' \mid s, a)\big[\hat{R}(s, a) + \gamma V^\pi(s')\big]$
 
 - **Kiểm chứng:** Bài toán mẫu 2 trạng thái khớp chuẩn ✓ · Lặp vs Giải trực tiếp sai lệch `< 0.00001` ✓ · Chiến lược VI & PI khớp `100%` (`10 bins`) và `99.97%` (`14 bins`) ✓ · Đo RAM thật trên 3 tiến trình độc lập.
 
