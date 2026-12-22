@@ -1,12 +1,12 @@
 # Lab 1 · Phase 3 — Bộ Câu Hỏi Vấn Đáp (`PHASE3_QUESTIONS.md`)
 
 - **Motivation/Background**: Tổng hợp bộ câu hỏi ngắn gọn cho Phase 3 (Mục 4.4–4.5 & Mục 5: Dynamic Programming — Value Iteration vs Policy Iteration, so sánh DP với Random Agent và bản chất/giới hạn của Model-Based DP) theo ngôn ngữ trực quan, dễ trả lời trực tiếp khi vấn đáp.
-- **Purpose**: Xây dựng 10 câu hỏi–đáp ngắn gọn (70% nền tảng DP/RL cơ bản, 30% suy luận sâu từ số liệu Phase 3), đã tự đọc soát, chấm `Rate` và highlight Top 3 câu dễ bị giảng viên hỏi nhất.
+- **Purpose**: Xây dựng 11 câu hỏi–đáp ngắn gọn (nền tảng DP/RL cơ bản & suy luận sâu từ số liệu Phase 3), đã tự đọc soát, chấm `Rate` và highlight Top 3 câu dễ bị giảng viên hỏi nhất.
 - **Overview Pipeline**: Đọc [PHASE3_REPORT.md](../PHASE3_REPORT.md), [FINAL_REPORT.md](../FINAL_REPORT.md) & [RL_QA_NOTES.md](../RL_QA_NOTES.md) → chọn lọc 7 câu nền tảng + 3 câu số liệu theo quy ước [questions/README.md](README.md) → đọc soát, chấm `Rate` và highlight Top 3 câu `★★★`.
 - **Detailed Plan**: Ràng buộc mục tiêu Phase 3 · Top câu hỏi ưu tiên (`★★★`) · Phần 1 (70% Nền tảng Dynamic Programming — 7 câu) · Phần 2 (30% Suy luận gắn số liệu Phase 3 — 3 câu) · Checklist tự kiểm.
 - **References**: [questions/README.md](README.md), [REQUIREMENT.md](../REQUIREMENT.md), [PHASE3_REPORT.md](../PHASE3_REPORT.md), [FINAL_REPORT.md](../FINAL_REPORT.md), [QUESTIONS.md](../QUESTIONS.md), [LAB1_KNOWLEDGE.md](../LAB1_KNOWLEDGE.md), [RL_QA_NOTES.md](../RL_QA_NOTES.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T14:22:00+07:00
-- **Last Updated**: 2026-12-22T09:46:00+07:00
+- **Last Updated**: 2026-12-22T10:32:00+07:00
 
 `[STATUS: ACTIVE]` · **Người phụ trách:** `Huy`
 
@@ -81,6 +81,10 @@ Bộ câu hỏi trong file này **bao phủ trọn vẹn mục tiêu** sau từ 
 ### Q10. `[★☆☆ DỰ PHÒNG]` Vì sao DP dạng bảng không còn khả thi ở 100,000 trạng thái (18 bins) hay môi trường liên tục?
 - **Bản chất:** Khi ép chia đều một không gian liên tục nhiều chiều thành từng ô nhỏ, tổng số trạng thái bùng nổ theo lũy thừa của số chiều (*lời nguyền số chiều*), kéo theo hai nút thắt cùng lúc: tài nguyên tính toán quá tải và nghiêm trọng hơn là dữ liệu bị pha loãng quá mỏng khiến phần lớn ô bị trống hoặc ước lượng nhiễu.
 - **Liên hệ Lab 1:** Với 500,000 mẫu trên lưới 18 bins (104,976 ô), trung bình mỗi cặp chỉ còn 2.4 mẫu làm 81.8% ván mô phỏng gãy do gặp ô trống; muốn phủ kín phải thu tới hơn 5.2 triệu mẫu nên thực tế phải chuyển sang xấp xỉ hàm thay vì lưu bảng.
+
+### Q11. `[★☆☆ DỰ PHÒNG]` Làm sao để tối ưu luôn cả vị trí $x$ và vận tốc $v$ của xe (không chỉ giữ gậy đứng)?
+- **Bản chất:** Do thưởng gốc $+1$ bằng nhau ở mọi vị trí và lưới chia đều ở $(x, v)$ còn thô, DP tập trung chống đổ gậy nên xe dễ trôi chạm biên. Để tối ưu cả vị trí lẫn vận tốc xe, có 4 hướng: **(1)** chia bin không đều (nén mịn quanh $v \approx 0$ và gần biên $x$), **(2)** dùng thưởng dẫn hướng (*reward shaping*) phạt nhẹ khi xe xa tâm hoặc chạy nhanh lúc lập kế hoạch (khi chấm điểm thật vẫn dùng $+1$ gốc), **(3)** thu thêm mẫu tập trung dọc quỹ đạo chơi thật quanh vùng biên, hoặc **(4)** dùng xấp xỉ hàm liên tục thay vì chia ô.
+- **Liên hệ Lab 1:** Ở CartPole 10 bins, $0/100$ ván đổ gậy nhưng $83$ ván dừng vì $|x| \ge 2.4$ (mỗi ô $x$ rộng $0.48\text{ m}$); xem phân tích chi tiết thêm tại [RL_QA_NOTES.md §Q8](../RL_QA_NOTES.md#q8-làm-sao-để-tối-ưu-luôn-cả-vị-trí-x-và-vận-tốc-v-của-xe-cartpole).
 
 ---
 
