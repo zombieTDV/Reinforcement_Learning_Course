@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Phân công 3 file độc lập; §2 Ràng buộc bao phủ đủ 6 mục tiêu Lab 1; §3 Tỉ lệ nội dung 70/30; §4 Ràng buộc cách viết & chống định nghĩa vòng vo; §5 Quy ước Highlight & Chấm Rate câu dễ bị cô hỏi nhất; §6 Khung mẫu 1 câu hỏi; §7 Checklist nộp bài đúng rules repo.
 - **References**: [REQUIREMENT.md](../REQUIREMENT.md), [FINAL_REPORT.md](../FINAL_REPORT.md), [LAB1_KNOWLEDGE.md](../LAB1_KNOWLEDGE.md), [QUESTIONS.md](../QUESTIONS.md), [RL_QA_NOTES.md](../RL_QA_NOTES.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md), [NAMING_CONVENTION.md](../../../../agents/rules/NAMING_CONVENTION.md), [COMMIT_CONVENTION.md](../../../../agents/rules/COMMIT_CONVENTION.md).
 - **Created**: 2026-12-21T14:22:00+07:00
-- **Last Updated**: 2026-12-21T14:30:16+07:00
+- **Last Updated**: 2026-12-22T09:46:00+07:00
 
 `[STATUS: ACTIVE]`
 
@@ -32,7 +32,7 @@ Mỗi thành viên chỉ chỉnh sửa **đúng 1 file của mình** để làm 
 | :--- | :--- | :--- | :---: |
 | [PHASE1_QUESTIONS.md](PHASE1_QUESTIONS.md) | Mục 1–3: Agent–Environment, Gymnasium, State/Action/Reward/Episode, Random Agent | Thành viên 1 *(Nhật / Thanh)* | `DRAFT` |
 | [PHASE2_QUESTIONS.md](PHASE2_QUESTIONS.md) | Mục 4.1–4.3: Mô hình hóa MDP `(S, A, P, R, γ)`, Rời rạc hóa (bins), Model từ Samples | Thành viên 2 *(Thanh / Nhật)* | `DRAFT` |
-| [PHASE3_QUESTIONS.md](PHASE3_QUESTIONS.md) | Mục 4.4–4.5 & Mục 5: Dynamic Programming trên MDP rời rạc (VI vs PI), DP vs Random, Giới hạn DP | Huy | `DRAFT` |
+| [PHASE3_QUESTIONS.md](PHASE3_QUESTIONS.md) | Mục 4.4–4.5 & Mục 5: Dynamic Programming trên MDP rời rạc (VI vs PI), DP vs Random, Giới hạn DP | Huy | `ACTIVE` |
 
 *(Tài liệu tham khảo nền có sẵn trong nhóm: [LAB1_KNOWLEDGE.md](../LAB1_KNOWLEDGE.md), [QUESTIONS.md](../QUESTIONS.md), [RL_QA_NOTES.md](../RL_QA_NOTES.md), [FINAL_REPORT.md](../FINAL_REPORT.md).)*
 
