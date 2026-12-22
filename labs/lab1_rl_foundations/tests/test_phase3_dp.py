@@ -245,6 +245,15 @@ def test_demo_media_html_and_notebook_integrity() -> None:
         for out in cell.get("outputs", []):
             assert out.get("output_type") != "error", f"Notebook execution error: {out}"
 
+    nb2_path = LAB_ROOT / "notebooks" / "02_lab1_basic_concepts.ipynb"
+    assert nb2_path.is_file()
+    nb2 = json.loads(nb2_path.read_text(encoding="utf-8"))
+    assert len(nb2["cells"]) >= 12
+    assert "## References & Consumed Artifacts" in "".join(nb2["cells"][0]["source"])
+    for cell in nb2["cells"]:
+        for out in cell.get("outputs", []):
+            assert out.get("output_type") != "error", f"Basic notebook execution error: {out}"
+
 
 def test_lab1_reports_links_and_phase3_metric_parity() -> None:
     md_files = [

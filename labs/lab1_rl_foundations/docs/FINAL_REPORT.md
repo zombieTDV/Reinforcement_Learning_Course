@@ -6,7 +6,7 @@
 - **Detailed Plan**: Tổng quan KPI · §1 Cài đặt thư viện · §2 Môi trường `CartPole-v1` & `MountainCar-v0` (HUD & Video demo) · §3 Random Agent · §4 MDP & Dynamic Programming (`4.1`–`4.5`) · §5 Phân tích bản chất thuật toán (5 câu trọng tâm).
 - **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [basic_gym_pipeline.py](../src/demo/basic_gym_pipeline.py), [demo_cartpole_dp_inference.py](../src/demo/demo_cartpole_dp_inference.py), [infographic/DP_FLOW/CONTENT.md](infographic/DP_FLOW/CONTENT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T13:28:00+07:00
-- **Last Updated**: 2026-12-21T17:06:35+07:00
+- **Last Updated**: 2026-12-22T08:20:00+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -17,6 +17,7 @@
 ## Table of Contents
 
 - [Tổng quan chỉ số chính (KPI Overview)](#tổng-quan-chỉ-số-chính-kpi-overview)
+- [Mục tiêu Lab 1](#mục-tiêu-lab-1)
 - [1. Cài đặt thư viện](#1-cài-đặt-thư-viện)
 - [2. Môi trường CartPole-v1 & MountainCar-v0](#2-môi-trường-cartpole-v1--mountaincar-v0)
 - [3. Random Agent & Quy trình RL (200 ván, seed = 42)](#3-random-agent--quy-trình-rl-200-ván-seed--42)
@@ -46,6 +47,17 @@
 
 ---
 
+## Mục tiêu Lab 1
+
+- Hiểu mô hình Agent–Environment
+- Làm việc với thư viện Gymnasium
+- Phân tích State – Action – Reward – Episode
+- Xây dựng Random Agent
+- Hiểu cách mô hình hóa bài toán thành MDP
+- Áp dụng Dynamic Programming trên MDP rời rạc
+
+---
+
 ## 1. Cài đặt thư viện
 
 `Python 3.13.14` · `gymnasium 1.4.0` · `numpy 2.5.1` · `matplotlib 3.11.0` · `scipy 1.18.0` · `psutil 7.2.2` · `pygame 2.6.1`
@@ -56,7 +68,7 @@
 
 | Thuộc tính | `CartPole-v1` | `MountainCar-v0` |
 | :--- | :--- | :--- |
-| **Trạng thái quan sát** | 4 số thực liên tục: vị trí xe, tốc độ xe, góc gậy, tốc độ nghiêng | 2 số thực liên tục: vị trí xe, tốc độ xe |
+| **Trạng thái quan sát** | Vector **1D gồm 4 phần tử** (`shape (4,)`, số thực liên tục): vị trí xe, tốc độ xe, góc gậy, tốc độ nghiêng | Vector **1D gồm 2 phần tử** (`shape (2,)`, số thực liên tục): vị trí xe, tốc độ xe |
 | **Hành động (Action)** | Rời rạc 2 lựa chọn: `0` (Đẩy trái), `1` (Đẩy phải) | Rời rạc 3 lựa chọn: `0` (Trái), `1` (Thả trôi), `2` (Phải) |
 | **Điểm thưởng / bước** | `+1` mỗi bước giữ được gậy (tối đa `500`) | `-1` mỗi bước chưa lên tới cờ (tối thiểu `-200`) |
 | **Điều kiện kết thúc** | Xe ra quá `±2.4` hoặc gậy nghiêng quá `±12°`, hoặc hết `500` bước | Xe lên tới cờ (vị trí `≥ 0.5`), hoặc hết `200` bước |
@@ -106,7 +118,7 @@ env.close()
 
 ### Trả lời 5 câu hỏi khảo sát (Mục 2)
 
-1. **Observation có bao nhiêu chiều?** CartPole có **4 thông số** (vị trí xe, tốc độ xe, góc gậy, tốc độ nghiêng). MountainCar có **2 thông số** (vị trí và tốc độ xe).
+1. **Observation có bao nhiêu chiều?** **`CartPole-v1`:** vector **1D gồm 4 phần tử** (`shape (4,)` — vị trí xe, tốc độ xe, góc gậy, tốc độ nghiêng). **`MountainCar-v0`:** vector **1D gồm 2 phần tử** (`shape (2,)` — vị trí và tốc độ xe).
 2. **State space liên tục hay rời rạc?** **Liên tục** ở cả 2 môi trường vì các thông số là số thực thay đổi mượt, không đếm được thành từng giá trị rời rạc.
 3. **Action space rời rạc hay liên tục?** **Rời rạc**: CartPole có `2` nút bấm (trái/phải), MountainCar có `3` nút bấm (trái/giữ/phải).
 4. **Reward được tính như thế nào?** CartPole cộng `+1` mỗi bước chưa thua (giữ càng lâu điểm càng cao). MountainCar trừ `-1` mỗi bước để ép xe leo tới đích càng sớm càng tốt.
@@ -136,11 +148,19 @@ env.close()
 
 ## 4. MDP & Dynamic Programming cho CartPole-v1
 
+> **Phân loại trên bản đồ RL:** **`Single-Agent RL`** · **`Model-Based` (Planning)** · **`Dynamic Programming` (VI / PI)** · **`Tabular` (Dạng bảng)** · **`Episodic`** *(hành động rời rạc)*.
+
 ![Infographic luồng Sample -> Model-Based MDP -> Dynamic Programming -> Play (CartPole-v1, NB = 10)](infographic/DP_FLOW/mdp_dp_pipeline.png)
 
 ### 4.1. Mô hình hóa CartPole dưới dạng MDP
 
-- **Trạng thái:** `4 biến liên tục` (vị trí, tốc độ, góc, tốc độ nghiêng) · **Hành động:** `Trái / Phải` · **Thưởng:** `+1 / bước` · **Hệ số chiết khấu:** `0.99` · **Kết thúc:** vượt biên `±2.4` hoặc đổ quá `±12°`.
+Một MDP được định nghĩa bởi bộ 5 **$(S, A, P, R, \gamma)$**, với **mục tiêu** là tìm **policy tối ưu $\pi^*(a \mid s)$** *(dạng bảng tất định $\pi^*(s) \to a$)* cực đại hóa tổng phần thưởng kỳ vọng chiết khấu $\mathbb{E}\big[\sum_{k \ge 0} \gamma^k r_{t+k}\big]$:
+
+- **$S$ (Trạng thái):** vector 1D gồm `4` số thực liên tục `[x, v, θ, ω]` (kết thúc `TERM` khi vượt biên `|x| > 2.4` hoặc gậy đổ `|θ| > 12°`).
+- **$A$ (Hành động):** rời rạc `{0: Trái, 1: Phải}`.
+- **$P(s' \mid s, a)$ (Luật chuyển trạng thái):** ẩn trong bộ mô phỏng vật lý CartPole → rời rạc hóa và ước lượng $\hat{P}$ từ `500k` mẫu ở Mục 4.3.
+- **$R(s, a)$ (Phần thưởng):** `+1 / bước` giữ gậy đứng (`0` tại `TERM`).
+- **$\gamma$ (Hệ số chiết khấu):** `0.99`.
 - **Vì sao CartPole không phải MDP hữu hạn?** Vì 4 thông số trạng thái đều là **số thực liên tục** nên có vô số tình huống khác nhau, không thể đếm hay liệt kê thành một bảng hữu hạn.
 - **Vì sao không áp dụng trực tiếp DP được?** DP dạng bảng cần 2 điều kiện mà CartPole không có sẵn: **(1) danh sách trạng thái hữu hạn** để lập bảng tính điểm, và **(2) biết trước luật chuyển trạng thái** sau mỗi hành động.
 
@@ -153,12 +173,13 @@ Giới hạn 4 chiều (vị trí ±2.4 · tốc độ ±3 · góc ±12° · t�
   → Ví dụ 10 bins: 10,000 ô thường + 1 ô thua
 ```
 
-- **Nếu tăng số bins thì điều gì xảy ra?** Tổng số ô tăng vọt theo lũy thừa bậc 4 (**`10k → 38.4k → 105k` ô**). Ô nhỏ hơn giúp mô tả tình huống sát thực tế hơn, nhưng nếu giữ nguyên 500k mẫu thì **mỗi ô bị chia quá ít dữ liệu**, sinh nhiều ô trống và dự đoán nhiễu.
-- **Trade-off độ chính xác vs chi phí tính toán?** Tăng từ **10 lên 14 bins** (cùng 500k mẫu): VI chậm hơn **`4.7×`** (`0.91s → 4.24s`), giải trực tiếp chậm hơn **`11.9×`** (`10.1s → 120.2s`, tốn thêm `389 MB` RAM), trong khi điểm chơi thật không tăng mà còn giảm nhẹ (**`329.2 → 325.3`**). ⇒ **`10 bins`** là điểm cân bằng hợp lý nhất.
+- **Nếu tăng số bins thì điều gì xảy ra?** Khoảng giá trị của mỗi ô (*state range*) thu nhỏ lại giúp mô tả trạng thái chi tiết hơn, nhưng tổng số trạng thái $S = NB^4$ tăng vọt theo lũy thừa bậc 4 (**`256 → 10,000 → 38,416 → 104,976` ô**), kéo theo bộ nhớ lưu trữ, thời gian tính toán và nhu cầu dữ liệu mẫu tăng theo cấp số mũ.
+- **Trade-off độ chính xác vs chi phí tính toán?** **Tỉ lệ thuận — đánh đổi trực tiếp theo số bins:** Muốn **tăng độ chính xác** thì tăng số bins để thu nhỏ *state range*, giúp mô hình phân biệt nhiều trạng thái hơn, nắm rõ các trạng thái liên hệ với nhau thế nào và chọn hành động chính xác hơn; nhưng đổi lại số trạng thái phình lớn ($NB^4$) làm **chi phí tính toán và lưu trữ tăng cao**. Ngược lại, ít bins giúp tính nhẹ nhưng ô quá rộng làm mất chi tiết. *(Kiểm chứng định lượng ở Mục 4.3–4.5.)*
 
 ### 4.3. Xây dựng Model-Based MDP từ Samples (500,000 bước mẫu lấy đều, seed = 42)
 
-- **Config:** [`configs/config_lab1_csr.yaml`](../configs/config_lab1_csr.yaml) · **Run:** `python -m labs.lab1_rl_foundations.src.run_phase2_audit`
+- **Config:** [`configs/config_lab1_csr.yaml`](../configs/config_lab1_csr.yaml) · **Code:** [`src/model_audit.py`](../src/model_audit.py) (`sample_cartpole_transitions` → `StateDiscretizer` → `build_empirical_model_audit`) · **Run:** `python -m labs.lab1_rl_foundations.src.run_phase2_audit`
+- **Nơi lưu Samples & MDP:** `experiments/phase2_model_audit/results/cartpole_500k.npz` (`500k` dòng `(s, a, r, s', terminated)`, ~`15.1 MB`, `.gitignore`; metadata ở [`cartpole_500k.meta.json`](../experiments/phase2_model_audit/results/cartpole_500k.meta.json)) & `nb_<NB>/{counts_a0, counts_a1, n_sa}.npz`.
 
 | Tham số | Giá trị | Ý nghĩa |
 | :--- | :--- | :--- |
@@ -178,6 +199,8 @@ $$\hat{P}(s' \mid s, a) = \frac{\text{Số lần đi } (s, a \to s')}{\text{Tổ
 | **`10`** | **`10,000`** | **`25.0`** | **`100.00%`** | **`9 mẫu`** | **`17.5 ± 10.3`** | **`0.0%`** |
 | `14` | `38,416` | `6.5` | `99.86%` | `0 mẫu` | `19.1 ± 10.9` | `1.2%` |
 | `18` | `104,976` | `2.4` | `90.75%` | `0 mẫu` | `9.0 ± 6.8` | `81.8%` |
+
+> *Note (`500k` samples, `10k` ván, max `500` bước): `unseen_stop` tính trên **cả ván** (rủi ro dồn qua nhiều bước, khác `1 - Coverage` của 1 bước) — `14 bins`: TB **`16.6` bước** (`3–59`); `18 bins`: TB **`7.7` bước** (`1–59`).*
 
 ![Q1: Khi mật độ vượt 5–25 mẫu/cặp, độ phủ tiến sát 100% đúng đường lý thuyết](../experiments/phase2_model_audit/plots/q1_coverage_vs_lambda.png)
 

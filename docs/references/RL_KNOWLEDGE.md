@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Thuật ngữ RL; §2 RL khác Deep Learning pipeline ở đâu; §3 Dynamic Programming (model-based planning); §4 Vòng đời dự án RL; §5 Pipeline huấn luyện; §6 Pipeline inference; §7 Vấn đề kỹ thuật dễ quên & cấu trúc code gợi ý.
 - **References**: [docs/README.md](../README.md), [docs/references/README.md](README.md), [docs/DEFINE.md](../DEFINE.md), [docs/DESIGN.md](../DESIGN.md), [LOGGING_CHECKPOINT_RULES.md](../../agents/rules/LOGGING_CHECKPOINT_RULES.md), [RESULTS_REPORTING.md](../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../agents/rules/MD_CONVENTION.md), [Gymnasium Docs](https://gymnasium.farama.org/).
 - **Created**: 2026-12-21T11:40:00+07:00
-- **Last Updated**: 2026-12-21T11:40:00+07:00
+- **Last Updated**: 2026-12-22T00:53:48+07:00
 
 `[STATUS: ACTIVE]`
 
@@ -37,6 +37,7 @@
 | Terminated / Truncated | Kết thúc thật (thất bại / đạt đích) / bị cắt do hết giới hạn bước |
 | MDP $(S,A,P,R,\gamma)$ | Khung toán học của bài toán |
 | Discount $\gamma$ | Hệ số giảm giá trị thưởng tương lai |
+| Random Agent | Tác nhân chọn hành động ngẫu nhiên đều (trong Gymnasium là `env.action_space.sample()`), bỏ qua hoàn toàn state & reward, không học — dùng làm mốc chuẩn tối thiểu (baseline) |
 
 ### Mục tiêu
 
@@ -57,11 +58,41 @@
 
 ### Phân loại thuật toán
 
-- **Model-based / Model-free:** có / không dùng $(P,R)$.
-- **Planning / Learning:** tính trên model / học từ tương tác.
-- **Prediction / Control:** tính $V^\pi$ / tìm $\pi^*$.
-- **On-policy / Off-policy:** học từ chính policy đang chạy / từ dữ liệu của policy khác.
-- **Tabular / Function approximation:** bảng / dùng mạng (DQN, Actor-Critic...).
+- **Model-Based vs Model-Free:**
+  - **Model-Based:** Biết trước hoặc ước lượng được **luật chuyển & phần thưởng $(P, R)$** của môi trường → có thể tự mô phỏng/lập kế hoạch (*planning*) trước khi chơi (VD: DP, Dyna, MuZero).
+  - **Model-Free:** **Không cần $(P, R)$** — coi môi trường như hộp đen, tương tác thử–sai trực tiếp để học thẳng $V, Q$ hoặc $\pi$ từ trải nghiệm $(s, a, r, s')$ (VD: MC, Q-Learning, DQN, PPO).
+- **Planning / Learning:** Tính tối ưu trên model đã có / Học trực tiếp từ tương tác thật.
+- **Prediction / Control:** Chấm điểm một policy cho trước ($V^\pi$) / Tìm policy tối ưu ($\pi^*$).
+- **On-policy / Off-policy:** Học từ chính policy đang chạy (SARSA, PPO) / Học từ dữ liệu của policy khác hoặc replay buffer (Q-Learning, DQN, SAC).
+
+#### 3 cách học / tính giá trị cốt lõi: DP vs MC vs TD
+
+| Phương pháp | Cần model $(P, R)$? | Cách cập nhật | Đặc trưng ngắn gọn |
+| :--- | :---: | :--- | :--- |
+| **DP** *(Dynamic Programming)* | **Có** | Quét toàn bộ nhánh $s'$ bằng công thức Bellman | Tính toán *offline* (planning), hội tụ chuẩn nhưng cần biết $(P, R)$ và state rời rạc |
+| **MC** *(Monte Carlo)* | Không | Chơi **hết trọn 1 episode** rồi cập nhật theo tổng thưởng thật $G_t$ | Không lệch (unbiased), nhưng dao động cao và chỉ dùng cho bài toán có điểm kết thúc |
+| **TD** *(Temporal Difference)* | Không | Đi **1 bước** cập nhật ngay bằng $r + \gamma V(s')$ *(bootstrapping)* | Lai ưu điểm của MC & DP: không cần $(P, R)$, học ngay từng bước (VD: SARSA, Q-Learning) |
+
+#### Ước lượng (Estimate) & Bootstrap
+
+- **Ước lượng (Estimate):** Con số tính từ dữ liệu hoặc từ dự đoán, **không phải giá trị thật** (vì giá trị thật không biết được). Dấu mũ ($\hat{P}$) nghĩa là *"ước lượng của"*, và ước lượng tốt dần lên khi có thêm dữ liệu hoặc thêm vòng lặp:
+
+| Giá trị thật (không biết) | Ước lượng (thứ ta có) |
+| :--- | :--- |
+| $P(s' \mid s,a)$ | $\hat{P}$ (đếm tần suất từ dữ liệu mẫu) |
+| $V^\pi(s)$ | Bảng/hàm $V$ đang cập nhật |
+| $Q^*(s,a)$ | Bảng/hàm $Q$ đang cập nhật |
+
+- **Bootstrap:** Cập nhật **một ước lượng bằng một ước lượng khác** (chưa phải kết quả thật cuối cùng — nghĩa đen *"tự kéo mình lên bằng dây giày"*). Ví dụ khi cập nhật $V(s)$:
+  - **Không bootstrap (MC):** Chờ chơi hết episode, lấy return thật (VD sống 30 bước → $G \approx 26$), đẩy $V(s)$ về phía đó.
+  - **Bootstrap (TD, DP):** Không chờ hết ván — dùng ngay $r + \gamma V(s')$, trong đó $V(s')$ cũng chỉ là ước lượng hiện tại.
+
+#### Tabular vs Function Approximation
+
+| Cách biểu diễn | Bản chất | Dùng khi nào | Ưu / Nhược điểm |
+| :--- | :--- | :--- | :--- |
+| **Tabular** *(Dạng bảng)* | Lưu giá trị từng state/action vào bảng tra cứu $V[s], Q[s,a]$ | State rời rạc, số lượng nhỏ | Chính xác, dễ hội tụ; nhưng **nổ bảng** khi state liên tục/nhiều chiều |
+| **Function Approximation** *(Xấp xỉ hàm)* | Dùng hàm có tham số (tuyến tính, Tile Coding, mạng neural) dự đoán $V_\theta, Q_\theta, \pi_\theta$ | State liên tục hoặc cực lớn (ảnh, robot...) | **Tổng quát hóa** được sang state chưa gặp; nhưng khó chỉnh và dễ mất ổn định |
 
 ### Khám phá
 
