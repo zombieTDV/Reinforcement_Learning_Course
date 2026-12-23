@@ -6,7 +6,7 @@
 - **Detailed Plan**: Giao thức 5W1H, chỉ mục hiện vật được track, hiện vật nhị phân gitignored và lệnh tái lập.
 - **References**: [PHASE3_REPORT.md](../../../docs/PHASE3_REPORT.md), [PHASE2_REPORT.md](../../../docs/PHASE2_REPORT.md), [phase3_dp_core.py](../../../legacy/phase3_dp_core.py), [phase3_dp_plots.py](../../../legacy/phase3_dp_plots.py), [run_phase3_dp.py](../../../legacy/run_phase3_dp.py), [demo_cartpole_dp_inference.py](../../../legacy/demo/demo_cartpole_dp_inference.py), [.gitignore](../../../../../.gitignore), [RESULTS_REPORTING.md](../../../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T10:50:00+07:00
-- **Last Updated**: 2026-12-21T17:06:35+07:00
+- **Last Updated**: 2026-12-23T07:40:00+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -37,6 +37,8 @@
 | `nb_{10,14}/heatmap_V_pi.png` ([NB=10](../plots/nb_10/heatmap_V_pi.png), [NB=14](../plots/nb_14/heatmap_V_pi.png)) | **What**: Lát cắt 2D `θ × θ̇` của `V*(s)` và ranh giới quyết định `π*(s)` tại `x_bin = v_bin = NB//2`. **How**: Vẽ bởi `plot_value_policy_heatmap`. **Why**: Kiểm chứng trực giác vật lý và hiện tượng bão hòa ảo `V ≈ 100` ở `NB = 14`. |
 | `nb_{10,14}/visited_nsa_hist.png` ([NB=10](../plots/nb_10/visited_nsa_hist.png), [NB=14](../plots/nb_14/visited_nsa_hist.png)) | **What**: Histogram mật độ mẫu Phase 2 `n(s, a)` tại các bước mà `π_DP` đi qua trên môi trường thật. **How**: Vẽ bởi `plot_visited_nsa_histogram`. **Why**: Giải thích nguyên nhân trôi biên `|x| ≥ 2.4` bằng bằng chứng dữ liệu. |
 | [inference_3_algorithms.mp4](../media/inference_3_algorithms.mp4) | **What**: Video HUD quay trực tiếp Inference trên `CartPole-v1` (`NB = 10`, cùng seed) so sánh `Random` vs `VI` vs `PI-iter` vs `PI-spsolve`. **How**: Quay từ [demo_cartpole_dp_inference.py](../../../legacy/demo/demo_cartpole_dp_inference.py). **Why**: Minh họa trực quan Mục 4.5 (3 bản DP giữ gậy đứng thẳng và đi quỹ đạo y hệt nhau). |
+| [win_at_500step.mp4](../media/win_at_500step.mp4) | **What**: Video HUD quay trực tiếp chính sách DP (`NB = 10`) giữ gậy đứng trọn vẹn `500/500` bước (`truncated`). **How**: Quay từ [demo_cartpole_dp_inference.py](../../../legacy/demo/demo_cartpole_dp_inference.py). **Why**: Minh họa trường hợp thắng chạm trần chuẩn `CartPole-v1` (`500` bước) ở Mục 4.5. |
+| [over_500step_no_truncate.mp4](../media/over_500step_no_truncate.mp4) | **What**: Video HUD quay trực tiếp chính sách DP (`NB = 10`, `VI`, `seed = 110`, `--no-truncate`) chạy vượt mốc `500` bước và đạt `2,061` bước liên tục trước khi xe trôi vượt biên `|x| > 2.40` (gậy vẫn đứng). **How**: Quay từ [demo_cartpole_dp_inference.py](../../../legacy/demo/demo_cartpole_dp_inference.py) với `--no-truncate`. **Why**: Chứng minh năng lực giữ thăng bằng dài hạn vượt xa giới hạn `TimeLimit=500` của chiến lược DP học từ mô hình CSR. |
 
 ## Hiện vật nhị phân được Gitignore (tái sinh cục bộ)
 

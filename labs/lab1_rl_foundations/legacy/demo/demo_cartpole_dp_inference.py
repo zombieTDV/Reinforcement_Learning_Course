@@ -13,7 +13,8 @@ Hỗ trợ chạy & chuyển nhanh trực tiếp bằng phím số (1/2/3/4):
 Cách chạy (từ thư mục gốc repo):
     python labs/lab1_rl_foundations/legacy/demo/demo_cartpole_dp_inference.py
     python -m labs.lab1_rl_foundations.legacy.demo.demo_cartpole_dp_inference --policy all --episodes 2
-    python -m labs.lab1_rl_foundations.legacy.demo.demo_cartpole_dp_inference --policy vi --episodes 3 --seed 42
+    python -m labs.lab1_rl_foundations.legacy.demo.demo_cartpole_dp_inference --policy vi --episodes 1 --seed 8
+    python -m labs.lab1_rl_foundations.legacy.demo.demo_cartpole_dp_inference --policy vi --episodes 1 --seed 110 --no-truncate
     python -m labs.lab1_rl_foundations.legacy.demo.demo_cartpole_dp_inference --policy all --episodes 3 --headless
 """
 
@@ -47,7 +48,8 @@ DEFAULT_POLICY = "all"       # "vi" | "pi_iter" | "pi_spsolve" | "random" | "all
 N_EPISODES = 2               # Số ván cho mỗi policy (0 = chạy vô hạn tới khi nhấn ESC)
 FPS = 50                     # 50 FPS khớp tần số vật lý CartPole-v1 (tau = 0.02s)
 PAUSE_END_SEC = 1.0          # Giữ khung cuối (giây) để người xem kịp đọc điểm & lý do dừng
-SEED: int | None = 42        # Dùng chung seed để so sánh công bằng trên cùng trạng thái đầu
+SEED: int | None = 42        # Dùng chung seed để so sánh công bằng (seed=8 thắng 500; seed=110 đạt 2,061 khi bỏ truncate)
+NO_TRUNCATE = False          # True = bỏ giới hạn 500 bước của TimeLimit để xem policy sống vượt 500 bao xa
 
 LAB_ROOT = Path(__file__).resolve().parents[2]
 POLICY_ORDER = ("random", "vi", "pi_iter", "pi_spsolve")
@@ -200,15 +202,30 @@ def select_action(
     return action, bin_tuple, s_id, v_val, nsa_val
 
 
-def get_end_reason(obs: np.ndarray, terminated: bool, truncated: bool) -> tuple[str, tuple[int, int, int]]:
+def get_end_reason(
+    obs: np.ndarray,
+    terminated: bool,
+    truncated: bool,
+    step_count: int = 0,
+    no_truncate: bool = False,
+) -> tuple[str, tuple[int, int, int]]:
     """Trả về chuỗi trạng thái & màu RGB hiển thị trên HUD."""
     if terminated:
+        prefix = f"TERMINATED (>500 WIN: {step_count} buoc): " if (no_truncate and step_count >= 500) else "TERMINATED: "
         if abs(float(obs[0])) > 2.4:
-            return "TERMINATED: xe troi vuot bien |x| > 2.40 (gay van dung)", (190, 35, 35)
-        return "TERMINATED: gay do |angle| > 12.0 deg", (190, 35, 35)
+            return f"{prefix}xe troi vuot bien |x| > 2.40 (gay van dung)", (190, 35, 35)
+        return f"{prefix}gay do |angle| > 12.0 deg", (190, 35, 35)
     if truncated:
         return "TRUNCATED: giu vung toi tran 500 buoc (WIN!)", (10, 130, 65)
+    if no_truncate and step_count >= 500:
+        return f"PASSED 500 WIN! (no truncate — dang chay tiep: {step_count} buoc)", (10, 130, 65)
     return "RUNNING (tra bang pi*[s_id] O(1) — khong dung P_hat)", (25, 115, 50)
+
+
+def _make_cartpole_env(render_mode: str | None = None, no_truncate: bool = False) -> gym.Env:
+    """Khởi tạo CartPole-v1 (dùng unwrapped khi no_truncate=True để bỏ TimeLimit 500 bước)."""
+    env = gym.make("CartPole-v1", render_mode=render_mode)
+    return env.unwrapped if no_truncate else env
 
 
 def _close_env_keep_window(env: gym.Env) -> None:
@@ -238,6 +255,7 @@ def _draw_hud(
     obs: np.ndarray,
     status_text: str,
     status_color: tuple[int, int, int],
+    no_truncate: bool = False,
 ) -> None:
     """Vẽ bảng HUD hiển thị trực tiếp quy trình Inference: obs -> bin -> s_id -> π*[s_id]."""
     width, height = screen.get_size()
@@ -245,6 +263,7 @@ def _draw_hud(
     mean_str = f"{float(np.mean(completed_returns)):.1f}" if completed_returns else "-"
     action_label = "-" if action is None else ("LEFT (0)" if action == 0 else "RIGHT (1)")
     angle_deg = math.degrees(float(obs[2]))
+    step_limit_str = "INF (no truncate)" if no_truncate else "500"
 
     if spec.pi is None:
         lookup_line = f"Action: {action_label} (Random sample — khong tra bang pi*)"
@@ -255,7 +274,7 @@ def _draw_hud(
 
     hud_lines = [
         (f"Policy: {spec.label}", spec.color),
-        (f"Episode: {ep_str} | Step: {step_count:3d} / 500 | Reward: {total_reward:5.0f} | Mean: {mean_str}", (20, 20, 20)),
+        (f"Episode: {ep_str} | Step: {step_count:4d} / {step_limit_str} | Reward: {total_reward:5.0f} | Mean: {mean_str}", (20, 20, 20)),
         (f"Discretize (NB={loaded.nb}): bin={bin_tuple} -> s_id={s_id}", (30, 55, 110)),
         (lookup_line, (20, 20, 20)),
         (f"Cart: x={obs[0]:+.3f} (<=2.40), v={obs[1]:+.3f} | Pole: {angle_deg:+.1f} deg (<=12.0), w={obs[3]:+.3f}", (20, 20, 20)),
@@ -282,15 +301,17 @@ def run_headless(
     queue: list[PolicySpec],
     n_episodes: int = N_EPISODES,
     seed: int | None = SEED,
+    no_truncate: bool = NO_TRUNCATE,
 ) -> dict[str, list[float]]:
     """Chạy nhanh không cửa sổ đồ họa để kiểm chứng kết quả inference từng policy."""
     episodes_to_run = max(1, n_episodes)
     results: dict[str, list[float]] = {}
+    trunc_tag = "NO_TRUNCATE" if no_truncate else "MAX_500"
 
     for spec in queue:
-        env = gym.make("CartPole-v1")
+        env = _make_cartpole_env(render_mode=None, no_truncate=no_truncate)
         returns: list[float] = []
-        print(f"\n=== [HEADLESS] {spec.label} | N_EPISODES={episodes_to_run} ===")
+        print(f"\n=== [HEADLESS | {trunc_tag}] {spec.label} | N_EPISODES={episodes_to_run} ===")
         try:
             for ep in range(1, episodes_to_run + 1):
                 ep_seed = None if seed is None else seed + ep - 1
@@ -306,8 +327,10 @@ def run_headless(
                     ep_ret += float(reward)
                     steps += 1
                     if terminated or truncated:
-                        reason, _ = get_end_reason(obs, terminated, truncated)
-                        print(f"  [Ep {ep}] {steps:3d} bước | reward={ep_ret:5.0f} | {reason}")
+                        reason, _ = get_end_reason(
+                            obs, terminated, truncated, step_count=steps, no_truncate=no_truncate
+                        )
+                        print(f"  [Ep {ep}] {steps:4d} bước | reward={ep_ret:5.0f} | {reason}")
                         break
                 returns.append(ep_ret)
         finally:
@@ -328,6 +351,7 @@ def run_demo(
     fps: int = FPS,
     pause_end_sec: float = PAUSE_END_SEC,
     seed: int | None = SEED,
+    no_truncate: bool = NO_TRUNCATE,
 ) -> None:
     """Chạy cửa sổ Pygame HUD trình diễn inference cho danh sách các policy đã chọn."""
     import pygame  # Import cục bộ để giữ module sạch khi chạy test headless.
@@ -341,13 +365,14 @@ def run_demo(
     active_queue = list(queue)
     idx = 0
     running = True
+    trunc_tag = "NO_TRUNCATE" if no_truncate else "MAX_500"
 
     try:
         while running and idx < len(active_queue):
             spec = active_queue[idx]
-            env = gym.make("CartPole-v1", render_mode="rgb_array")
+            env = _make_cartpole_env(render_mode="rgb_array", no_truncate=no_truncate)
             completed_returns: list[float] = []
-            print(f"\n=== CartPole-v1 Inference HUD | {spec.label} | N_EPISODES={n_episodes} ===")
+            print(f"\n=== CartPole-v1 Inference HUD [{trunc_tag}] | {spec.label} | N_EPISODES={n_episodes} ===")
 
             episode = 1
             switch_policy: str | None = None
@@ -401,7 +426,9 @@ def run_demo(
                         total_reward += float(reward)
                         step_count += 1
 
-                        status_text, status_color = get_end_reason(obs, terminated, truncated)
+                        status_text, status_color = get_end_reason(
+                            obs, terminated, truncated, step_count=step_count, no_truncate=no_truncate
+                        )
 
                         frame = env.render()
                         screen.blit(pygame.surfarray.make_surface(frame.swapaxes(0, 1)), (0, 0))
@@ -411,6 +438,7 @@ def run_demo(
                             step_count, total_reward, completed_returns,
                             action, bin_tuple, s_id, v_val, nsa_val,
                             obs, status_text, status_color,
+                            no_truncate=no_truncate,
                         )
                         pygame.display.flip()
                         clock.tick(fps)
@@ -485,7 +513,19 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Số ván mỗi policy (0 = chạy vô hạn đến khi nhấn ESC).",
     )
     parser.add_argument("--fps", type=int, default=FPS, help="Tốc độ khung hình Pygame (mặc định: 50).")
+    parser.add_argument(
+        "--pause",
+        type=float,
+        default=PAUSE_END_SEC,
+        help="Thời gian giữ khung hình cuối mỗi ván tính bằng giây (mặc định: 1.0).",
+    )
     parser.add_argument("--seed", type=int, default=SEED, help="Seed cố định để so sánh công bằng (mặc định: 42).")
+    parser.add_argument(
+        "--no-truncate",
+        action="store_true",
+        default=NO_TRUNCATE,
+        help="Bỏ giới hạn 500 bước của TimeLimit (dùng env.unwrapped) để xem policy vượt 500 bước bao xa.",
+    )
     parser.add_argument(
         "--headless",
         action="store_true",
@@ -506,9 +546,23 @@ def main(argv: list[str] | None = None) -> None:
     queue = resolve_policy_queue(loaded, args.policy)
 
     if args.headless:
-        run_headless(loaded, queue, n_episodes=args.episodes, seed=args.seed)
+        run_headless(
+            loaded,
+            queue,
+            n_episodes=args.episodes,
+            seed=args.seed,
+            no_truncate=args.no_truncate,
+        )
     else:
-        run_demo(loaded, queue, n_episodes=args.episodes, fps=args.fps, seed=args.seed)
+        run_demo(
+            loaded,
+            queue,
+            n_episodes=args.episodes,
+            fps=args.fps,
+            pause_end_sec=args.pause,
+            seed=args.seed,
+            no_truncate=args.no_truncate,
+        )
 
 
 if __name__ == "__main__":
