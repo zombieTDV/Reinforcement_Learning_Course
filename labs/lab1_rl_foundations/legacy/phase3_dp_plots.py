@@ -12,7 +12,7 @@ from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 import numpy as np
 
-from labs.lab1_rl_foundations.src.model_audit import StateDiscretizer
+from labs.lab1_rl_foundations.legacy.model_audit import StateDiscretizer
 
 
 def _create_figure(figsize: tuple[float, float], show: bool):

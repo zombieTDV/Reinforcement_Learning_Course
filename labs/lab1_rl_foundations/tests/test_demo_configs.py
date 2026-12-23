@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from labs.lab1_rl_foundations.src.demo import (
+from labs.lab1_rl_foundations.legacy.demo import (
     basic_gym_pipeline,
     demo_cartpole_dp_inference as dp_demo,
     demo_cartpole_hud_config_terminate as cp_demo,

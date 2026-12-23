@@ -15,12 +15,12 @@ from typing import Any
 
 import numpy as np
 
-from labs.lab1_rl_foundations.src.audit_plots import (
+from labs.lab1_rl_foundations.legacy.audit_plots import (
     plot_coverage_vs_lambda,
     plot_model_vs_real_distribution,
 )
-from labs.lab1_rl_foundations.src.config import CSR_CONFIG_PATH, load_csr_config
-from labs.lab1_rl_foundations.src.model_audit import (
+from labs.lab1_rl_foundations.legacy.config import CSR_CONFIG_PATH, load_csr_config
+from labs.lab1_rl_foundations.legacy.model_audit import (
     CARTPOLE_AUDIT_BOUNDS,
     SamplingMode,
     StateDiscretizer,

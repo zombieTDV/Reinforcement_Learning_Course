@@ -13,7 +13,7 @@ import numpy as np
 from scipy import sparse
 from scipy.sparse.linalg import spsolve
 
-from labs.lab1_rl_foundations.src.model_audit import CARTPOLE_AUDIT_BOUNDS, StateDiscretizer
+from labs.lab1_rl_foundations.legacy.model_audit import CARTPOLE_AUDIT_BOUNDS, StateDiscretizer
 
 EvalMethod = Literal["iterative", "spsolve"]
 

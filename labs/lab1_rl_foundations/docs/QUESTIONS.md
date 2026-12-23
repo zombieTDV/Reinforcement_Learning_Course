@@ -4,7 +4,7 @@
 - **Purpose**: Tổng hợp ngắn gọn, dễ hiểu 12 câu hỏi & câu trả lời cốt lõi gắn chặt với số liệu thực nghiệm Lab 1 (Mục 1–5) để hỗ trợ ôn tập và phản biện.
 - **Overview Pipeline**: Rút ra trực tiếp từ kết quả kiểm chứng Phase 1 ([PHASE1_REPORT.md](PHASE1_REPORT.md)), Phase 2 ([PHASE2_REPORT.md](PHASE2_REPORT.md)) và Phase 3 ([PHASE3_REPORT.md](PHASE3_REPORT.md)).
 - **Detailed Plan**: Phần A (Q1–Q5: thắc mắc thực hành cốt lõi trong Lab 1); Phần B (Q6–Q12: câu hỏi phản biện giảng viên thường hỏi về kết quả Lab 1).
-- **References**: [REQUIREMENT.md](REQUIREMENT.md), [FINAL_REPORT.md](FINAL_REPORT.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [model_audit.py](../src/model_audit.py), [convergence.png](../experiments/phase3_dp/plots/nb_10/convergence.png), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [REQUIREMENT.md](REQUIREMENT.md), [FINAL_REPORT.md](FINAL_REPORT.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [model_audit.py](../legacy/model_audit.py), [convergence.png](../experiments/phase3_dp/plots/nb_10/convergence.png), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T10:50:00+07:00
 - **Last Updated**: 2026-12-21T10:50:00+07:00
 
@@ -21,7 +21,7 @@
 
 ### Q1. Không gian trạng thái có vận tốc `v` và tốc độ góc `ω` chạy từ `-inf` đến `+inf` thì làm sao rời rạc hóa (chia bins)?
 - **Vấn đề:** Không thể chia đều đoạn `(-∞, +∞)` thành `10` ô bằng nhau được (mỗi ô sẽ rộng vô cùng).
-- **Cách xử lý trong Lab 1 ([`model_audit.py`](../src/model_audit.py)):** **Cắt biên hữu hạn (clipping / truncation)** trước khi chia bin:
+- **Cách xử lý trong Lab 1 ([`model_audit.py`](../legacy/model_audit.py)):** **Cắt biên hữu hạn (clipping / truncation)** trước khi chia bin:
   1. Quan sát động lực học thật của `CartPole-v1`: dù Gymnasium khai báo giới hạn lý thuyết là `±inf`, nhưng trước khi xe kịp đi quá biên `|x| > 2.4` hay gậy kịp đổ `|θ| > 12°`, vận tốc xe `v` và tốc độ nghiêng `ω` gần như luôn nằm gọn trong khoảng **`[-3.0, +3.0]`**.
   2. Ta chọn hộp giới hạn thực tế: `x ∈ [-2.4, 2.4]`, **`v ∈ [-3.0, 3.0]`**, `θ ∈ [-12°, 12°]`, **`ω ∈ [-3.0, 3.0]`**, rồi chia đều mỗi khoảng thành `NB` bins (ví dụ `NB = 10` → mỗi bin vận tốc rộng `0.6`).
   3. **Khi chạy thật gặp giá trị vượt ngoài `±3.0` (ví dụ `v = +4.5` hay `-5.0`):** ta **ép (clip)** nó về rìa `[-3.0, +3.0]` nên nó tự rơi vào **bin biên ngoài cùng** (`bin 0` hoặc `bin NB - 1`), không bao giờ gây lỗi chỉ số.

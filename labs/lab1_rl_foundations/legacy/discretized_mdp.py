@@ -8,7 +8,7 @@ from typing import Any
 
 import numpy as np
 
-from labs.lab1_rl_foundations.src.config import (
+from labs.lab1_rl_foundations.legacy.config import (
     DEFAULT_DISCRETIZATION_HIGH,
     DEFAULT_DISCRETIZATION_LOW,
 )

@@ -11,10 +11,10 @@ Hỗ trợ chạy & chuyển nhanh trực tiếp bằng phím số (1/2/3/4):
   all           : Chạy tuần tự random -> vi -> pi_iter -> pi_spsolve (mặc định)
 
 Cách chạy (từ thư mục gốc repo):
-    python labs/lab1_rl_foundations/src/demo/demo_cartpole_dp_inference.py
-    python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_dp_inference --policy all --episodes 2
-    python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_dp_inference --policy vi --episodes 3 --seed 42
-    python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_dp_inference --policy all --episodes 3 --headless
+    python labs/lab1_rl_foundations/legacy/demo/demo_cartpole_dp_inference.py
+    python -m labs.lab1_rl_foundations.legacy.demo.demo_cartpole_dp_inference --policy all --episodes 2
+    python -m labs.lab1_rl_foundations.legacy.demo.demo_cartpole_dp_inference --policy vi --episodes 3 --seed 42
+    python -m labs.lab1_rl_foundations.legacy.demo.demo_cartpole_dp_inference --policy all --episodes 3 --headless
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from labs.lab1_rl_foundations.src.model_audit import (  # noqa: E402
+from labs.lab1_rl_foundations.legacy.model_audit import (  # noqa: E402
     CARTPOLE_AUDIT_BOUNDS,
     StateDiscretizer,
 )
@@ -97,8 +97,8 @@ def load_policies(
         raise FileNotFoundError(
             f"Không tìm thấy file policy DP: {sol_file}\n"
             f"Hãy chạy tái lập Phase 2 & Phase 3 trước:\n"
-            f"  python -m labs.lab1_rl_foundations.src.run_phase2_audit\n"
-            f"  python -m labs.lab1_rl_foundations.src.run_phase3_dp --bins {nb}"
+            f"  python -m labs.lab1_rl_foundations.legacy.run_phase2_audit\n"
+            f"  python -m labs.lab1_rl_foundations.legacy.run_phase3_dp --bins {nb}"
         )
 
     discretizer = StateDiscretizer(bins=nb, bounds=CARTPOLE_AUDIT_BOUNDS)

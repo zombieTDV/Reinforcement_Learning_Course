@@ -4,7 +4,7 @@
 - **Purpose**: Lưu giữ lời thuyết trình ngắn gọn (~45 giây), bảng ánh xạ `Input → Output` và 3 ý chốt vấn đáp đi kèm trực tiếp với ảnh [mdp_dp_pipeline.png](mdp_dp_pipeline.png).
 - **Overview Pipeline**: `1. SAMPLE (500K)` → `2. MDP (P̂(s'|s,a), 10,001²)` → `3. DP (π*, 0.9s)` → `4. PLAY (329.2, 14.8×)`.
 - **Detailed Plan**: Ảnh Infographic · §1 Lời thuyết trình ngắn (~45 giây) · §2 Bảng Input → Xử lý → Output theo 4 chặng · §3 Ba ý chốt dự phòng khi cô hỏi xoáy.
-- **References**: [mdp_dp_pipeline.png](mdp_dp_pipeline.png), [FINAL_REPORT.md](../../FINAL_REPORT.md), [FINAL_REPORT.html](../../FINAL_REPORT.html), [INPUT_OUTPUT.md](../../INPUT_OUTPUT.md), [01_lab1_foundations_walkthrough.ipynb](../../../notebooks/01_lab1_foundations_walkthrough.ipynb), [config_lab1_csr.yaml](../../../configs/config_lab1_csr.yaml), [model_audit.py](../../../src/model_audit.py), [phase3_dp_core.py](../../../src/phase3_dp_core.py), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [mdp_dp_pipeline.png](mdp_dp_pipeline.png), [FINAL_REPORT.md](../../FINAL_REPORT.md), [FINAL_REPORT.html](../../FINAL_REPORT.html), [INPUT_OUTPUT.md](../../INPUT_OUTPUT.md), [01_lab1_foundations_walkthrough.ipynb](../../../notebooks/01_lab1_foundations_walkthrough.ipynb), [config_lab1_csr.yaml](../../../configs/config_lab1_csr.yaml), [model_audit.py](../../../legacy/model_audit.py), [phase3_dp_core.py](../../../legacy/phase3_dp_core.py), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T15:14:32+07:00
 - **Last Updated**: 2026-12-21T15:22:02+07:00
 

@@ -73,7 +73,7 @@
 
 ## 3. Hai môi trường Lab 1 dưới góc nhìn MDP (Phase 1)
 
-Triển khai khảo sát & Random Agent nằm ở [phase1_random_baseline.py](../src/phase1_random_baseline.py) và báo cáo tại [PHASE1_REPORT.md](PHASE1_REPORT.md):
+Triển khai khảo sát & Random Agent nằm ở [phase1_random_baseline.py](../legacy/phase1_random_baseline.py) và báo cáo tại [PHASE1_REPORT.md](PHASE1_REPORT.md):
 
 | Môi trường | State $s$ | Action $A$ | Reward $r$ | Terminated | Truncated | Random Baseline (`200` ep, `seed=42`) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -87,7 +87,7 @@ Triển khai khảo sát & Random Agent nằm ở [phase1_random_baseline.py](..
 
 ## 4. Rời rạc hóa và dựng model từ samples (Phase 2)
 
-Triển khai nằm ở [model_audit.py](../src/model_audit.py), [run_phase2_audit.py](../src/run_phase2_audit.py) và báo cáo tại [PHASE2_REPORT.md](PHASE2_REPORT.md) *(tuyệt đối chưa chạy DP/VI ở Phase 2)*.
+Triển khai nằm ở [model_audit.py](../legacy/model_audit.py), [run_phase2_audit.py](../legacy/run_phase2_audit.py) và báo cáo tại [PHASE2_REPORT.md](PHASE2_REPORT.md) *(tuyệt đối chưa chạy DP/VI ở Phase 2)*.
 
 ### Rời rạc hóa không gian trạng thái
 
@@ -113,7 +113,7 @@ $$\hat{P}(s' \mid s,a)=\frac{\text{count}(s,a,s')}{\text{count}(s,a)},\qquad \ha
 
 > DP **không dùng samples trực tiếp** và **không chơi thêm episode**: samples chỉ dùng một lần ở Phase 2 để dựng $(\hat{P},\hat{R})$; sang Phase 3, DP chạy hoàn toàn trên ma trận CSR read-only đó (**model-based planning**).
 
-Triển khai nằm ở [phase3_dp_core.py](../src/phase3_dp_core.py), [run_phase3_dp.py](../src/run_phase3_dp.py) và báo cáo chi tiết tại [PHASE3_REPORT.md](PHASE3_REPORT.md).
+Triển khai nằm ở [phase3_dp_core.py](../legacy/phase3_dp_core.py), [run_phase3_dp.py](../legacy/run_phase3_dp.py) và báo cáo chi tiết tại [PHASE3_REPORT.md](PHASE3_REPORT.md).
 
 ### Value Iteration (VI)
 
@@ -158,7 +158,7 @@ Phase 3: Nạp read-only CSR → giải VI / PI-iter / PI-spsolve → lấy bả
 Đánh giá env thật: obs → clip → StateDiscretizer → state_id → π*[state_id] → action (100 ep)
 ```
 
-*(Ngoài pipeline CSR Phase 3 ở [run_phase3_dp.py](../src/run_phase3_dp.py), Lab 1 còn có bộ Study 3-seed song song tại [run_study.py](../src/run_study.py) và [ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md).)*
+*(Ngoài pipeline CSR Phase 3 ở [run_phase3_dp.py](../legacy/run_phase3_dp.py), Lab 1 còn có bộ Study 3-seed song song tại [run_study.py](../legacy/run_study.py) và [ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md).)*
 
 ### Kết quả đánh giá trên `CartPole-v1` thật (Mục 4.5)
 

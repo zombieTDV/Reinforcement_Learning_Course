@@ -2,9 +2,9 @@
 
 - **Motivation/Background**: Trước khi xây dựng mô hình MDP và áp dụng thuật toán học tăng cường, cần khảo sát đầy đủ không gian trạng thái, hành động, phần thưởng, điều kiện kết thúc của `CartPole-v1` và `MountainCar-v0`, đồng thời đo một mốc chuẩn Random Agent có khả năng tái lập.
 - **Purpose**: Trình bày đầy đủ kết quả Mục 1–3 của đề Lab 1 (cài đặt thư viện, khảo sát hai môi trường, thực nghiệm Random Agent 200 episodes/môi trường với `seed=42`, `window=20` và trả lời toàn bộ câu hỏi phân tích).
-- **Overview Pipeline**: Cài đặt `gymnasium` / `numpy` / `matplotlib` → khảo sát metadata môi trường qua [env_inspection.py](../src/env_inspection.py) → chạy Random Agent 200 episodes qua [phase1_random_baseline.py](../src/phase1_random_baseline.py) → xuất JSON tổng hợp và hai biểu đồ đường học.
+- **Overview Pipeline**: Cài đặt `gymnasium` / `numpy` / `matplotlib` → khảo sát metadata môi trường qua [env_inspection.py](../legacy/env_inspection.py) → chạy Random Agent 200 episodes qua [phase1_random_baseline.py](../legacy/phase1_random_baseline.py) → xuất JSON tổng hợp và hai biểu đồ đường học.
 - **Detailed Plan**: §1 Chuẩn bị thư viện & cấu hình thực nghiệm; §2 Khảo sát môi trường (Mục 2 & trả lời 5 câu hỏi); §3 Random Agent 200 episodes (Mục 3, khối 5W1H, biểu đồ & trả lời 4 câu hỏi); §4 Kiểm tra hoàn thành Phase 1 & lệnh tái lập.
-- **References**: [Lab1.pdf](../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](REQUIREMENT.md), [phase1_random_baseline.py](../src/phase1_random_baseline.py), [env_inspection.py](../src/env_inspection.py), [demo_cartpole_hud.py](../src/demo_cartpole_hud.py), [demo_mountaincar_hud.py](../src/demo_mountaincar_hud.py), [demo_cartpole_hud_config_terminate.py](../src/demo/demo_cartpole_hud_config_terminate.py), [demo_mountain_car_hud_config_terminate.py](../src/demo/demo_mountain_car_hud_config_terminate.py), [phase1_summary.json](../experiments/random_baseline/results/phase1_summary.json), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [Lab1.pdf](../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](REQUIREMENT.md), [phase1_random_baseline.py](../legacy/phase1_random_baseline.py), [env_inspection.py](../legacy/env_inspection.py), [demo_cartpole_hud.py](../legacy/demo_cartpole_hud.py), [demo_mountaincar_hud.py](../legacy/demo_mountaincar_hud.py), [demo_cartpole_hud_config_terminate.py](../legacy/demo/demo_cartpole_hud_config_terminate.py), [demo_mountain_car_hud_config_terminate.py](../legacy/demo/demo_mountain_car_hud_config_terminate.py), [phase1_summary.json](../experiments/random_baseline/results/phase1_summary.json), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-11T15:39:00+07:00
 - **Last Updated**: 2026-12-21T13:28:00+07:00
 
@@ -36,16 +36,16 @@ Thực nghiệm Phase 1 được chạy trên CPU Windows với môi trường P
 Lệnh chạy từ gốc repository:
 
 ```powershell
-python -m labs.lab1_rl_foundations.src.phase1_random_baseline --env both --episodes 200 --seed 42 --window 20
+python -m labs.lab1_rl_foundations.legacy.phase1_random_baseline --env both --episodes 200 --seed 42 --window 20
 ```
 
-> **Ghi chú phạm vi:** Báo cáo Phase 1 sử dụng giao thức chuẩn 200 episodes (`seed=42`, `window=20`) trong [phase1_random_baseline.py](../src/phase1_random_baseline.py). Đối với bảng đối chiếu ghép cặp 3 seeds giữa Random và Dynamic Programming ở Phase 3, xem thêm [ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md) và [AUDIT_LAB1_PHASE1_PHASE2.md](../../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
+> **Ghi chú phạm vi:** Báo cáo Phase 1 sử dụng giao thức chuẩn 200 episodes (`seed=42`, `window=20`) trong [phase1_random_baseline.py](../legacy/phase1_random_baseline.py). Đối với bảng đối chiếu ghép cặp 3 seeds giữa Random và Dynamic Programming ở Phase 3, xem thêm [ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md) và [AUDIT_LAB1_PHASE1_PHASE2.md](../../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
 
 ---
 
 ## 2. Mục 2 · Khảo sát môi trường
 
-Metadata của hai môi trường được trích xuất trực tiếp từ Gymnasium bằng [env_inspection.py](../src/env_inspection.py) và lưu trong [phase1_summary.json](../experiments/random_baseline/results/phase1_summary.json):
+Metadata của hai môi trường được trích xuất trực tiếp từ Gymnasium bằng [env_inspection.py](../legacy/env_inspection.py) và lưu trong [phase1_summary.json](../experiments/random_baseline/results/phase1_summary.json):
 
 | Thuộc tính | `CartPole-v1` | `MountainCar-v0` |
 | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ Metadata của hai môi trường được trích xuất trực tiếp từ Gymn
 
 ### Trực quan demo HUD & Video minh họa
 
-Hai script chạy trực quan kèm HUD hiển thị trạng thái, hành động, reward theo thời gian thực (`30 FPS`): [demo_cartpole_hud.py](../src/demo_cartpole_hud.py) và [demo_mountaincar_hud.py](../src/demo_mountaincar_hud.py); cùng hai bản mở rộng cấu hình trực tiếp 3 chế độ (`default` / `relaxed` / `no_truncate`) và `N_EPISODES`: [demo_cartpole_hud_config_terminate.py](../src/demo/demo_cartpole_hud_config_terminate.py) và [demo_mountain_car_hud_config_terminate.py](../src/demo/demo_mountain_car_hud_config_terminate.py).
+Hai script chạy trực quan kèm HUD hiển thị trạng thái, hành động, reward theo thời gian thực (`30 FPS`): [demo_cartpole_hud.py](../legacy/demo_cartpole_hud.py) và [demo_mountaincar_hud.py](../legacy/demo_mountaincar_hud.py); cùng hai bản mở rộng cấu hình trực tiếp 3 chế độ (`default` / `relaxed` / `no_truncate`) và `N_EPISODES`: [demo_cartpole_hud_config_terminate.py](../legacy/demo/demo_cartpole_hud_config_terminate.py) và [demo_mountain_car_hud_config_terminate.py](../legacy/demo/demo_mountain_car_hud_config_terminate.py).
 
 ![CartPole-v1 Live State HUD Demo](../experiments/random_baseline/plots/cartpole_hud_demo.png)
 
@@ -141,14 +141,14 @@ Hai script chạy trực quan kèm HUD hiển thị trạng thái, hành động
 | Tiêu chí | Trạng thái | Bằng chứng xác minh |
 | :--- | :---: | :--- |
 | Cài đặt & ghi nhận đúng phiên bản thư viện | **PASS** | `gymnasium==1.4.0`, `numpy==2.5.1`, `matplotlib==3.11.0` trong [phase1_summary.json](../experiments/random_baseline/results/phase1_summary.json) |
-| Khảo sát đủ 2 môi trường & trả lời 5 câu hỏi Mục 2 | **PASS** | §2 phía trên, sinh tự động từ [env_inspection.py](../src/env_inspection.py) |
-| Chạy Random Agent ≥ 100 episodes (thực tế `200` ep, `seed=42`) | **PASS** | [phase1_random_baseline.py](../src/phase1_random_baseline.py) & [phase1_summary.json](../experiments/random_baseline/results/phase1_summary.json) |
+| Khảo sát đủ 2 môi trường & trả lời 5 câu hỏi Mục 2 | **PASS** | §2 phía trên, sinh tự động từ [env_inspection.py](../legacy/env_inspection.py) |
+| Chạy Random Agent ≥ 100 episodes (thực tế `200` ep, `seed=42`) | **PASS** | [phase1_random_baseline.py](../legacy/phase1_random_baseline.py) & [phase1_summary.json](../experiments/random_baseline/results/phase1_summary.json) |
 | Vẽ & lưu biểu đồ learning curve cho cả 2 môi trường | **PASS** | [cartpole-v1_rewards.png](../experiments/random_baseline/plots/cartpole-v1_rewards.png), [mountaincar-v0_rewards.png](../experiments/random_baseline/plots/mountaincar-v0_rewards.png) |
 | Kiểm chứng tự động bằng unit test | **PASS** | `test_phase1_random_baseline_smoke_and_summary` & `test_phase1_and_phase2_published_artifacts_integrity` trong [test_phase2_audit.py](../tests/test_phase2_audit.py) |
 
 **Tái lập nhanh:**
 
 ```powershell
-python -m labs.lab1_rl_foundations.src.phase1_random_baseline --env both --episodes 200 --seed 42 --window 20
+python -m labs.lab1_rl_foundations.legacy.phase1_random_baseline --env both --episodes 200 --seed 42 --window 20
 python -m pytest labs/lab1_rl_foundations/tests/test_phase2_audit.py -k phase1 -v
 ```

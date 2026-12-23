@@ -1,7 +1,7 @@
 """Interactive Pygame HUD demo for Gymnasium CartPole-v1 (Lab 1 Phase 1 visual inspection).
 
 Usage:
-    python -m labs.lab1_rl_foundations.src.demo_cartpole_hud
+    python -m labs.lab1_rl_foundations.legacy.demo_cartpole_hud
 """
 
 from __future__ import annotations

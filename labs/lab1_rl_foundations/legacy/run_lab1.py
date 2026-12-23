@@ -16,17 +16,17 @@ import matplotlib
 import numpy as np
 import torch
 
-from labs.lab1_rl_foundations.src.config import CONFIG_PATH, DEFAULT_ROOT, Settings, load_settings
-from labs.lab1_rl_foundations.src.discretized_mdp import (
+from labs.lab1_rl_foundations.legacy.config import CONFIG_PATH, DEFAULT_ROOT, Settings, load_settings
+from labs.lab1_rl_foundations.legacy.discretized_mdp import (
     CartPoleDiscretizer,
     EmpiricalMDP,
     collect_empirical_model,
     evaluate_model_fit,
 )
-from labs.lab1_rl_foundations.src.dynamic_programming import solve_pi, solve_vi
-from labs.lab1_rl_foundations.src.env_inspection import ENVIRONMENTS, inspect
-from labs.lab1_rl_foundations.src.random_agent import rollouts
-from labs.lab1_rl_foundations.src.reporting import (
+from labs.lab1_rl_foundations.legacy.dynamic_programming import solve_pi, solve_vi
+from labs.lab1_rl_foundations.legacy.env_inspection import ENVIRONMENTS, inspect
+from labs.lab1_rl_foundations.legacy.random_agent import rollouts
+from labs.lab1_rl_foundations.legacy.reporting import (
     plot_convergence,
     plot_returns,
     reward_stats,

@@ -4,7 +4,7 @@
 - **Purpose**: Trả lời trực diện, ngắn gọn, dễ hiểu toàn bộ câu hỏi trong [REQUIREMENT.md](REQUIREMENT.md) dựa trên kết quả thực nghiệm Phase 1 – Phase 3 (`CartPole-v1` & `MountainCar-v0`, `seed = 42`).
 - **Overview Pipeline**: Tổng hợp trực tiếp từ các hiện vật đã nghiệm thu ở [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md) và ánh xạ đầy đủ nguồn/đích tại [INPUT_OUTPUT.md](INPUT_OUTPUT.md).
 - **Detailed Plan**: Tổng quan KPI · §1 Cài đặt thư viện · §2 Môi trường `CartPole-v1` & `MountainCar-v0` (HUD & Video demo) · §3 Random Agent · §4 MDP & Dynamic Programming (`4.1`–`4.5`) · §5 Phân tích bản chất thuật toán (5 câu trọng tâm).
-- **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [basic_gym_pipeline.py](../src/demo/basic_gym_pipeline.py), [demo_cartpole_dp_inference.py](../src/demo/demo_cartpole_dp_inference.py), [infographic/DP_FLOW/CONTENT.md](infographic/DP_FLOW/CONTENT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [basic_gym_pipeline.py](../legacy/demo/basic_gym_pipeline.py), [demo_cartpole_dp_inference.py](../legacy/demo/demo_cartpole_dp_inference.py), [infographic/DP_FLOW/CONTENT.md](infographic/DP_FLOW/CONTENT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T13:28:00+07:00
 - **Last Updated**: 2026-12-22T09:24:00+07:00
 
@@ -75,7 +75,7 @@
 
 ### Luồng code Gymnasium cơ bản nhất
 
-*(Chuẩn Gymnasium trả cố định `5` giá trị ở `env.step(action)` — bản đầy đủ có cửa sổ hiển thị tại [basic_gym_pipeline.py](../src/demo/basic_gym_pipeline.py).)*
+*(Chuẩn Gymnasium trả cố định `5` giá trị ở `env.step(action)` — bản đầy đủ có cửa sổ hiển thị tại [basic_gym_pipeline.py](../legacy/demo/basic_gym_pipeline.py).)*
 
 ```python
 import gymnasium as gym
@@ -112,9 +112,9 @@ env.close()
 
 - **CartPole-v1 (terminated / no truncate):** Demo: [`../experiments/random_baseline/media/cart_poly_no_truncate.mp4`](../experiments/random_baseline/media/cart_poly_no_truncate.mp4)
 - **CartPole-v1 (truncate tại 500 bước):** Demo: [`../experiments/random_baseline/media/cart_poly_truncate.mp4`](../experiments/random_baseline/media/cart_poly_truncate.mp4)
-- **CartPole-v1 (HUD cấu hình 3 chế độ `default` / `relaxed` / `no_truncate` — [demo_cartpole_hud_config_terminate.py](../src/demo/demo_cartpole_hud_config_terminate.py)):** Demo: [`../experiments/random_baseline/media/cartpole_config_terminate.mp4`](../experiments/random_baseline/media/cartpole_config_terminate.mp4)
+- **CartPole-v1 (HUD cấu hình 3 chế độ `default` / `relaxed` / `no_truncate` — [demo_cartpole_hud_config_terminate.py](../legacy/demo/demo_cartpole_hud_config_terminate.py)):** Demo: [`../experiments/random_baseline/media/cartpole_config_terminate.mp4`](../experiments/random_baseline/media/cartpole_config_terminate.mp4)
 - **MountainCar-v0 (truncate & no truncate):** Demo: [`../experiments/random_baseline/media/mountain_car_truncate.mp4`](../experiments/random_baseline/media/mountain_car_truncate.mp4) *(riêng MountainCar: `no truncate = truncate` vì dễ nhìn)*
-- **MountainCar-v0 (HUD cấu hình 3 chế độ `default` / `relaxed` / `no_truncate` — [demo_mountain_car_hud_config_terminate.py](../src/demo/demo_mountain_car_hud_config_terminate.py)):** Demo: [`../experiments/random_baseline/media/mountain_car_config_terminate.mp4`](../experiments/random_baseline/media/mountain_car_config_terminate.mp4)
+- **MountainCar-v0 (HUD cấu hình 3 chế độ `default` / `relaxed` / `no_truncate` — [demo_mountain_car_hud_config_terminate.py](../legacy/demo/demo_mountain_car_hud_config_terminate.py)):** Demo: [`../experiments/random_baseline/media/mountain_car_config_terminate.mp4`](../experiments/random_baseline/media/mountain_car_config_terminate.mp4)
 
 ### Trả lời 5 câu hỏi khảo sát (Mục 2)
 
@@ -178,7 +178,7 @@ Giới hạn 4 chiều (vị trí ±2.4 · tốc độ ±3 · góc ±12° · t�
 
 ### 4.3. Xây dựng Model-Based MDP từ Samples (500,000 bước mẫu lấy đều, seed = 42)
 
-- **Config:** [`configs/config_lab1_csr.yaml`](../configs/config_lab1_csr.yaml) · **Code:** [`src/model_audit.py`](../src/model_audit.py) (`sample_cartpole_transitions` → `StateDiscretizer` → `build_empirical_model_audit`) · **Run:** `python -m labs.lab1_rl_foundations.src.run_phase2_audit`
+- **Config:** [`configs/config_lab1_csr.yaml`](../configs/config_lab1_csr.yaml) · **Code:** [`legacy/model_audit.py`](../legacy/model_audit.py) (`sample_cartpole_transitions` → `StateDiscretizer` → `build_empirical_model_audit`) · **Run:** `python -m labs.lab1_rl_foundations.legacy.run_phase2_audit`
 - **Nơi lưu Samples & MDP:** `experiments/phase2_model_audit/results/cartpole_500k.npz` (`500k` dòng `(s, a, r, s', terminated)`, ~`15.1 MB`, `.gitignore`; metadata ở [`cartpole_500k.meta.json`](../experiments/phase2_model_audit/results/cartpole_500k.meta.json)) & `nb_<NB>/{counts_a0, counts_a1, n_sa}.npz`.
 
 | Tham số | Giá trị | Ý nghĩa |
@@ -250,7 +250,7 @@ $$\hat{P}(s' \mid s, a) = \frac{\text{Số lần đi } (s, a \to s')}{\text{Tổ
 
 ![Bản đồ giá trị & quyết định (góc gậy × tốc độ nghiêng): DP tự học quy tắc đẩy xe đón theo hướng gậy đổ](../experiments/phase3_dp/plots/nb_10/heatmap_V_pi.png)
 
-- **Video demo Inference trực tiếp (`NB = 10` — Random vs VI vs PI-iter vs PI-spsolve, [demo_cartpole_dp_inference.py](../src/demo/demo_cartpole_dp_inference.py)):** Demo: [`../experiments/phase3_dp/media/inference_3_algorithms.mp4`](../experiments/phase3_dp/media/inference_3_algorithms.mp4) *(cả 3 phương pháp DP cho quỹ đạo y hệt nhau, giữ gậy đứng thẳng và vượt xa Random)*
+- **Video demo Inference trực tiếp (`NB = 10` — Random vs VI vs PI-iter vs PI-spsolve, [demo_cartpole_dp_inference.py](../legacy/demo/demo_cartpole_dp_inference.py)):** Demo: [`../experiments/phase3_dp/media/inference_3_algorithms.mp4`](../experiments/phase3_dp/media/inference_3_algorithms.mp4) *(cả 3 phương pháp DP cho quỹ đạo y hệt nhau, giữ gậy đứng thẳng và vượt xa Random)*
 
 ---
 

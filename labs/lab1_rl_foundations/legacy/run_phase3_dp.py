@@ -6,8 +6,8 @@ evaluates the DP policy on real CartPole-v1 vs Random, and writes tracked CSV/JS
 gitignored compressed dp_solution.npz arrays under experiments/phase3_dp/.
 
 Usage:
-    python -m labs.lab1_rl_foundations.src.run_phase3_dp
-    python -m labs.lab1_rl_foundations.src.run_phase3_dp --bins 10 14 --runs 3 --gamma 0.99 --eps 1e-6 --eps-eval 1e-7 --seed 42
+    python -m labs.lab1_rl_foundations.legacy.run_phase3_dp
+    python -m labs.lab1_rl_foundations.legacy.run_phase3_dp --bins 10 14 --runs 3 --gamma 0.99 --eps 1e-6 --eps-eval 1e-7 --seed 42
 """
 
 from __future__ import annotations
@@ -29,12 +29,12 @@ import numpy as np
 import psutil
 import scipy
 
-from labs.lab1_rl_foundations.src.config import CSR_CONFIG_PATH, load_csr_config
-from labs.lab1_rl_foundations.src.model_audit import (
+from labs.lab1_rl_foundations.legacy.config import CSR_CONFIG_PATH, load_csr_config
+from labs.lab1_rl_foundations.legacy.model_audit import (
     evaluate_real_random_episodes,
     get_git_commit_hash,
 )
-from labs.lab1_rl_foundations.src.phase3_dp_core import (
+from labs.lab1_rl_foundations.legacy.phase3_dp_core import (
     DPModel,
     PIResult,
     VIResult,
@@ -47,7 +47,7 @@ from labs.lab1_rl_foundations.src.phase3_dp_core import (
     policy_iteration_dp,
     value_iteration_dp,
 )
-from labs.lab1_rl_foundations.src.phase3_dp_plots import (
+from labs.lab1_rl_foundations.legacy.phase3_dp_plots import (
     plot_dp_convergence,
     plot_dp_resources,
     plot_eval_vs_random,
@@ -278,7 +278,7 @@ def _benchmark_method_subprocesses(
         cmd = [
             sys.executable,
             "-m",
-            "labs.lab1_rl_foundations.src.run_phase3_dp",
+            "labs.lab1_rl_foundations.legacy.run_phase3_dp",
             "--worker",
             method,
             "--nb",

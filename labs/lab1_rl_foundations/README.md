@@ -60,7 +60,7 @@
 
 ## 5. Lab Layout
 
-- [Code](src/), [tests](tests/), [walkthrough notebook (bản hoàn chỉnh chuẩn)](notebooks/01_lab1_foundations_walkthrough.ipynb), [basic concepts notebook (bản cơ bản học hiểu)](notebooks/02_lab1_basic_concepts.ipynb), [Phase 1–3 CSR config](configs/config_lab1_csr.yaml), [Phase 3 study config](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
+- **[Core code](src/README.md)** (đọc phần này trước: mỗi file là một bước công thức), [legacy code](legacy/) (pipeline cũ, tái lập số liệu báo cáo), [tests](tests/), [walkthrough notebook (bản hoàn chỉnh chuẩn)](notebooks/01_lab1_foundations_walkthrough.ipynb), [basic concepts notebook (bản cơ bản học hiểu)](notebooks/02_lab1_basic_concepts.ipynb), [Phase 1–3 CSR config](configs/config_lab1_csr.yaml), [Phase 3 study config](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
 - Reports: [Requirements](docs/REQUIREMENT.md), [Minimum knowledge guide](docs/LAB1_KNOWLEDGE.md), [RL/MDP Q&A notes](docs/RL_QA_NOTES.md), [3-Phase oral Q&A bank](docs/questions/README.md), [Pipeline infographic & script](docs/infographic/DP_FLOW/CONTENT.md), [Phase 1 report](docs/PHASE1_REPORT.md), [Phase 2 report](docs/PHASE2_REPORT.md), [Phase 3 CSR DP report](docs/PHASE3_REPORT.md), [Q&A](docs/QUESTIONS.md), [Final report (Markdown)](docs/FINAL_REPORT.md), [Standalone HTML report](docs/FINAL_REPORT.html), [Input/Output & artifact map](docs/INPUT_OUTPUT.md), [Phase 3 3-seed study answers](docs/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md), and [formal Phase 1–2 audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
 - Result indices: [Phase 1 results & demo media index](experiments/random_baseline/results/README.md), [Phase 2 model audit results index](experiments/phase2_model_audit/results/README.md), [Phase 3 CSR DP results index](experiments/phase3_dp/results/README.md), and [Phase 3 study results index](experiments/lab1_foundations/results/README.md).
 
@@ -71,32 +71,36 @@
 Run all commands from the repository root after following [SETUP](../../SETUP.md):
 
 ```powershell
+# Core: chạy cả lab, in công thức trước mỗi bước
+python -m labs.lab1_rl_foundations.src.main
+
+# --- Pipeline cũ trong legacy/ (số liệu nâng cao của báo cáo) ---
 # Phase 1: Environment inspection + 200-episode Random Agent baseline (seed=42, window=20)
-python -m labs.lab1_rl_foundations.src.phase1_random_baseline --env both --episodes 200 --seed 42 --window 20
+python -m labs.lab1_rl_foundations.legacy.phase1_random_baseline --env both --episodes 200 --seed 42 --window 20
 # Interactive Pygame HUD demos (local desktop):
-python -m labs.lab1_rl_foundations.src.demo_cartpole_hud
-python -m labs.lab1_rl_foundations.src.demo_mountaincar_hud
+python -m labs.lab1_rl_foundations.legacy.demo_cartpole_hud
+python -m labs.lab1_rl_foundations.legacy.demo_mountaincar_hud
 # Configurable 3-mode HUD demos (default / relaxed / no_truncate):
-python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_hud_config_terminate --mode all --episodes 3
-python -m labs.lab1_rl_foundations.src.demo.demo_mountain_car_hud_config_terminate --mode all --episodes 3
+python -m labs.lab1_rl_foundations.legacy.demo.demo_cartpole_hud_config_terminate --mode all --episodes 3
+python -m labs.lab1_rl_foundations.legacy.demo.demo_mountain_car_hud_config_terminate --mode all --episodes 3
 # Phase 3 DP policy inference HUD demo (NB=10: Random vs VI vs PI-iter vs PI-spsolve):
-python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_dp_inference --policy all --episodes 2
+python -m labs.lab1_rl_foundations.legacy.demo.demo_cartpole_dp_inference --policy all --episodes 2
 
 # Phase 2: 500k uniform Model-Based MDP audit across 6 NB grids & 5 sample budgets (no DP/VI)
-python -m labs.lab1_rl_foundations.src.run_phase2_audit --sampling uniform --seed 42
+python -m labs.lab1_rl_foundations.legacy.run_phase2_audit --sampling uniform --seed 42
 
 # Phase 3 (CSR DP on Phase 2 empirical models): VI vs PI-iter vs PI-spsolve (NB in {10, 14})
-python -m labs.lab1_rl_foundations.src.run_phase3_dp --bins 10 14 --runs 3 --gamma 0.99 --eps 1e-6 --eps-eval 1e-7 --seed 42
+python -m labs.lab1_rl_foundations.legacy.run_phase3_dp --bins 10 14 --runs 3 --gamma 0.99 --eps 1e-6 --eps-eval 1e-7 --seed 42
 
 # Phase 3 (3-seed study): VI vs PI vs Random on config_lab1.yaml
-python -m labs.lab1_rl_foundations.src.run_lab1
-python -m labs.lab1_rl_foundations.src.run_study
+python -m labs.lab1_rl_foundations.legacy.run_lab1
+python -m labs.lab1_rl_foundations.legacy.run_study
 
 # Verification: Full smoke + Lab 1 unit & artifact integrity test suite
 python -m pytest tests labs/lab1_rl_foundations/tests -m "not gpu" -v
 ```
 
-- [phase1_random_baseline.py](src/phase1_random_baseline.py) publishes `experiments/random_baseline/results/phase1_summary.json` and two learning curve PNGs in `experiments/random_baseline/plots/` (alongside HUD demo screenshots and 5 MP4 demo videos in `experiments/random_baseline/media/`).
-- [run_phase2_audit.py](src/run_phase2_audit.py) generates the gitignored `cartpole_500k.npz` + per-NB CSR `.npz` matrices and publishes tracked `summary.csv`, `coverage_grid.csv`, `.meta.json`, `.sha256`, `nb_*/metrics.json`, and 2 PNG plots under `experiments/phase2_model_audit/`.
-- [run_phase3_dp.py](src/run_phase3_dp.py) reads read-only Phase 2 CSR matrices (`NB ∈ {10, 14}`), benchmarks `VI`, `PI-iter`, and `PI-spsolve` in isolated subprocesses with native OS Peak RSS (`psutil`), and publishes tracked JSON/CSV/PNG artifacts (plus gitignored `dp_solution.npz`) under `experiments/phase3_dp/`.
-- [run_lab1.py](src/run_lab1.py) and [run_study.py](src/run_study.py) execute the Phase 3 3-seed DP study (`--resume` supported via portable PyTorch checkpoints).
+- [phase1_random_baseline.py](legacy/phase1_random_baseline.py) publishes `experiments/random_baseline/results/phase1_summary.json` and two learning curve PNGs in `experiments/random_baseline/plots/` (alongside HUD demo screenshots and 5 MP4 demo videos in `experiments/random_baseline/media/`).
+- [run_phase2_audit.py](legacy/run_phase2_audit.py) generates the gitignored `cartpole_500k.npz` + per-NB CSR `.npz` matrices and publishes tracked `summary.csv`, `coverage_grid.csv`, `.meta.json`, `.sha256`, `nb_*/metrics.json`, and 2 PNG plots under `experiments/phase2_model_audit/`.
+- [run_phase3_dp.py](legacy/run_phase3_dp.py) reads read-only Phase 2 CSR matrices (`NB ∈ {10, 14}`), benchmarks `VI`, `PI-iter`, and `PI-spsolve` in isolated subprocesses with native OS Peak RSS (`psutil`), and publishes tracked JSON/CSV/PNG artifacts (plus gitignored `dp_solution.npz`) under `experiments/phase3_dp/`.
+- [run_lab1.py](legacy/run_lab1.py) and [run_study.py](legacy/run_study.py) execute the Phase 3 3-seed DP study (`--resume` supported via portable PyTorch checkpoints).

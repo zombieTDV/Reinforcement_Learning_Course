@@ -17,7 +17,7 @@
 | CartPole-v1 | 4 biến liên tục: vị trí xe, vận tốc xe, góc cột, vận tốc góc (`observation_space`: `±4,8`, `±∞`, `±0,4189`, `±∞`) | 0 đẩy trái, 1 đẩy phải | +1, kể cả bước làm đổ cột | `terminated` khi xe vượt ±2,4 hoặc cột vượt ±12° (±0,20944 rad). `truncated` ở giới hạn 500 bước |
 | MountainCar-v0 | 2 biến liên tục: vị trí và vận tốc xe | 0 tăng tốc trái, 1 thả trôi, 2 tăng tốc phải | −1, kể cả bước tới đích | `terminated` khi vị trí ≥ 0,5 và vận tốc ≥ 0 với cấu hình mặc định. `truncated` ở giới hạn 200 bước |
 
-Khi gọi `reset`, agent nhận quan sát đầu tiên. Mỗi lần gọi `step` gửi một hành động và nhận quan sát mới, reward, cùng hai cờ kết thúc. Rollout dừng khi một trong hai cờ bật. Phần mô tả reward dùng Gymnasium mặc định, nên bao gồm cả bước làm episode kết thúc. Chạy [trình khảo sát môi trường](../src/env_inspection.py) để in các không gian và giới hạn đang dùng.
+Khi gọi `reset`, agent nhận quan sát đầu tiên. Mỗi lần gọi `step` gửi một hành động và nhận quan sát mới, reward, cùng hai cờ kết thúc. Rollout dừng khi một trong hai cờ bật. Phần mô tả reward dùng Gymnasium mặc định, nên bao gồm cả bước làm episode kết thúc. Chạy [trình khảo sát môi trường](../legacy/env_inspection.py) để in các không gian và giới hạn đang dùng.
 
 ## 2. Random Agent và độ ổn định
 

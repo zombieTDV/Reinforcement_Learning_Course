@@ -7,10 +7,10 @@ Chế độ hỗ trợ:
   4. all         : Chạy lần lượt 3 chế độ (default -> relaxed -> no_truncate), mỗi chế độ N_EPISODES ván.
 
 Cách chạy (từ thư mục gốc repo):
-    python labs/lab1_rl_foundations/src/demo/demo_cartpole_hud_config_terminate.py
-    python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_hud_config_terminate --mode all --episodes 3
-    python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_hud_config_terminate --mode relaxed --theta-deg 45 --max-steps 100
-    python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_hud_config_terminate --mode no_truncate --episodes 2
+    python labs/lab1_rl_foundations/legacy/demo/demo_cartpole_hud_config_terminate.py
+    python -m labs.lab1_rl_foundations.legacy.demo.demo_cartpole_hud_config_terminate --mode all --episodes 3
+    python -m labs.lab1_rl_foundations.legacy.demo.demo_cartpole_hud_config_terminate --mode relaxed --theta-deg 45 --max-steps 100
+    python -m labs.lab1_rl_foundations.legacy.demo.demo_cartpole_hud_config_terminate --mode no_truncate --episodes 2
 """
 
 from __future__ import annotations

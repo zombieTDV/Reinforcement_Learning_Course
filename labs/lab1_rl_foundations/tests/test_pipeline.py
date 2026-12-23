@@ -8,12 +8,12 @@ import numpy as np
 import pytest
 import torch
 
-from labs.lab1_rl_foundations.src import run_lab1
-from labs.lab1_rl_foundations.src.config import CONFIG_PATH, Settings, load_settings
-from labs.lab1_rl_foundations.src.discretized_mdp import CartPoleDiscretizer, collect_empirical_model
-from labs.lab1_rl_foundations.src.env_inspection import inspect
-from labs.lab1_rl_foundations.src.random_agent import rollouts
-from labs.lab1_rl_foundations.src.reporting import export_discrete_state_table
+from labs.lab1_rl_foundations.legacy import run_lab1
+from labs.lab1_rl_foundations.legacy.config import CONFIG_PATH, Settings, load_settings
+from labs.lab1_rl_foundations.legacy.discretized_mdp import CartPoleDiscretizer, collect_empirical_model
+from labs.lab1_rl_foundations.legacy.env_inspection import inspect
+from labs.lab1_rl_foundations.legacy.random_agent import rollouts
+from labs.lab1_rl_foundations.legacy.reporting import export_discrete_state_table
 
 
 @pytest.mark.parametrize(("env_id", "dimensions", "step_limit"), [

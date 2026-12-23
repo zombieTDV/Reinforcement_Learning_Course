@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from labs.lab1_rl_foundations.src.config import (
+from labs.lab1_rl_foundations.legacy.config import (
     CONFIG_PATH,
     DEFAULT_BIN_SWEEP,
     DEFAULT_BUDGET_SWEEP,
@@ -18,13 +18,13 @@ from labs.lab1_rl_foundations.src.config import (
     DEFAULT_SEEDS,
     load_settings,
 )
-from labs.lab1_rl_foundations.src.reporting import (
+from labs.lab1_rl_foundations.legacy.reporting import (
     COLORS,
     LABELS,
     export_discrete_state_table,
     plt,
 )
-from labs.lab1_rl_foundations.src.run_lab1 import now, run_experiment
+from labs.lab1_rl_foundations.legacy.run_lab1 import now, run_experiment
 from src.utils.run_logger import write_json, write_text
 
 SEEDS = DEFAULT_SEEDS

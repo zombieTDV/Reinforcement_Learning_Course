@@ -1,8 +1,8 @@
 """Ví dụ tối giản nhất về vòng lặp cơ bản của Gymnasium (make -> reset -> step -> close).
 
 Cách chạy (từ thư mục gốc repo):
-    python labs/lab1_rl_foundations/src/demo/basic_gym_pipeline.py
-    python -m labs.lab1_rl_foundations.src.demo.basic_gym_pipeline
+    python labs/lab1_rl_foundations/legacy/demo/basic_gym_pipeline.py
+    python -m labs.lab1_rl_foundations.legacy.demo.basic_gym_pipeline
 """
 
 from __future__ import annotations

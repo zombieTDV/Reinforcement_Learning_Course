@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib
 import numpy as np
 
-from labs.lab1_rl_foundations.src.discretized_mdp import CartPoleDiscretizer
+from labs.lab1_rl_foundations.legacy.discretized_mdp import CartPoleDiscretizer
 from src.utils.run_logger import write_text
 
 matplotlib.use("Agg")

@@ -4,7 +4,7 @@
 - **Purpose**: Chỉ tới số liệu, biểu đồ, cấu hình và các lần chạy dùng trong báo cáo.
 - **Overview Pipeline**: Đọc [config_lab1.yaml](../../../configs/config_lab1.yaml) → chạy từng cấu hình → lưu nhật ký → gộp theo seed → xuất bảng và hình.
 - **Detailed Plan**: Giao thức, hiện vật, cách tái lập.
-- **References**: [Báo cáo Lab 1](../../../docs/ANALYSIS_ANSWERS.md), [báo cáo Phase 2](../../../docs/PHASE2_REPORT.md), [cấu hình thống nhất](../../../configs/config_lab1.yaml), [trình chạy nghiên cứu](../../../src/run_study.py).
+- **References**: [Báo cáo Lab 1](../../../docs/ANALYSIS_ANSWERS.md), [báo cáo Phase 2](../../../docs/PHASE2_REPORT.md), [cấu hình thống nhất](../../../configs/config_lab1.yaml), [trình chạy nghiên cứu](../../../legacy/run_study.py).
 - **Created**: 2026-12-10T23:31:00+07:00
 - **Last Updated**: 2026-12-15T08:33:00+07:00
 
@@ -26,6 +26,6 @@
 
 ## Tái lập
 
-Từ gốc repo, chạy `python -m labs.lab1_rl_foundations.src.run_study`. Thêm `--resume` để tái sử dụng cấu hình đã chạy và tiếp tục các lượt bị ngắt. Đường dẫn trong CSV là tương đối so với thư mục thí nghiệm. Git theo dõi bảng và biểu đồ tổng hợp. Log, mô hình thưa và checkpoint nằm trong thư mục `runs/` được tạo tại máy chạy.
+Từ gốc repo, chạy `python -m labs.lab1_rl_foundations.legacy.run_study`. Thêm `--resume` để tái sử dụng cấu hình đã chạy và tiếp tục các lượt bị ngắt. Đường dẫn trong CSV là tương đối so với thư mục thí nghiệm. Git theo dõi bảng và biểu đồ tổng hợp. Log, mô hình thưa và checkpoint nằm trong thư mục `runs/` được tạo tại máy chạy.
 
 Ở mỗi run, `empirical_mdp.npz` có một dòng trên mỗi cặp quan sát trong `pairs` và một dòng mỗi cạnh trong `successors`, theo thứ tự state, action, next state. `counts` và `mean_reward` cùng thứ tự với `pairs`. Các xác suất và số đếm cạnh cùng thứ tự với `successors`. File `summary.json` mô tả các số liệu có thể đọc độc lập. Checkpoint chứa cả hai policy và bảng giá trị sau công đoạn đánh giá.

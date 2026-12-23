@@ -10,15 +10,15 @@ import re
 import numpy as np
 import pytest
 
-from labs.lab1_rl_foundations.src.config import CSR_CONFIG_PATH, load_csr_config
-from labs.lab1_rl_foundations.src.model_audit import (
+from labs.lab1_rl_foundations.legacy.config import CSR_CONFIG_PATH, load_csr_config
+from labs.lab1_rl_foundations.legacy.model_audit import (
     CARTPOLE_AUDIT_BOUNDS,
     StateDiscretizer,
     build_empirical_model_audit,
     generate_raw_cartpole_dataset,
     save_nb_audit_artifacts,
 )
-from labs.lab1_rl_foundations.src.phase3_dp_core import (
+from labs.lab1_rl_foundations.legacy.phase3_dp_core import (
     build_toy_mdp,
     load_phase2_dp_model,
     policy_iteration_dp,
@@ -179,11 +179,11 @@ def test_phase3_published_artifacts_and_completion_criteria() -> None:
 
 def test_hud_demos_import_cleanly_headless() -> None:
     for mod_name in (
-        "labs.lab1_rl_foundations.src.demo_cartpole_hud",
-        "labs.lab1_rl_foundations.src.demo_mountaincar_hud",
-        "labs.lab1_rl_foundations.src.demo.demo_cartpole_hud_config_terminate",
-        "labs.lab1_rl_foundations.src.demo.demo_mountain_car_hud_config_terminate",
-        "labs.lab1_rl_foundations.src.demo.demo_cartpole_dp_inference",
+        "labs.lab1_rl_foundations.legacy.demo_cartpole_hud",
+        "labs.lab1_rl_foundations.legacy.demo_mountaincar_hud",
+        "labs.lab1_rl_foundations.legacy.demo.demo_cartpole_hud_config_terminate",
+        "labs.lab1_rl_foundations.legacy.demo.demo_mountain_car_hud_config_terminate",
+        "labs.lab1_rl_foundations.legacy.demo.demo_cartpole_dp_inference",
     ):
         mod = importlib.import_module(mod_name)
         assert callable(getattr(mod, "main", None))
@@ -258,6 +258,7 @@ def test_demo_media_html_and_notebook_integrity() -> None:
 def test_lab1_reports_links_and_phase3_metric_parity() -> None:
     md_files = [
         LAB_ROOT / "README.md",
+        LAB_ROOT / "src" / "README.md",
         LAB_ROOT / "docs" / "PHASE1_REPORT.md",
         LAB_ROOT / "docs" / "PHASE2_REPORT.md",
         LAB_ROOT / "docs" / "PHASE3_REPORT.md",
@@ -319,7 +320,7 @@ def test_lab1_reports_links_and_phase3_metric_parity() -> None:
 
 def test_csr_yaml_config_matches_final_report_artifacts_and_cli() -> None:
     """Verify configs/config_lab1_csr.yaml stays 100% synced with published Phase 1-3 CSR artifacts."""
-    from labs.lab1_rl_foundations.src import (
+    from labs.lab1_rl_foundations.legacy import (
         phase1_random_baseline,
         run_phase2_audit,
         run_phase3_dp,

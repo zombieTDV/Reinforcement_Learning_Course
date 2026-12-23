@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from labs.lab1_rl_foundations.src.discretized_mdp import CartPoleDiscretizer, EmpiricalMDP
-from labs.lab1_rl_foundations.src.dynamic_programming import policy_iteration, value_iteration
+from labs.lab1_rl_foundations.legacy.discretized_mdp import CartPoleDiscretizer, EmpiricalMDP
+from labs.lab1_rl_foundations.legacy.dynamic_programming import policy_iteration, value_iteration
 
 
 def test_cartpole_discretizer_covers_grid_and_clips_extremes():

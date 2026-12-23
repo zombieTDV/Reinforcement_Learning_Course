@@ -13,10 +13,10 @@ import gymnasium as gym
 import matplotlib
 import numpy as np
 
-from labs.lab1_rl_foundations.src.config import CONFIG_PATH, load_settings
-from labs.lab1_rl_foundations.src.env_inspection import ENVIRONMENTS, inspect_environment
-from labs.lab1_rl_foundations.src.random_agent import rollouts
-from labs.lab1_rl_foundations.src.reporting import plot_baseline, reward_stats
+from labs.lab1_rl_foundations.legacy.config import CONFIG_PATH, load_settings
+from labs.lab1_rl_foundations.legacy.env_inspection import ENVIRONMENTS, inspect_environment
+from labs.lab1_rl_foundations.legacy.random_agent import rollouts
+from labs.lab1_rl_foundations.legacy.reporting import plot_baseline, reward_stats
 from src.utils.run_logger import RunLogger, write_json, write_text
 
 DEFAULT_OUTPUT_ROOT = Path(__file__).resolve().parents[1] / "experiments" / "random_baseline"

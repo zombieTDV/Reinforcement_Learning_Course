@@ -12,11 +12,11 @@ import numpy as np
 import pytest
 from scipy import sparse
 
-from labs.lab1_rl_foundations.src.audit_plots import (
+from labs.lab1_rl_foundations.legacy.audit_plots import (
     plot_coverage_vs_lambda,
     plot_model_vs_real_distribution,
 )
-from labs.lab1_rl_foundations.src.model_audit import (
+from labs.lab1_rl_foundations.legacy.model_audit import (
     CARTPOLE_AUDIT_BOUNDS,
     RawTransitionDataset,
     StateDiscretizer,
@@ -30,7 +30,7 @@ from labs.lab1_rl_foundations.src.model_audit import (
     step_cartpole_batch,
     validate_raw_dataset,
 )
-from labs.lab1_rl_foundations.src.phase1_random_baseline import (
+from labs.lab1_rl_foundations.legacy.phase1_random_baseline import (
     evaluate_random_agent,
     plot_learning_curve,
     summarize_rewards,

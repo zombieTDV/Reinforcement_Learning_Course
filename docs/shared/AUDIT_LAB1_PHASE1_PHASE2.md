@@ -79,8 +79,8 @@ Tham chiếu chéo: tổng hợp rủi ro tại [§10](#10-detailed-risk-analysi
 - **Severity:** Medium
 - **Status:** `RESOLVED`
 - **Description:** Báo cáo Phase 2 cần tách rạch ròi ba phần của đề bài: (4.1) mô hình hóa MDP, (4.2) chia bins + không gian trạng thái rời rạc `0..NB^4 - 1` + bảng chỉ số trạng thái thuần hình học, và (4.3) ước lượng $\hat{P}, \hat{R}$ từ mẫu + kiểm định chất lượng mô hình mà **không dùng DP/VI**.
-- **Affected:** [model_audit.py](../../labs/lab1_rl_foundations/src/model_audit.py), [run_phase2_audit.py](../../labs/lab1_rl_foundations/src/run_phase2_audit.py), [PHASE2_REPORT.md](../../labs/lab1_rl_foundations/docs/PHASE2_REPORT.md).
-- **Remediation:** Tổ chức [model_audit.py](../../labs/lab1_rl_foundations/src/model_audit.py) thành các hàm thuần chức năng (`StateDiscretizer`, `generate_raw_cartpole_dataset`, `build_empirical_model_audit`, `simulate_random_episodes_in_model`), trình bày bảng chỉ số trạng thái `0..9999 + TERM` riêng tại §1.2 và bảng tra cứu CSR `nb_10` tại §4.2 của [PHASE2_REPORT.md](../../labs/lab1_rl_foundations/docs/PHASE2_REPORT.md).
+- **Affected:** [model_audit.py](../../labs/lab1_rl_foundations/legacy/model_audit.py), [run_phase2_audit.py](../../labs/lab1_rl_foundations/legacy/run_phase2_audit.py), [PHASE2_REPORT.md](../../labs/lab1_rl_foundations/docs/PHASE2_REPORT.md).
+- **Remediation:** Tổ chức [model_audit.py](../../labs/lab1_rl_foundations/legacy/model_audit.py) thành các hàm thuần chức năng (`StateDiscretizer`, `generate_raw_cartpole_dataset`, `build_empirical_model_audit`, `simulate_random_episodes_in_model`), trình bày bảng chỉ số trạng thái `0..9999 + TERM` riêng tại §1.2 và bảng tra cứu CSR `nb_10` tại §4.2 của [PHASE2_REPORT.md](../../labs/lab1_rl_foundations/docs/PHASE2_REPORT.md).
 - **Resolution Evidence:** Đã kiểm chứng toàn bộ hàm trong [test_phase2_audit.py](../../labs/lab1_rl_foundations/tests/test_phase2_audit.py) (`8/8 passed`) và xác minh trực tiếp hàng CSR `5555` (`a=0/1`) và `5595` (`a=0/1`) từ tệp `nb_10/counts_a*.npz`.
 
 ### `L1A-8`: Tồn đọng hygiene ngoài phạm vi Phase 1–2
@@ -102,7 +102,7 @@ Tham chiếu chéo: tổng hợp rủi ro tại [§10](#10-detailed-risk-analysi
 - **Severity:** Medium
 - **Status:** `RESOLVED`
 - **Description:** Tập dữ liệu `500,000` transitions (`~14.4 MB`) và các ma trận CSR `.npz` dễ làm phình lịch sử Git hoặc bị hỏng âm thầm nếu không kiểm tra checksum và giới hạn dữ liệu đầu vào. Ngoài ra, cần đảm bảo không có khóa bí mật hardcode, không nạp `pickle` không an toàn và sử dụng `torch.load(..., weights_only=True)` khi kiểm tra checkpoint.
-- **Affected:** [model_audit.py](../../labs/lab1_rl_foundations/src/model_audit.py#L362-L512), [.gitignore](../../.gitignore#L33-L41), [cartpole_500k.sha256](../../labs/lab1_rl_foundations/experiments/phase2_model_audit/results/cartpole_500k.sha256), [cartpole_500k.meta.json](../../labs/lab1_rl_foundations/experiments/phase2_model_audit/results/cartpole_500k.meta.json).
+- **Affected:** [model_audit.py](../../labs/lab1_rl_foundations/legacy/model_audit.py#L362-L512), [.gitignore](../../.gitignore#L33-L41), [cartpole_500k.sha256](../../labs/lab1_rl_foundations/experiments/phase2_model_audit/results/cartpole_500k.sha256), [cartpole_500k.meta.json](../../labs/lab1_rl_foundations/experiments/phase2_model_audit/results/cartpole_500k.meta.json).
 - **Remediation:**
   1. `validate_raw_dataset` kiểm tra bắt buộc `r == 1.0`, `np.isfinite`, tập hành động `{0, 1}` và giới hạn biên trước khi lưu và sau khi nạp.
   2. `load_raw_dataset(..., verify_sha256=True)` đối chiếu SHA-256 với cả `.sha256` và `.meta.json`, phát hiện ngay dữ liệu bị chỉnh sửa.
@@ -139,8 +139,8 @@ Tham chiếu chéo: tổng hợp rủi ro tại [§10](#10-detailed-risk-analysi
 - **Severity:** Medium
 - **Status:** `PARTIALLY RESOLVED`
 - **Description:** Trong `labs/lab1_rl_foundations/` hiện có hai nhóm thực nghiệm phục vụ hai mục tiêu rõ ràng:
-  1. **Pipeline Phase 1 & Phase 2 chuẩn hóa:** [phase1_random_baseline.py](../../labs/lab1_rl_foundations/src/phase1_random_baseline.py) (`200` ep, `seed=42`, `window=20`) và [run_phase2_audit.py](../../labs/lab1_rl_foundations/src/run_phase2_audit.py) (`500,000` uniform samples trên biên ngưỡng dừng `[±2.4, ±3.0, ±12°, ±3.0]`, trạng thái `TERM = NB^4`, không chạy DP/VI).
-  2. **Pipeline Phase 3 Study 3-seed (giữ nguyên vẹn):** [run_random.py](../../labs/lab1_rl_foundations/src/run_random.py), [run_lab1.py](../../labs/lab1_rl_foundations/src/run_lab1.py), [run_study.py](../../labs/lab1_rl_foundations/src/run_study.py) đọc [config_lab1.yaml](../../labs/lab1_rl_foundations/configs/config_lab1.yaml) (3 seeds `[42, 10042, 20042]`, biên `observation_space` mặc định Gymnasium `[±4.8, ±4.0, ±24°, ±4.0]`, thu mẫu rollout Random cho VI/PI trong [ANALYSIS_ANSWERS.md](../../labs/lab1_rl_foundations/docs/ANALYSIS_ANSWERS.md)).
+  1. **Pipeline Phase 1 & Phase 2 chuẩn hóa:** [phase1_random_baseline.py](../../labs/lab1_rl_foundations/legacy/phase1_random_baseline.py) (`200` ep, `seed=42`, `window=20`) và [run_phase2_audit.py](../../labs/lab1_rl_foundations/legacy/run_phase2_audit.py) (`500,000` uniform samples trên biên ngưỡng dừng `[±2.4, ±3.0, ±12°, ±3.0]`, trạng thái `TERM = NB^4`, không chạy DP/VI).
+  2. **Pipeline Phase 3 Study 3-seed (giữ nguyên vẹn):** [run_random.py](../../labs/lab1_rl_foundations/legacy/run_random.py), [run_lab1.py](../../labs/lab1_rl_foundations/legacy/run_lab1.py), [run_study.py](../../labs/lab1_rl_foundations/legacy/run_study.py) đọc [config_lab1.yaml](../../labs/lab1_rl_foundations/configs/config_lab1.yaml) (3 seeds `[42, 10042, 20042]`, biên `observation_space` mặc định Gymnasium `[±4.8, ±4.0, ±24°, ±4.0]`, thu mẫu rollout Random cho VI/PI trong [ANALYSIS_ANSWERS.md](../../labs/lab1_rl_foundations/docs/ANALYSIS_ANSWERS.md)).
 - **Affected:** [PHASE1_REPORT.md](../../labs/lab1_rl_foundations/docs/PHASE1_REPORT.md), [PHASE2_REPORT.md](../../labs/lab1_rl_foundations/docs/PHASE2_REPORT.md), [FINAL_REPORT.md](../../labs/lab1_rl_foundations/docs/FINAL_REPORT.md), [ANALYSIS_ANSWERS.md](../../labs/lab1_rl_foundations/docs/ANALYSIS_ANSWERS.md).
 - **Remediation:** Ghi chú tách bạch phạm vi và cấu hình giữa hai pipeline ở tất cả báo cáo liên quan để tránh hiểu nhầm số liệu; việc nâng cấp Phase 3 dùng chung mô hình CSR `NB=10` của Phase 2 được xếp vào [Action P1.3](#12-prioritized-action-plan).
 - **Resolution Evidence:** Các ghi chú tách bạch phạm vi đã được bổ sung vào §1 của `PHASE1_REPORT.md`, §7 của `PHASE2_REPORT.md` và `FINAL_REPORT.md`. Cả hai bộ test (`test_pipeline.py` và `test_phase2_audit.py`) cùng pass mà không xung đột tài nguyên hay đường dẫn output.
@@ -173,7 +173,7 @@ Tham chiếu chéo: tổng hợp rủi ro tại [§10](#10-detailed-risk-analysi
 - **Severity:** Info
 - **Status:** `RESOLVED`
 - **Description:** Với lưới mịn `NB = 18` ($S = 104{,}976$), ma trận đặc $P_a \in \mathbb{R}^{104977 \times 104977}$ cần ~`88 GB` RAM mỗi hành động (`float64`), không khả thi trên CPU phổ thông.
-- **Affected:** [model_audit.py](../../labs/lab1_rl_foundations/src/model_audit.py#L514-L749).
+- **Affected:** [model_audit.py](../../labs/lab1_rl_foundations/legacy/model_audit.py#L514-L749).
 - **Remediation:** Biểu diễn `counts` và `P` bằng `scipy.sparse.csr_matrix` (giảm xuống tổng `379,826` phần tử khác 0 cho cả 2 hành động ở `NB = 18`), kết hợp lấy mẫu hàng loạt trên `10,000` episodes bằng CDF từng hàng + tìm kiếm nhị phân vectorized trên NumPy.
 - **Resolution Evidence:** Toàn bộ pipeline Phase 2 (sinh 500k mẫu + 30 lượt ước lượng CSR + 10k episodes thật + 60k episodes mô hình + vẽ 2 biểu đồ PNG) hoàn tất trong **`22 giây`** trên CPU Windows; Phase 1 (`400` episodes + 2 PNG) hoàn tất trong **`~3 giây`**.
 

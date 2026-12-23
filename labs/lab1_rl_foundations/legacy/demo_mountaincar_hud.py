@@ -1,7 +1,7 @@
 """Interactive Pygame HUD demo for Gymnasium MountainCar-v0 (Lab 1 Phase 1 visual inspection).
 
 Usage:
-    python -m labs.lab1_rl_foundations.src.demo_mountaincar_hud
+    python -m labs.lab1_rl_foundations.legacy.demo_mountaincar_hud
 """
 
 from __future__ import annotations

@@ -1,8 +1,8 @@
 # Lab 1 — Unified Configuration synced with FINAL_REPORT.html / FINAL_REPORT.md
 # Consumed by:
-#   - Phase 1: labs/lab1_rl_foundations/src/phase1_random_baseline.py
-#   - Phase 2: labs/lab1_rl_foundations/src/run_phase2_audit.py
-#   - Phase 3: labs/lab1_rl_foundations/src/run_phase3_dp.py
+#   - Phase 1: labs/lab1_rl_foundations/legacy/phase1_random_baseline.py
+#   - Phase 2: labs/lab1_rl_foundations/legacy/run_phase2_audit.py
+#   - Phase 3: labs/lab1_rl_foundations/legacy/run_phase3_dp.py
 # Note: configs/config_lab1.yaml remains untouched for the parallel 3-seed study.
 
 seed: 42

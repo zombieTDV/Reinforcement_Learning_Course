@@ -4,7 +4,7 @@
 - **Purpose**: Lưu gọn 8 câu hỏi–đáp cốt lõi bằng văn giải thích tự nhiên, ngắn gọn, dễ nhớ, gắn đúng đường dẫn mã nguồn, cấu hình và biểu đồ trong repository kèm mục lưu ý dễ nhầm khi vấn đáp.
 - **Overview Pipeline**: Trích xuất các câu hỏi thực tế trong quá trình học Lab 1 → diễn đạt gọn theo ngôn ngữ con người → liên kết chéo sang mã nguồn, bảng và biểu đồ thực nghiệm → đúc kết bảng lưu ý nhanh trước buổi vấn đáp.
 - **Detailed Plan**: Q1 (`terminated` vs `truncated`); Q2 ($P(s' \mid s, a)$ — What/Why/When/Which); Q3 (Transition tất định hay ngẫu nhiên); Q4 ("Model" ở Mục 4.3); Q5 (Tại sao phải kiểm định Model trước DP); Q6 (Mục 4.4–4.5: PI gồm PE + PI, 2 cách giải PE, `vòng ngoài` vs `sweep`, log scale, đọc nhanh bảng & 5 biểu đồ 4.4–4.5); Q7 (Ngưỡng dừng `eps` trong DP & rủi ro khi quá nhỏ / Model Exploitation); Q8 (Làm sao tối ưu cả vị trí `x` và vận tốc `v` của xe); Lưu ý nhanh dễ nhầm khi vấn đáp.
-- **References**: [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [QUESTIONS.md](QUESTIONS.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [FINAL_REPORT.md](FINAL_REPORT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [model_audit.py](../src/model_audit.py), [run_phase2_audit.py](../src/run_phase2_audit.py), [phase3_dp_core.py](../src/phase3_dp_core.py), [demo_cartpole_dp_inference.py](../src/demo/demo_cartpole_dp_inference.py), [nb_10/metrics.json](../experiments/phase3_dp/results/nb_10/metrics.json), [nb_10/convergence.png](../experiments/phase3_dp/plots/nb_10/convergence.png), [nb_10/resources.png](../experiments/phase3_dp/plots/nb_10/resources.png), [nb_14/resources.png](../experiments/phase3_dp/plots/nb_14/resources.png), [nb_10/eval_vs_random.png](../experiments/phase3_dp/plots/nb_10/eval_vs_random.png), [nb_10/heatmap_V_pi.png](../experiments/phase3_dp/plots/nb_10/heatmap_V_pi.png), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [QUESTIONS.md](QUESTIONS.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [FINAL_REPORT.md](FINAL_REPORT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [model_audit.py](../legacy/model_audit.py), [run_phase2_audit.py](../legacy/run_phase2_audit.py), [phase3_dp_core.py](../legacy/phase3_dp_core.py), [demo_cartpole_dp_inference.py](../legacy/demo/demo_cartpole_dp_inference.py), [nb_10/metrics.json](../experiments/phase3_dp/results/nb_10/metrics.json), [nb_10/convergence.png](../experiments/phase3_dp/plots/nb_10/convergence.png), [nb_10/resources.png](../experiments/phase3_dp/plots/nb_10/resources.png), [nb_14/resources.png](../experiments/phase3_dp/plots/nb_14/resources.png), [nb_10/eval_vs_random.png](../experiments/phase3_dp/plots/nb_10/eval_vs_random.png), [nb_10/heatmap_V_pi.png](../experiments/phase3_dp/plots/nb_10/heatmap_V_pi.png), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T14:07:00+07:00
 - **Last Updated**: 2026-12-21T17:06:35+07:00
 
@@ -43,8 +43,8 @@
   2. Để chạy mô phỏng ảo (model rollout) kiểm tra xem mô hình rời rạc có giống game thật không.
 - **When (Khi nào dùng):** Cần dựng bảng $P$ khi làm **Model-Based RL / Dynamic Programming** (Lab 1). Không cần dựng $P$ khi làm **Model-Free RL** (Q-Learning, DQN, PPO) vì Agent học trực tiếp từ trải nghiệm `env.step(a)`.
 - **Which (Ở code nào):**
-  - Ước lượng CSR $\hat{P}$ & mô phỏng rollout kiểm chứng: `build_empirical_model_audit` ([model_audit.py](../src/model_audit.py#L514)) và `simulate_random_episodes_in_model` ([model_audit.py](../src/model_audit.py#L658)).
-  - Kiểm tra tổng hàng $= 1$, nạp $\hat{P}$ và tính `P[a] @ V` trong VI/PI: `validate_dp_model` ([phase3_dp_core.py](../src/phase3_dp_core.py#L91)), `load_phase2_dp_model` ([phase3_dp_core.py](../src/phase3_dp_core.py#L153)), `compute_q_matrix` ([phase3_dp_core.py](../src/phase3_dp_core.py#L224)).
+  - Ước lượng CSR $\hat{P}$ & mô phỏng rollout kiểm chứng: `build_empirical_model_audit` ([model_audit.py](../legacy/model_audit.py#L514)) và `simulate_random_episodes_in_model` ([model_audit.py](../legacy/model_audit.py#L658)).
+  - Kiểm tra tổng hàng $= 1$, nạp $\hat{P}$ và tính `P[a] @ V` trong VI/PI: `validate_dp_model` ([phase3_dp_core.py](../legacy/phase3_dp_core.py#L91)), `load_phase2_dp_model` ([phase3_dp_core.py](../legacy/phase3_dp_core.py#L153)), `compute_q_matrix` ([phase3_dp_core.py](../legacy/phase3_dp_core.py#L224)).
 
 ---
 
@@ -78,7 +78,7 @@ Cần tách rõ **2 tầng**:
   2. **Chọn đúng độ mịn lưới (`NB`) & số mẫu (`N`):** Nhờ bước kiểm định mới chốt được `NB = 10` (an toàn) và `NB = 14` (đối chiếu), loại ngay `NB = 18`.
   3. **Khoanh vùng khi debug:** Nếu sang Phase 3 Agent chơi kém, biết ngay lỗi do Model bị lệch hay do code DP sai.
 - **When:** Làm **ngay sau khi dựng $(\hat{P}, \hat{R})$ và trước khi chạy DP** (cuối Phase 2), và lặp lại mỗi khi đổi `NB`, `N`, `bounds` hay kiểu lấy mẫu.
-- **Which:** [run_phase2_audit.py](../src/run_phase2_audit.py), [model_audit.py](../src/model_audit.py#L514), và kết quả tổng hợp tại [PHASE2_REPORT.md](PHASE2_REPORT.md).
+- **Which:** [run_phase2_audit.py](../legacy/run_phase2_audit.py), [model_audit.py](../legacy/model_audit.py#L514), và kết quả tổng hợp tại [PHASE2_REPORT.md](PHASE2_REPORT.md).
 - **Kết luận 1 câu:** Kiểm định Model giống như **kiểm tra bản đồ trước khi tìm đường** — bản đồ đúng thì tìm đường (DP) mới có giá trị.
 
 ---
@@ -130,7 +130,7 @@ Cần tách rõ **2 tầng**:
 - **Cơ chế dừng & config ở Lab 1:** DP lặp tới khi độ lệch lớn nhất giữa 2 lượt quét liên tiếp thỏa $\max_s |V_{k+1}(s) - V_k(s)| < \varepsilon$. Tại [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml#L31-L36):
   - `eps: 1.0e-6` cho **Value Iteration** *(đảm bảo sai số với $V^*$ thật nhỏ hơn $\frac{\gamma}{1-\gamma}\varepsilon \approx 10^{-4}$)*.
   - `eps_eval: 1.0e-7` cho bước **Policy Evaluation lặp (`PI-iter`)** *(siết chặt gấp 10 lần để đánh giá $\pi$ sạch trước khi đổi chiến lược)*.
-  - Kèm giới hạn an toàn `max_iter = 10,000` trong [phase3_dp_core.py](../src/phase3_dp_core.py#L276).
+  - Kèm giới hạn an toàn `max_iter = 10,000` trong [phase3_dp_core.py](../legacy/phase3_dp_core.py#L276).
 - **Giảm `eps` quá bé có bị "overfit" kiểu Deep Learning không?** **Không — trong 1 MDP cố định.** Toán tử Bellman là **phép co (contraction)** có duy nhất 1 điểm cố định $V^*$, nên lặp thêm chỉ kéo $V$ sát hơn tới đúng đáp án đó chứ không bao giờ "chạy lố". Thực tế chiến lược nút bấm $\pi^*$ thường chốt xong từ rất sớm; các vòng cuối chỉ làm tròn thêm chữ số thập phân của $V$.
 - **3 rủi ro thực tế nếu đặt `eps` quá nhỏ (hoặc giải quá sát trên mô hình méo):**
   1. **Tốn thời gian vô ích:** Với $\gamma = 0.99$, giảm `eps` thêm `10×` tốn thêm khoảng **`~230` sweeps** nhưng nút bấm $\pi^*$ không đổi thêm ô nào → điểm chơi thật không tăng.
@@ -142,7 +142,7 @@ Cần tách rõ **2 tầng**:
 
 ## Q8. Làm sao để tối ưu luôn cả vị trí `x` và vận tốc `v` của xe CartPole?
 
-- **Nguyên nhân policy `NB = 10` giữ gậy đứng `0/100` ván đổ nhưng vẫn trôi xe vượt biên `|x| > 2.40`** (nhìn rõ trong demo [demo_cartpole_dp_inference.py](../src/demo/demo_cartpole_dp_inference.py)):
+- **Nguyên nhân policy `NB = 10` giữ gậy đứng `0/100` ván đổ nhưng vẫn trôi xe vượt biên `|x| > 2.40`** (nhìn rõ trong demo [demo_cartpole_dp_inference.py](../legacy/demo/demo_cartpole_dp_inference.py)):
   1. **Bin chia đều quá thô ở `(x, v)`:** Mỗi ô vị trí rộng `0.48` (`[-2.4, 2.4]/10`), mỗi ô vận tốc rộng `0.60` (`[-3, 3]/10`) → xe trôi chậm kẹt nhiều bước trong 1 ô nên DP khó nhận ra xu hướng trượt ra mép.
   2. **Thưởng gốc `+1` phẳng lì mọi vị trí:** Ở giữa ray (`x = 0`) hay sát mép (`x = 2.3`) đều được `+1` như nhau → DP dồn lực chống lỗi thua nhanh nhất là góc gậy $\theta$, lực kéo xe về tâm yếu.
 - **4 hướng cải tiến (từ giữ nguyên DP bảng → RL hiện đại):**

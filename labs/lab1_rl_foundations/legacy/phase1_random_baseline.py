@@ -17,8 +17,8 @@ import numpy as np
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from labs.lab1_rl_foundations.src.config import CSR_CONFIG_PATH, load_csr_config
-from labs.lab1_rl_foundations.src.env_inspection import ENVIRONMENTS, inspect_environment
+from labs.lab1_rl_foundations.legacy.config import CSR_CONFIG_PATH, load_csr_config
+from labs.lab1_rl_foundations.legacy.env_inspection import ENVIRONMENTS, inspect_environment
 from src.utils.run_logger import RunLogger, write_json, write_text
 
 DEFAULT_OUTPUT_ROOT = Path(__file__).resolve().parents[1] / "experiments" / "random_baseline"

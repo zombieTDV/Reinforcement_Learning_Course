@@ -2,9 +2,9 @@
 
 - **Motivation/Background**: Phase 2 đã dựng và kiểm định mô hình MDP thực nghiệm $(\hat{P}, \hat{R})$ dạng ma trận thưa CSR từ `500,000` mẫu đồng đều cho `CartPole-v1` (tuyệt đối không chạy DP/VI). Bước tiếp theo là áp dụng trực tiếp các thuật toán Dynamic Programming dạng bảng lên đúng mô hình CSR đó (read-only) để tìm chính sách tối ưu $\pi^*$, đo tốc độ hội tụ, chi phí tài nguyên thật (gồm cả Peak RSS của C/SuperLU), và kiểm chứng hiệu năng trên `CartPole-v1` thật so với Random Agent.
 - **Purpose**: Trình bày đầy đủ Mục 4.4 (Value Iteration, Policy Iteration lặp `PI-iter` và giải hệ trực tiếp `PI-spsolve`), Mục 4.5 (so sánh $\pi_{\text{DP}}$ với Random Agent trên `CartPole-v1` thật) và Mục 5 (5 câu hỏi phân tích bản chất DP) trên hai độ phân giải `NB ∈ {10, 14}` ($\gamma = 0.99, \varepsilon = 10^{-6}, \varepsilon_{\text{eval}} = 10^{-7}, \text{seed} = 42$) mà không chỉnh sửa bất kỳ file/artifact nào của Phase 1 & Phase 2.
-- **Overview Pipeline**: Cổng kiểm chứng Step 0 Toy MDP 2-state → nạp read-only Phase 2 `nb_{10,14}` CSR qua [phase3_dp_core.py](../src/phase3_dp_core.py) → chạy `VI`, `PI-iter`, `PI-spsolve` qua `3` subprocess độc lập/phương pháp trong [run_phase3_dp.py](../src/run_phase3_dp.py) → đánh giá `100` episodes thật vs `10,000` episodes Random → xuất CSV/JSON/PNG và `dp_solution.npz` vào [experiments/phase3_dp/](../experiments/phase3_dp/results/README.md).
+- **Overview Pipeline**: Cổng kiểm chứng Step 0 Toy MDP 2-state → nạp read-only Phase 2 `nb_{10,14}` CSR qua [phase3_dp_core.py](../legacy/phase3_dp_core.py) → chạy `VI`, `PI-iter`, `PI-spsolve` qua `3` subprocess độc lập/phương pháp trong [run_phase3_dp.py](../legacy/run_phase3_dp.py) → đánh giá `100` episodes thật vs `10,000` episodes Random → xuất CSV/JSON/PNG và `dp_solution.npz` vào [experiments/phase3_dp/](../experiments/phase3_dp/results/README.md).
 - **Detailed Plan**: §1 Mục tiêu; §2 Input / Output / Artifact; §3 Step 0 Toy MDP 2 State; §4 Nạp Model Phase 2; §5 Value Iteration & Ví dụ State `5595`; §6 Policy Iteration & Kiểm tra chéo; §7 So sánh 5W1H & Trả lời Q1, Q2; §8 Đánh giá trên môi trường thật (Mục 4.5); §9 So sánh `NB = 10` vs `NB = 14`; §10 Mục 5 — 5 câu phân tích bản chất; §11 Giới hạn & Bảng tự kiểm; §12 Tái lập.
-- **References**: [Lab1.pdf](../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](REQUIREMENT.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [QUESTIONS.md](QUESTIONS.md), [FINAL_REPORT.md](FINAL_REPORT.md), [phase3_dp_core.py](../src/phase3_dp_core.py), [phase3_dp_plots.py](../src/phase3_dp_plots.py), [run_phase3_dp.py](../src/run_phase3_dp.py), [test_phase3_dp.py](../tests/test_phase3_dp.py), [phase3_dp/results/README.md](../experiments/phase3_dp/results/README.md), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [Lab1.pdf](../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](REQUIREMENT.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [QUESTIONS.md](QUESTIONS.md), [FINAL_REPORT.md](FINAL_REPORT.md), [phase3_dp_core.py](../legacy/phase3_dp_core.py), [phase3_dp_plots.py](../legacy/phase3_dp_plots.py), [run_phase3_dp.py](../legacy/run_phase3_dp.py), [test_phase3_dp.py](../tests/test_phase3_dp.py), [phase3_dp/results/README.md](../experiments/phase3_dp/results/README.md), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T10:50:00+07:00
 - **Last Updated**: 2026-12-21T10:50:00+07:00
 
@@ -47,8 +47,8 @@
 | Nhóm | Đường dẫn | Vai trò |
 | :--- | :--- | :--- |
 | **Input (Read-only Phase 2)** | [`experiments/phase2_model_audit/results/nb_10/`](../experiments/phase2_model_audit/results/nb_10/metrics.json), [`nb_14/`](../experiments/phase2_model_audit/results/nb_14/metrics.json) | `counts_a0.npz`, `counts_a1.npz`, `n_sa.npz`, `metrics.json` (hàng = $s$, cột = $s'$, `TERM = NB⁴`) |
-| **Core tái sử dụng** | [`src/model_audit.py`](../src/model_audit.py) | `StateDiscretizer` & `CARTPOLE_AUDIT_BOUNDS` giải mã 4D `(x, ẋ, θ, θ̇)` đúng thứ tự Phase 2 (không viết lại) |
-| **Code Phase 3** | [`src/phase3_dp_core.py`](../src/phase3_dp_core.py), [`src/phase3_dp_plots.py`](../src/phase3_dp_plots.py), [`src/run_phase3_dp.py`](../src/run_phase3_dp.py) | Bộ giải VI / PI-iter / PI-spsolve, subprocess đo Peak RSS, `RunLogger`, 4 biểu đồ + histogram chẩn đoán |
+| **Core tái sử dụng** | [`legacy/model_audit.py`](../legacy/model_audit.py) | `StateDiscretizer` & `CARTPOLE_AUDIT_BOUNDS` giải mã 4D `(x, ẋ, θ, θ̇)` đúng thứ tự Phase 2 (không viết lại) |
+| **Code Phase 3** | [`legacy/phase3_dp_core.py`](../legacy/phase3_dp_core.py), [`legacy/phase3_dp_plots.py`](../legacy/phase3_dp_plots.py), [`legacy/run_phase3_dp.py`](../legacy/run_phase3_dp.py) | Bộ giải VI / PI-iter / PI-spsolve, subprocess đo Peak RSS, `RunLogger`, 4 biểu đồ + histogram chẩn đoán |
 | **Unit Tests** | [`tests/test_phase3_dp.py`](../tests/test_phase3_dp.py) | Kiểm chứng tổng hàng $P = 1$, `TERM` self-loop, Toy MDP, cross-check, liên kết & artifact Phase 3 |
 | **Output `NB = 10`** | [`experiments/phase3_dp/results/nb_10/metrics.json`](../experiments/phase3_dp/results/nb_10/metrics.json), [`plots/nb_10/`](../experiments/phase3_dp/plots/nb_10/convergence.png) | `convergence.csv`, `metrics.json`, `eval_vs_random.csv`, `dp_solution.npz` (gitignored), 4 ảnh PNG + `visited_nsa_hist.png` |
 | **Output `NB = 14`** | [`experiments/phase3_dp/results/nb_14/metrics.json`](../experiments/phase3_dp/results/nb_14/metrics.json), [`plots/nb_14/`](../experiments/phase3_dp/plots/nb_14/convergence.png) | Bộ artifact & 5 ảnh PNG tương tự cho `NB = 14` |
@@ -169,7 +169,7 @@ State `5595` ứng với bộ 4 bin `(5, 5, 9, 5)` — tức xe gần tâm ($x \
 > - **When**: Đo ngày `2026-12-15` trên mô hình CSR Phase 2 (`SHA-256 ba5e0a7e...`, `γ = 0.99`, `ε = 1e-6`, `ε_eval = 1e-7`), đồng bộ vào repo học phần ngày `2026-12-21T10:50:00+07:00`.
 > - **Where**: [nb_10/metrics.json](../experiments/phase3_dp/results/nb_10/metrics.json), [nb_14/metrics.json](../experiments/phase3_dp/results/nb_14/metrics.json), [convergence.png](../experiments/phase3_dp/plots/nb_10/convergence.png), [resources.png](../experiments/phase3_dp/plots/nb_10/resources.png); CPU Windows (`Python 3.13.14`, `scipy==1.18.0`, `psutil==7.2.2`).
 > - **Who**: Huy (nhóm Lab 1) — phục vụ báo cáo Phase 3 và đánh giá học phần.
-> - **How**: Mỗi phương pháp chạy `3` lần trong `3` subprocess Python cô lập bằng [run_phase3_dp.py](../src/run_phase3_dp.py), đo wall-clock qua `time.perf_counter()` và Peak RSS qua `psutil.Process().memory_info().peak_wset` (tránh điểm mù của `tracemalloc` với bộ nhớ C/SuperLU).
+> - **How**: Mỗi phương pháp chạy `3` lần trong `3` subprocess Python cô lập bằng [run_phase3_dp.py](../legacy/run_phase3_dp.py), đo wall-clock qua `time.perf_counter()` và Peak RSS qua `psutil.Process().memory_info().peak_wset` (tránh điểm mù của `tracemalloc` với bộ nhớ C/SuperLU).
 
 **Câu chuyện:** Để đo công bằng cả tốc độ lẫn bộ nhớ thật (lưu ý `tracemalloc` chỉ thấy object Python và **bỏ sót hoàn toàn bộ nhớ C/SuperLU bên trong `spsolve`**), mỗi phương pháp được chạy **3 lần độc lập trong các subprocess Python riêng biệt**, đo wall-clock bằng `time.perf_counter()` và Peak RSS bằng `psutil.Process().memory_info().peak_wset` của hệ điều hành.
 
@@ -307,7 +307,7 @@ Chạy từ thư mục gốc repository (`Reinforcement_Learning_Course`):
 
 - **Lệnh chạy đầy đủ (Step 0 → Step 7, 3 subprocess/phương pháp):**
   ```powershell
-  python -m labs.lab1_rl_foundations.src.run_phase3_dp --bins 10 14 --runs 3 --gamma 0.99 --eps 1e-6 --eps-eval 1e-7 --eval-episodes 100 --random-episodes 10000 --seed 42 --worker-timeout 180
+  python -m labs.lab1_rl_foundations.legacy.run_phase3_dp --bins 10 14 --runs 3 --gamma 0.99 --eps 1e-6 --eps-eval 1e-7 --eval-episodes 100 --random-episodes 10000 --seed 42 --worker-timeout 180
   ```
 - **Lệnh chạy toàn bộ unit test kiểm chứng Phase 3:**
   ```powershell

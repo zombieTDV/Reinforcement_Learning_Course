@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from labs.lab1_rl_foundations.src.discretized_mdp import EmpiricalMDP
+from labs.lab1_rl_foundations.legacy.discretized_mdp import EmpiricalMDP
 
 
 @dataclass

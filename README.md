@@ -108,8 +108,8 @@ python -c "import src, labs; print('Multi-track imports verified!')"
 ## 6. Example Input / Output
 
 ```bash
-python -m labs.lab1_rl_foundations.src.run_random --env CartPole-v1 --episodes 100 --seed 42
-python -m labs.lab1_rl_foundations.src.run_study
+python -m labs.lab1_rl_foundations.legacy.run_random --env CartPole-v1 --episodes 100 --seed 42
+python -m labs.lab1_rl_foundations.legacy.run_study
 ```
 - **Output Artifacts:** Run logs & JSONL history in `labs/lab1_rl_foundations/experiments/<exp>/runs/`, 5W1H summary JSON in `results/`, and reward curve PNG in `plots/`.
 

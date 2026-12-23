@@ -2,9 +2,9 @@
 
 - **Motivation/Background**: Phase 1 cho thấy Random Agent không thể giữ cân bằng `CartPole-v1` (trung bình `23.77` bước) và môi trường có không gian trạng thái liên tục 4 chiều, chưa thể áp dụng trực tiếp Dynamic Programming dạng bảng. Cần mô hình hóa `CartPole-v1` thành MDP hữu hạn thông qua rời rạc hóa trạng thái và ước lượng xác suất chuyển $\hat{P}(s'\mid s,a)$ cùng phần thưởng $\hat{R}(s,a)$ từ dữ liệu mẫu — đồng thời kiểm định chất lượng mô hình hoàn toàn độc lập với DP/VI.
 - **Purpose**: Trình bày đầy đủ Mục 4.1–4.3 của đề Lab 1: (1) mô hình hóa MDP, (2) rời rạc hóa trạng thái kèm bảng chỉ số trạng thái `0 .. NB⁴ - 1` + `TERM`, và (3) ước lượng & kiểm định mô hình Model-Based MDP từ `500,000` mẫu trên 6 độ phân giải `NB ∈ {4, 6, 8, 10, 14, 18}` (tuyệt đối KHÔNG chạy DP/VI trong Phase 2).
-- **Overview Pipeline**: Sinh `500,000` transitions liên tục (`uniform`, `seed=42`, kiểm tra toàn vẹn SHA-256) → rời rạc hóa bằng [StateDiscretizer](../src/model_audit.py#L49-L130) thành lưới `NB⁴ + 1` → ước lượng ma trận thưa CSR $\hat{P}, \hat{R}$ qua [model_audit.py](../src/model_audit.py) → kiểm định Coverage vs $\lambda$ (Q1) và rollout thuần trong $\hat{P}$ so với môi trường thật (Q2) qua [run_phase2_audit.py](../src/run_phase2_audit.py).
+- **Overview Pipeline**: Sinh `500,000` transitions liên tục (`uniform`, `seed=42`, kiểm tra toàn vẹn SHA-256) → rời rạc hóa bằng [StateDiscretizer](../legacy/model_audit.py#L49-L130) thành lưới `NB⁴ + 1` → ước lượng ma trận thưa CSR $\hat{P}, \hat{R}$ qua [model_audit.py](../legacy/model_audit.py) → kiểm định Coverage vs $\lambda$ (Q1) và rollout thuần trong $\hat{P}$ so với môi trường thật (Q2) qua [run_phase2_audit.py](../legacy/run_phase2_audit.py).
 - **Detailed Plan**: §1 Mục 4.1 Mô hình hóa MDP & Mục 4.2 Rời rạc hóa + Bảng chỉ số trạng thái; §2 Cấu hình thực nghiệm & Kiểm tra dữ liệu thô; §3 Mục 4.3 Khái niệm Sample & Công thức ước lượng $(\hat{P}, \hat{R})$; §4 Artifacts & Ví dụ tra cứu CSR thực tế (`NB=10`); §5 Bảng 5W1H tổng hợp 6 mức `NB`; §6 Trả lời Q1 (Coverage vs $\lambda$) & Q2 (Độ chính xác mô hình) + Chọn lưới; §7 Hạn chế & Phạm vi; §8 Lệnh tái lập; Phụ lục A (5W1H Metrics) & Phụ lục B (Thuật ngữ).
-- **References**: [Lab1.pdf](../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](REQUIREMENT.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [model_audit.py](../src/model_audit.py), [audit_plots.py](../src/audit_plots.py), [run_phase2_audit.py](../src/run_phase2_audit.py), [summary.csv](../experiments/phase2_model_audit/results/summary.csv), [coverage_grid.csv](../experiments/phase2_model_audit/results/coverage_grid.csv), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [Lab1.pdf](../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](REQUIREMENT.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [model_audit.py](../legacy/model_audit.py), [audit_plots.py](../legacy/audit_plots.py), [run_phase2_audit.py](../legacy/run_phase2_audit.py), [summary.csv](../experiments/phase2_model_audit/results/summary.csv), [coverage_grid.csv](../experiments/phase2_model_audit/results/coverage_grid.csv), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-13T21:43:10+07:00
 - **Last Updated**: 2026-12-21T10:50:00+07:00
 
@@ -47,7 +47,7 @@ Một Markov Decision Process (MDP) được định nghĩa bởi bộ 5 thành 
 
 ### 1.2. Mục 4.2 — Rời rạc hóa trạng thái & Xây dựng bảng chỉ số trạng thái
 
-Để biến không gian trạng thái liên tục thành không gian trạng thái rời rạc hữu hạn mà **không dùng bất kỳ thuật toán DP hay rollout nào**, [StateDiscretizer](../src/model_audit.py#L49-L130) thực hiện 3 bước thuần hình học:
+Để biến không gian trạng thái liên tục thành không gian trạng thái rời rạc hữu hạn mà **không dùng bất kỳ thuật toán DP hay rollout nào**, [StateDiscretizer](../legacy/model_audit.py#L49-L130) thực hiện 3 bước thuần hình học:
 
 1. **Chia mỗi chiều trạng thái thành $N_B$ khoảng đều (bins)** trên vùng hoạt động hợp lệ trước khi ngã của `CartPole-v1` (`CARTPOLE_AUDIT_BOUNDS`):
    - Vị trí xe $x \in [-2.4, +2.4]\text{ m}$ (đúng ngưỡng dừng `terminated` của `CartPole-v1`; khi $N_B = 10$, độ rộng mỗi bin $\Delta x = 0.48\text{ m}$).
@@ -91,13 +91,13 @@ Một Markov Decision Process (MDP) được định nghĩa bởi bộ 5 thành 
 
 ## 2. Cấu hình thực nghiệm & Kiểm định dữ liệu thô (`500,000` mẫu)
 
-Toàn bộ 6 độ phân giải `NB ∈ {4, 6, 8, 10, 14, 18}` và 5 mốc ngân sách mẫu `N ∈ {10k, 50k, 100k, 250k, 500k}` đều được đánh giá trên **cùng một tập dữ liệu liên tục thô** `cartpole_500k.npz` (`seed = 42`, lấy mẫu đều `uniform` trong `CARTPOLE_AUDIT_BOUNDS` và đẩy qua phương trình Euler chính xác của Gymnasium `CartPoleEnv` trong [step_cartpole_batch](../src/model_audit.py#L132-L168), đã được unit test đối chiếu khớp `1e-6` với `gym.make("CartPole-v1")`).
+Toàn bộ 6 độ phân giải `NB ∈ {4, 6, 8, 10, 14, 18}` và 5 mốc ngân sách mẫu `N ∈ {10k, 50k, 100k, 250k, 500k}` đều được đánh giá trên **cùng một tập dữ liệu liên tục thô** `cartpole_500k.npz` (`seed = 42`, lấy mẫu đều `uniform` trong `CARTPOLE_AUDIT_BOUNDS` và đẩy qua phương trình Euler chính xác của Gymnasium `CartPoleEnv` trong [step_cartpole_batch](../legacy/model_audit.py#L132-L168), đã được unit test đối chiếu khớp `1e-6` với `gym.make("CartPole-v1")`).
 
 | Tham số / Kiểm định | Giá trị thực đo (`cartpole_500k.meta.json`) | Nguồn xác minh |
 | :--- | :--- | :--- |
 | Môi trường & chiến lược lấy mẫu | `CartPole-v1`, `sampling = uniform`, `seed = 42` | [cartpole_500k.meta.json](../experiments/phase2_model_audit/results/cartpole_500k.meta.json) |
 | Tổng số transitions `N` | `500,000` (5 mốc prefix: `10k, 50k, 100k, 250k, 500k`) | [coverage_grid.csv](../experiments/phase2_model_audit/results/coverage_grid.csv) |
-| Kiểm định reward `r == 1.0` | **100.00%** (`r_min = r_mean = r_max = 1.0`) | `validate_raw_dataset` trong [model_audit.py](../src/model_audit.py#L362-L409) |
+| Kiểm định reward `r == 1.0` | **100.00%** (`r_min = r_mean = r_max = 1.0`) | `validate_raw_dataset` trong [model_audit.py](../legacy/model_audit.py#L362-L409) |
 | Kiểm định `NaN` / `Inf` | **0** giá trị bất thường | [cartpole_500k.meta.json](../experiments/phase2_model_audit/results/cartpole_500k.meta.json) |
 | Tỉ lệ `out_of_bounds` (4 chiều) | `0.0%` trên cả `x, x_dot, theta, theta_dot` | [cartpole_500k.meta.json](../experiments/phase2_model_audit/results/cartpole_500k.meta.json) |
 | Tỉ lệ `action == 0` | `49.95%` (cân bằng đều giữa `0` và `1`) | [cartpole_500k.meta.json](../experiments/phase2_model_audit/results/cartpole_500k.meta.json) |
@@ -245,9 +245,9 @@ Biểu đồ [q1_coverage_vs_lambda.png](../experiments/phase2_model_audit/plots
 
 ## 7. Hạn chế, Phạm vi Phase 2 & Tách biệt với Phase 3
 
-1. **Giới hạn phạm vi Phase 2:** Module [model_audit.py](../src/model_audit.py) và [run_phase2_audit.py](../src/run_phase2_audit.py) chỉ thực hiện Mục 4.1–4.3 (**tuyệt đối không chạy Value Iteration hay Policy Iteration**) nhằm đánh giá độ trung thực của mô hình $\hat{P}, \hat{R}$ độc lập với thuật toán lập kế hoạch.
+1. **Giới hạn phạm vi Phase 2:** Module [model_audit.py](../legacy/model_audit.py) và [run_phase2_audit.py](../legacy/run_phase2_audit.py) chỉ thực hiện Mục 4.1–4.3 (**tuyệt đối không chạy Value Iteration hay Policy Iteration**) nhằm đánh giá độ trung thực của mô hình $\hat{P}, \hat{R}$ độc lập với thuật toán lập kế hoạch.
 2. **Phạm vi lấy mẫu `uniform` vs `rollout`:** Báo cáo sử dụng `uniform` trên `CARTPOLE_AUDIT_BOUNDS = [±2.4, ±3.0, ±12°, ±3.0]` để khảo sát độ phủ toàn lưới. CLI cũng hỗ trợ `--sampling rollout` để so sánh trực tiếp độ thưa của lấy mẫu theo quỹ đạo.
-3. **Tách biệt minh bạch với pipeline Phase 3:** Nghiên cứu Dynamic Programming 3 seeds ở Phase 3 ([ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md), [run_study.py](../src/run_study.py)) sử dụng pipeline thu mẫu rollout trên biên `observation_space` mặc định Gymnasium (`±4.8 / ±0.41888 / ±4.0`) với 3 seeds `[42, 10042, 20042]`. Sự tách biệt này được ghi nhận đầy đủ trong [FINAL_REPORT.md](FINAL_REPORT.md) và [AUDIT_LAB1_PHASE1_PHASE2.md](../../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
+3. **Tách biệt minh bạch với pipeline Phase 3:** Nghiên cứu Dynamic Programming 3 seeds ở Phase 3 ([ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md), [run_study.py](../legacy/run_study.py)) sử dụng pipeline thu mẫu rollout trên biên `observation_space` mặc định Gymnasium (`±4.8 / ±0.41888 / ±4.0`) với 3 seeds `[42, 10042, 20042]`. Sự tách biệt này được ghi nhận đầy đủ trong [FINAL_REPORT.md](FINAL_REPORT.md) và [AUDIT_LAB1_PHASE1_PHASE2.md](../../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
 
 ---
 
@@ -255,7 +255,7 @@ Biểu đồ [q1_coverage_vs_lambda.png](../experiments/phase2_model_audit/plots
 
 ```powershell
 # Chạy lại toàn bộ thực nghiệm Phase 2 (sinh lại raw 500k, CSR counts, CSV, JSON và 2 biểu đồ PNG)
-python -m labs.lab1_rl_foundations.src.run_phase2_audit --sampling uniform --seed 42
+python -m labs.lab1_rl_foundations.legacy.run_phase2_audit --sampling uniform --seed 42
 
 # Chạy bộ kiểm thử tự động Phase 1 & Phase 2 (8 test cases)
 python -m pytest labs/lab1_rl_foundations/tests/test_phase2_audit.py -v
