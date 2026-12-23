@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Tổng quan trạng thái 3 Phase; §2 Chỉ mục Báo cáo (Report Index); §3 Bản đồ Input → Xử lý → Output & Chỉ mục Artifact; §4 Rà soát chi tiết từng Phase (Phase 1, Phase 2, Phase 3 CSR DP & 3-Seed Study); §5 Từ điển chỉ số (5W1H); §6 Tồn đọng & Hành động đề xuất trước khi nộp; §7 Lệnh tái lập & kiểm chứng.
 - **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [FINAL_REPORT.md](FINAL_REPORT.md), [FINAL_REPORT_SLIDE.html](FINAL_REPORT_SLIDE.html), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [QUESTIONS.md](QUESTIONS.md), [Lab1.pdf](../../../docs/assignments/Lab1.pdf), [AUDIT_LAB1_PHASE1_PHASE2.md](../../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md), [config_lab1.yaml](../configs/config_lab1.yaml), [DEFINE.md](../../../docs/DEFINE.md), [DESIGN.md](../../../docs/DESIGN.md), [01_LAB1_FOUNDATIONS.md](phases/01_LAB1_FOUNDATIONS.md), [LAB1_STATUS.md](progress/LAB1_STATUS.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [ANALYSIS_ANSWERS.md](ANALYSIS_ANSWERS.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-14T13:55:00+07:00
-- **Last Updated**: 2026-12-23T07:40:00+07:00
+- **Last Updated**: 2026-12-23T17:03:00+07:00
 
 `[STATUS: ACTIVE]`
 
@@ -75,6 +75,8 @@ Theo phân công tại [REQUIREMENT.md §6](REQUIREMENT.md#6-phân-chia-3-phase)
 | 22 | [RL_QA_NOTES.md](RL_QA_NOTES.md) | Ghi chú Hỏi–Đáp RL, MDP & DP | Tổng hợp gọn 8 câu hỏi–đáp cốt lõi (phiên `2026-12-17` & `2026-12-21`: PE/PI, 2 cách giải PI, `vòng ngoài` vs `sweep`, log scale, 5 biểu đồ 4.4–4.5, `eps`, tối ưu `(x, v)`) | `[STATUS: ACTIVE]` (`2026-12-21`) |
 | 23 | [questions/README.md](questions/README.md) | Ngân hàng câu hỏi 3 Phase | Phân công độc lập `PHASE{1,2,3}_QUESTIONS.md` theo chuẩn 70/30 + highlight & chấm Rate dễ bị cô hỏi | `[STATUS: ACTIVE]` (`2026-12-21`) |
 | 24 | [infographic/DP_FLOW/CONTENT.md](infographic/DP_FLOW/CONTENT.md) | Infographic & lời thuyết trình | Ảnh tổng quan 4 chặng [mdp_dp_pipeline.png](infographic/DP_FLOW/mdp_dp_pipeline.png) kèm kịch bản thuyết trình ~45s & bảng Input → Output | `[STATUS: ACTIVE]` (`2026-12-21`) |
+| 25 | [SCRIPT_DATA_FLOW.md](SCRIPT_DATA_FLOW.md) | Sổ soi biến luồng code (`src/`) | Trace kiểu Debugger Watch (`IN → VARS → OUT` + `Used by`) với giá trị & shape thật qua đủ 7 file trong `src/` (`bins=10`, `500k` mẫu, `seed=42`, ô `5595`) | `[STATUS: ACTIVE]` (`2026-12-23`) |
+| 26 | [infographic/SCRIPT_DATA_FLOW/CONTENT.md](infographic/SCRIPT_DATA_FLOW/CONTENT.md) | Prompt & kịch bản Infographic luồng biến | Quy hoạch 3 ảnh 16:9 đồng bộ Style Lock + 3 Prompt tối giản chữ cho AI tạo ảnh ngoài + lời thuyết trình ~15s/ảnh | `[STATUS: ACTIVE]` (`2026-12-23`) |
 
 ---
 
