@@ -6,7 +6,7 @@
 - **Detailed Plan**: §0 Mạch dữ liệu tổng · §1 `agents.py` (Phase 1 Random) · §2 `discretizer.py` · §3 `empirical_model.py` · §4 `mdp.py` · §5 `dynamic_programming.py` · §6 `agents.py` (Phase 3 Eval) & `plots.py` · §7 `main.py` (`Lab1Pipeline`).
 - **References**: [src/README.md](../src/README.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [main.py](../src/main.py), [discretizer.py](../src/discretizer.py), [empirical_model.py](../src/empirical_model.py), [mdp.py](../src/mdp.py), [dynamic_programming.py](../src/dynamic_programming.py), [agents.py](../src/agents.py), [plots.py](../src/plots.py), [summary.json](../experiments/lab1_core/results/summary.json), [test_core.py](../tests/test_core.py), [SCRIPT_DATA_FLOW Infographic](infographic/SCRIPT_DATA_FLOW/CONTENT.md).
 - **Created**: 2026-12-23T16:35:00+07:00
-- **Last Updated**: 2026-12-23T16:56:00+07:00
+- **Last Updated**: 2026-12-23T17:13:00+07:00
 
 `[STATUS: ACTIVE]`
 
@@ -20,7 +20,7 @@
 - [3. `empirical_model.py` — `Transitions`, `TransitionSampler`, `EmpiricalModel`](#3-empirical_modelpy--transitions-transitionsampler-empiricalmodel)
 - [4. `mdp.py` — `MDP`](#4-mdppy--mdp)
 - [5. `dynamic_programming.py` — `Solution`, `DPSolver`, `ValueIteration`, `PolicyIteration`](#5-dynamic_programmingpy--solution-dpsolver-valueiteration-policyiteration)
-- [6. `agents.py` (`PolicyAgent`) & `plots.py`](#6-agentspy-policyagent--plotspy)
+- [6. Inference (`PolicyAgent`), Evaluation (`self.evaluate`) & `plots.py`](#6-inference-policyagent-evaluation-selfevaluate--plotspy)
 - [7. `main.py` — `Lab1Pipeline` (Ghép toàn bộ luồng)](#7-mainpy--lab1pipeline-ghép-toàn-bộ-luồng)
 
 ---
@@ -282,26 +282,73 @@ OUT (dataclass Solution):
 
 ---
 
-## 6. `agents.py` (`PolicyAgent`) & `plots.py`
+## 6. Inference (`PolicyAgent`), Evaluation (`self.evaluate`) & `plots.py`
 
-### `PolicyAgent` — [agents.py:38](../src/agents.py#L38)
+### 6.1. `PolicyAgent` (Inference tra bảng $O(1)$) — [agents.py:38](../src/agents.py#L38)
 - **Used by:** `main.py:145`, `test_core.py`
 
 ```python
-# __init__(discretizer, policy)
-VARS: self.discretizer = StateDiscretizer(10, ...),  self.policy = (10001,) int64
+# __init__(discretizer, policy) — bỏ hết P, R, V, Q; chỉ giữ bộ chia ô & bảng policy
+VARS:
+  self.discretizer = StateDiscretizer(bins=10, ...)
+  self.policy      = shape (10001,), int64     # mỗi ô 0..9999 lưu đúng 0 (trái) hoặc 1 (phải)
 
-# act(obs) — chạy 1 bước inference O(1) trên CartPole-v1 thật
+# act(obs) — chạy mỗi bước trên CartPole-v1 thật
 IN:   obs = array([ 0.0274, -0.0061,  0.0359,  0.0197], dtype=float32)   # ván 0, step 0 (seed=42)
-VARS: s   = discretizer.encode(obs) = 5455                               # decode -> (5, 4, 5, 5)
-OUT:  int(self.policy[5455]) = 1                                         # đẩy PHẢI
-
-# Khi cho vào play_episodes(env, PolicyAgent, episodes=100, seed=42):
-OUT:  returns = array([217., 370., 408., 500., 231., ...])               # shape (100,), float64
-      # min = 157, max = 500, mean = 329.22 ± 114.09 (theo summary.json)
+VARS: s   = self.discretizer.encode(obs) = np.int64(5455)                # decode -> (5, 4, 5, 5)
+OUT:  int(self.policy[5455]) = 1                                         # đẩy PHẢI -> truyền vào env.step(1)
 ```
 
-### `plots.py` — [plots.py:1](../src/plots.py#L1)
+### 6.2. `Lab1Pipeline.evaluate(solutions)` → `play_episodes(...)` — [main.py:140](../src/main.py#L140), [agents.py:67](../src/agents.py#L67)
+- **Used by:** `main.py:68` (`"evaluation": self.evaluate(solutions)`)
+
+```python
+IN:
+  solutions = {
+    "VI":           Solution(policy=(10001,) int64, ...),
+    "PI (lặp)":     Solution(policy=(10001,) int64, ...),
+    "PI (giải hệ)": Solution(policy=(10001,) int64, ...),
+  }
+  episodes  = self.dp_config["eval_episodes"] = 100
+  self.seed = 42
+
+VARS (bên trong evaluate):
+  # 1) Bọc 4 agent vào chung 1 dict (main.py:144-145)
+  agents = {
+    "Random":       RandomAgent(Discrete(2), seed=42),
+    "VI":           PolicyAgent(discretizer, solutions["VI"].policy),
+    "PI (lặp)":     PolicyAgent(discretizer, solutions["PI (lặp)"].policy),
+    "PI (giải hệ)": PolicyAgent(discretizer, solutions["PI (giải hệ)"].policy),
+  }
+
+  # 2) Với từng agent, gọi play_episodes(env, agent, 100, seed=42) (agents.py:67-78)
+  #    Lặp i = 0..99, ván i luôn reset(seed = 42 + i) -> cả 4 agent thi chung 100 thế cờ giống hệt nhau:
+  #      obs, _ = env.reset(seed = 42 + i)
+  #      while not done:
+  #        a = agent.act(obs)                                  # Inference: obs -> s -> policy[s]
+  #        obs, reward, terminated, truncated, _ = env.step(a) # bước tiếp trên CartPole thật
+  #        returns[i] += 1.0                                   # cộng thưởng (+1 mỗi bước sống)
+  #        done = terminated or truncated                      # thua (|x|>2.4 / |θ|>12°) hoặc chạm 500
+  returns = {
+    "Random":       array([30.,  46.,  30.,  24.,  28., ...]),  # shape (100,), float64
+    "VI":           array([217., 370., 408., 500., 231., ...]), # shape (100,), float64 (min=157, max=500)
+    "PI (lặp)":     array([217., 370., 408., 500., 231., ...]), # y hệt VI (vì policy trùng 100% + chung seed)
+    "PI (giải hệ)": array([217., 370., 408., 500., 231., ...]), # y hệt VI
+  }
+
+  # 3) Vẽ boxplot so sánh 4 phân bố (main.py:150)
+  plots.plot_comparison(returns, "experiments/lab1_core/plots/dp_vs_random.png")
+
+OUT (trả về dict gán vào summary["evaluation"] ở main.py:68):
+  {
+    "Random":       {"mean": 25.22,  "std": 14.1157,  "episodes": 100},
+    "VI":           {"mean": 329.22, "std": 114.0865, "episodes": 100},
+    "PI (lặp)":     {"mean": 329.22, "std": 114.0865, "episodes": 100},
+    "PI (giải hệ)": {"mean": 329.22, "std": 114.0865, "episodes": 100},
+  }
+```
+
+### 6.3. `plots.py` — [plots.py:1](../src/plots.py#L1)
 - **Used by:** `main.py:88`, `main.py:132`, `main.py:150`
 
 ```python
