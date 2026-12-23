@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Lab Layout; §6 Implementation & Reproduction.
 - **References**: [Assignment](../../docs/assignments/Lab1.pdf), [requirements](docs/REQUIREMENT.md), [Q&A](docs/QUESTIONS.md), [definition](../../docs/DEFINE.md), [design](../../docs/DESIGN.md), [audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md), [reporting rules](../../agents/rules/RESULTS_REPORTING.md).
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-22T01:55:00+07:00
+- **Last Updated**: 2026-12-23T07:40:00+07:00
 
 ---
 
@@ -61,7 +61,7 @@
 ## 5. Lab Layout
 
 - [Code](src/), [tests](tests/), [walkthrough notebook (bản hoàn chỉnh chuẩn)](notebooks/01_lab1_foundations_walkthrough.ipynb), [basic concepts notebook (bản cơ bản học hiểu)](notebooks/02_lab1_basic_concepts.ipynb), [Phase 1–3 CSR config](configs/config_lab1_csr.yaml), [Phase 3 study config](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
-- Reports: [Requirements](docs/REQUIREMENT.md), [Minimum knowledge guide](docs/LAB1_KNOWLEDGE.md), [RL/MDP Q&A notes](docs/RL_QA_NOTES.md), [3-Phase oral Q&A bank](docs/questions/README.md), [Pipeline infographic & script](docs/infographic/DP_FLOW/CONTENT.md), [Phase 1 report](docs/PHASE1_REPORT.md), [Phase 2 report](docs/PHASE2_REPORT.md), [Phase 3 CSR DP report](docs/PHASE3_REPORT.md), [Q&A](docs/QUESTIONS.md), [Final report (Markdown)](docs/FINAL_REPORT.md), [Standalone HTML report](docs/FINAL_REPORT.html), [Input/Output & artifact map](docs/INPUT_OUTPUT.md), [Phase 3 3-seed study answers](docs/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md), and [formal Phase 1–2 audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
+- Reports: [Requirements](docs/REQUIREMENT.md), [Minimum knowledge guide](docs/LAB1_KNOWLEDGE.md), [RL/MDP Q&A notes](docs/RL_QA_NOTES.md), [3-Phase oral Q&A bank](docs/questions/README.md), [Pipeline infographic & script](docs/infographic/DP_FLOW/CONTENT.md), [Phase 1 report](docs/PHASE1_REPORT.md), [Phase 2 report](docs/PHASE2_REPORT.md), [Phase 3 CSR DP report](docs/PHASE3_REPORT.md), [Q&A](docs/QUESTIONS.md), [Final report (Markdown)](docs/FINAL_REPORT.md), [Standalone HTML report](docs/FINAL_REPORT.html), [Presentation slide deck](docs/FINAL_REPORT_SLIDE.html), [Input/Output & artifact map](docs/INPUT_OUTPUT.md), [Phase 3 3-seed study answers](docs/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md), and [formal Phase 1–2 audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
 - Result indices: [Phase 1 results & demo media index](experiments/random_baseline/results/README.md), [Phase 2 model audit results index](experiments/phase2_model_audit/results/README.md), [Phase 3 CSR DP results index](experiments/phase3_dp/results/README.md), and [Phase 3 study results index](experiments/lab1_foundations/results/README.md).
 
 ---
@@ -81,6 +81,8 @@ python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_hud_config_terminate -
 python -m labs.lab1_rl_foundations.src.demo.demo_mountain_car_hud_config_terminate --mode all --episodes 3
 # Phase 3 DP policy inference HUD demo (NB=10: Random vs VI vs PI-iter vs PI-spsolve):
 python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_dp_inference --policy all --episodes 2
+# DP winning >500 steps without truncation (seed=110 -> 2,061 steps):
+python -m labs.lab1_rl_foundations.src.demo.demo_cartpole_dp_inference --policy vi --episodes 1 --seed 110 --no-truncate --pause 2.5
 
 # Phase 2: 500k uniform Model-Based MDP audit across 6 NB grids & 5 sample budgets (no DP/VI)
 python -m labs.lab1_rl_foundations.src.run_phase2_audit --sampling uniform --seed 42

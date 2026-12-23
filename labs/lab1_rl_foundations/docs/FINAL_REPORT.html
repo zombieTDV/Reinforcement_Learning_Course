@@ -924,7 +924,13 @@ env.close()</code></pre>
         <div class="qa-a">
           <strong>Random vs VI vs PI-iter vs PI-spsolve</strong> (<a href="../src/demo/demo_cartpole_dp_inference.py" style="color:var(--primary); font-weight:600;"><code>src/demo/demo_cartpole_dp_inference.py</code></a>):
           Demo: <a href="../experiments/phase3_dp/media/inference_3_algorithms.mp4"><code>../experiments/phase3_dp/media/inference_3_algorithms.mp4</code></a>
-          <em>(cả 3 phương pháp DP cho quỹ đạo y hệt nhau, giữ gậy đứng vững và vượt xa Random Agent)</em>
+          <em>(cả 3 phương pháp DP cho quỹ đạo y hệt nhau, giữ gậy đứng vững và vượt xa Random Agent)</em><br>
+          <strong>DP thắng chạm trần 500 bước (<code>truncated</code>)</strong>:
+          Demo: <a href="../experiments/phase3_dp/media/win_at_500step.mp4"><code>../experiments/phase3_dp/media/win_at_500step.mp4</code></a>
+          <em>(chiến lược NB = 10 giữ gậy đứng trọn vẹn 500/500 bước)</em><br>
+          <strong>DP vượt mốc 500 bước (<code>--no-truncate</code>, <code>seed = 110</code>)</strong>:
+          Demo: <a href="../experiments/phase3_dp/media/over_500step_no_truncate.mp4"><code>../experiments/phase3_dp/media/over_500step_no_truncate.mp4</code></a>
+          <em>(bỏ giới hạn 500 bước — sống tới 2,061 bước trước khi xe trôi vượt biên |x| &gt; 2.40, gậy vẫn đứng)</em>
         </div>
       </div>
     </section>

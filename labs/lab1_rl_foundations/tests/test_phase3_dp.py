@@ -212,23 +212,32 @@ def test_demo_media_html_and_notebook_integrity() -> None:
         assert v.is_file()
         assert v.stat().st_size > 100_000
 
-    p3_video = LAB_ROOT / "experiments" / "phase3_dp" / "media" / "inference_3_algorithms.mp4"
-    assert p3_video.is_file()
-    assert p3_video.stat().st_size > 100_000
+    p3_videos = (
+        "inference_3_algorithms.mp4",
+        "win_at_500step.mp4",
+        "over_500step_no_truncate.mp4",
+    )
+    for mp4_name in p3_videos:
+        p3_video = LAB_ROOT / "experiments" / "phase3_dp" / "media" / mp4_name
+        assert p3_video.is_file()
+        assert p3_video.stat().st_size > 100_000
 
-    html_path = LAB_ROOT / "docs" / "FINAL_REPORT.html"
-    assert html_path.is_file()
-    html_text = html_path.read_text(encoding="utf-8")
-    assert "$" not in html_text
-    for mp4_name in expected_videos:
-        assert mp4_name in html_text
-    assert "experiments/phase3_dp/media/inference_3_algorithms.mp4" in html_text
+    for html_name in ("FINAL_REPORT.html", "FINAL_REPORT_SLIDE.html"):
+        html_path = LAB_ROOT / "docs" / html_name
+        assert html_path.is_file()
+        html_text = html_path.read_text(encoding="utf-8")
+        assert "$" not in html_text
+        for mp4_name in expected_videos:
+            assert mp4_name in html_text
+        for mp4_name in p3_videos:
+            assert f"experiments/phase3_dp/media/{mp4_name}" in html_text
 
     final_md = (LAB_ROOT / "docs" / "FINAL_REPORT.md").read_text(encoding="utf-8")
     for mp4_name in expected_videos:
         assert mp4_name in final_md
     assert "infographic/DP_FLOW/mdp_dp_pipeline.png" in final_md
-    assert "../experiments/phase3_dp/media/inference_3_algorithms.mp4" in final_md
+    for mp4_name in p3_videos:
+        assert f"../experiments/phase3_dp/media/{mp4_name}" in final_md
 
     nb_path = LAB_ROOT / "notebooks" / "01_lab1_foundations_walkthrough.ipynb"
     assert nb_path.is_file()
@@ -236,7 +245,8 @@ def test_demo_media_html_and_notebook_integrity() -> None:
     for mp4_name in expected_videos:
         assert mp4_name in nb_raw
     assert "../docs/infographic/DP_FLOW/mdp_dp_pipeline.png" in nb_raw
-    assert "../experiments/phase3_dp/media/inference_3_algorithms.mp4" in nb_raw
+    for mp4_name in p3_videos:
+        assert f"../experiments/phase3_dp/media/{mp4_name}" in nb_raw
     nb = json.loads(nb_raw)
     assert len(nb["cells"]) >= 8
     first_cell_text = "".join(nb["cells"][0]["source"])
