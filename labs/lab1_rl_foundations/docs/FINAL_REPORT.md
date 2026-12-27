@@ -3,10 +3,10 @@
 - **Motivation/Background**: Cung cấp phiên bản Markdown chuẩn hóa, ngắn gọn và trực quan tương ứng hoàn toàn với [FINAL_REPORT.html](FINAL_REPORT.html) để người chấm bài và thành viên đọc trực tiếp ngay trên GitHub / IDE mà vẫn giữ trọn số liệu, biểu đồ, bảng so sánh và đường dẫn video demo của Phase 1–3.
 - **Purpose**: Trả lời trực diện, ngắn gọn, dễ hiểu toàn bộ câu hỏi trong [REQUIREMENT.md](REQUIREMENT.md) dựa trên kết quả thực nghiệm Phase 1 – Phase 3 (`CartPole-v1` & `MountainCar-v0`, `seed = 42`).
 - **Overview Pipeline**: Tổng hợp trực tiếp từ các hiện vật đã nghiệm thu ở [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md) và ánh xạ đầy đủ nguồn/đích tại [INPUT_OUTPUT.md](INPUT_OUTPUT.md).
-- **Detailed Plan**: Tổng quan KPI · §1 Cài đặt thư viện · §2 Môi trường `CartPole-v1` & `MountainCar-v0` (HUD & Video demo) · §3 Random Agent · §4 MDP & Dynamic Programming (`4.1`–`4.5`) · §5 Phân tích bản chất thuật toán (5 câu trọng tâm).
-- **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [basic_gym_pipeline.py](../legacy/demo/basic_gym_pipeline.py), [demo_cartpole_dp_inference.py](../legacy/demo/demo_cartpole_dp_inference.py), [infographic/DP_FLOW/CONTENT.md](infographic/DP_FLOW/CONTENT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [FINAL_REPORT_SLIDE.html](FINAL_REPORT_SLIDE.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **Detailed Plan**: Tổng quan KPI · §1 Cài đặt thư viện · §2 Môi trường `CartPole-v1` & `MountainCar-v0` (HUD & Video demo) · §3 Random Agent · §4 MDP & Dynamic Programming (`4.1` Bins · `4.2` Samples · `4.3` MDP · `4.4` DP: Thuật toán & Đánh giá) · §5 Phân tích bản chất thuật toán (5 câu trọng tâm).
+- **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [basic_gym_pipeline.py](../legacy/demo/basic_gym_pipeline.py), [demo_cartpole_dp_inference.py](../legacy/demo/demo_cartpole_dp_inference.py), [infographic/DP_FLOW/CONTENT.md](infographic/DP_FLOW/CONTENT.md), [infographic/MDP_result/CONTENT.md](infographic/MDP_result/CONTENT.md), [infographic/DP_OUTPUT/CONTENT.md](infographic/DP_OUTPUT/CONTENT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [FINAL_REPORT_SLIDE.html](FINAL_REPORT_SLIDE.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T13:28:00+07:00
-- **Last Updated**: 2026-12-23T07:40:00+07:00
+- **Last Updated**: 2026-12-27T22:25:00+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -22,11 +22,12 @@
 - [2. Môi trường CartPole-v1 & MountainCar-v0](#2-môi-trường-cartpole-v1--mountaincar-v0)
 - [3. Random Agent & Quy trình RL (200 ván, seed = 42)](#3-random-agent--quy-trình-rl-200-ván-seed--42)
 - [4. MDP & Dynamic Programming cho CartPole-v1](#4-mdp--dynamic-programming-cho-cartpole-v1)
-  - [4.1. Mô hình hóa CartPole dưới dạng MDP](#41-mô-hình-hóa-cartpole-dưới-dạng-mdp)
-  - [4.2. Rời rạc hóa trạng thái (State Discretization)](#42-rời-rạc-hóa-trạng-thái-state-discretization)
-  - [4.3. Xây dựng Model-Based MDP từ Samples (500,000 bước mẫu lấy đều, seed = 42)](#43-xây-dựng-model-based-mdp-từ-samples-500000-bước-mẫu-lấy-đều-seed--42)
-  - [4.4. Áp dụng Dynamic Programming (Value Iteration vs Policy Iteration)](#44-áp-dụng-dynamic-programming-value-iteration-vs-policy-iteration)
-  - [4.5. Đánh giá & So sánh Policy DP vs Random Agent (chơi trên CartPole-v1 thật, 100 ván)](#45-đánh-giá--so-sánh-policy-dp-vs-random-agent-chơi-trên-cartpole-v1-thật-100-ván)
+  - [4.1. Rời rạc hóa trạng thái — Bins (State Discretization)](#41-rời-rạc-hóa-trạng-thái--bins-state-discretization)
+  - [4.2. Thu thập & Kiểm định Samples (Config & Result — 500,000 bước, seed = 42)](#42-thu-thập--kiểm-định-samples-config--result--500000-bước-seed--42)
+  - [4.3. Mô hình hóa & Xây dựng Mô hình MDP (P 3D · R 2D · CSR)](#43-mô-hình-hóa--xây-dựng-mô-hình-mdp-p-3d--r-2d--csr)
+  - [4.4. Dynamic Programming: Thuật toán (VI vs PI) & Đánh giá vs Random Agent](#44-dynamic-programming-thuật-toán-vi-vs-pi--đánh-giá-vs-random-agent)
+    - [4.4.1. Thuật toán Value Iteration vs Policy Iteration](#441-thuật-toán-value-iteration-vs-policy-iteration)
+    - [4.4.2. Đánh giá & So sánh Policy DP vs Random Agent (CartPole-v1 thật, 100 ván)](#442-đánh-giá--so-sánh-policy-dp-vs-random-agent-cartpole-v1-thật-100-ván)
 - [5. Phân tích bản chất thuật toán (5 câu trọng tâm)](#5-phân-tích-bản-chất-thuật-toán-5-câu-trọng-tâm)
 
 ---
@@ -152,33 +153,22 @@ env.close()
 
 ![Infographic luồng Sample -> Model-Based MDP -> Dynamic Programming -> Play (CartPole-v1, NB = 10)](infographic/DP_FLOW/mdp_dp_pipeline.png)
 
-### 4.1. Mô hình hóa CartPole dưới dạng MDP
-
-Một MDP được định nghĩa bởi bộ 5 **$(S, A, P, R, \gamma)$**, với **mục tiêu** là tìm **policy tối ưu $\pi^*(a \mid s)$** *(dạng bảng tất định $\pi^*(s) \to a$)* cực đại hóa tổng phần thưởng kỳ vọng chiết khấu $\mathbb{E}\big[\sum_{k \ge 0} \gamma^k r_{t+k}\big]$:
-
-- **$S$ (Trạng thái):** vector 1D gồm `4` số thực liên tục `[x, v, θ, ω]` (kết thúc `TERM` khi vượt biên `|x| > 2.4` hoặc gậy đổ `|θ| > 12°`).
-- **$A$ (Hành động):** rời rạc `{0: Trái, 1: Phải}`.
-- **$P(s' \mid s, a)$ (Luật chuyển trạng thái):** ẩn trong bộ mô phỏng vật lý CartPole → rời rạc hóa và ước lượng $\hat{P}$ từ `500k` mẫu ở Mục 4.3.
-- **$R(s, a)$ (Phần thưởng):** `+1 / bước` giữ gậy đứng (`0` tại `TERM`).
-- **$\gamma$ (Hệ số chiết khấu):** `0.99`.
-- **Vì sao CartPole không phải MDP hữu hạn?** Vì 4 thông số trạng thái đều là **số thực liên tục** nên có vô số tình huống khác nhau, không thể đếm hay liệt kê thành một bảng hữu hạn.
-- **Vì sao không áp dụng trực tiếp DP được?** DP dạng bảng cần 2 điều kiện mà CartPole không có sẵn: **(1) danh sách trạng thái hữu hạn** để lập bảng tính điểm, và **(2) biết trước luật chuyển trạng thái** sau mỗi hành động.
-
-### 4.2. Rời rạc hóa trạng thái (State Discretization)
+### 4.1. Rời rạc hóa trạng thái — Bins (State Discretization)
 
 ```text
 Giới hạn 4 chiều (vị trí ±2.4 · tốc độ ±3 · góc ±12° · tốc độ góc ±3)
   → Chia đều thành NB khoảng (gán mỗi chiều 1 số thứ tự)
   → Gộp thành 1 mã ô duy nhất: 0 .. NB^4 - 1 + 1 ô thua (TERM)
-  → Ví dụ 10 bins: 10,000 ô thường + 1 ô thua
+  → Ví dụ 10 bins: 10,000 ô thường + 1 ô thua (|S| = 10,001)
 ```
 
 - **Nếu tăng số bins thì điều gì xảy ra?** Khoảng giá trị của mỗi ô (*state range*) thu nhỏ lại giúp mô tả trạng thái chi tiết hơn, nhưng tổng số trạng thái $S = NB^4$ tăng vọt theo lũy thừa bậc 4 (**`256 → 10,000 → 38,416 → 104,976` ô**), kéo theo bộ nhớ lưu trữ, thời gian tính toán và nhu cầu dữ liệu mẫu tăng theo cấp số mũ.
-- **Trade-off độ chính xác vs chi phí tính toán?** **Tỉ lệ thuận — đánh đổi trực tiếp theo số bins:** Muốn **tăng độ chính xác** thì tăng số bins để thu nhỏ *state range*, giúp mô hình phân biệt nhiều trạng thái hơn, nắm rõ các trạng thái liên hệ với nhau thế nào và chọn hành động chính xác hơn; nhưng đổi lại số trạng thái phình lớn ($NB^4$) làm **chi phí tính toán và lưu trữ tăng cao**. Ngược lại, ít bins giúp tính nhẹ nhưng ô quá rộng làm mất chi tiết. *(Kiểm chứng định lượng ở Mục 4.3–4.5.)*
+- **Trade-off độ chính xác vs chi phí tính toán?** **Tỉ lệ thuận — đánh đổi trực tiếp theo số bins:** Muốn **tăng độ chính xác** thì tăng số bins để thu nhỏ *state range*, giúp mô hình phân biệt nhiều trạng thái hơn, nắm rõ các trạng thái liên hệ với nhau thế nào và chọn hành động chính xác hơn; nhưng đổi lại số trạng thái phình lớn ($NB^4$) làm **chi phí tính toán và lưu trữ tăng cao**. Ngược lại, ít bins giúp tính nhẹ nhưng ô quá rộng làm mất chi tiết. *(Kiểm chứng định lượng ở Mục 4.2–4.4.)*
 
-### 4.3. Xây dựng Model-Based MDP từ Samples (500,000 bước mẫu lấy đều, seed = 42)
+### 4.2. Thu thập & Kiểm định Samples (Config & Result — 500,000 bước, seed = 42)
 
-- **Config:** [`configs/config_lab1_csr.yaml`](../configs/config_lab1_csr.yaml) · **Code:** [`legacy/model_audit.py`](../legacy/model_audit.py) (`sample_cartpole_transitions` → `StateDiscretizer` → `build_empirical_model_audit`) · **Run:** `python -m labs.lab1_rl_foundations.legacy.run_phase2_audit`
+#### Config thu thập mẫu
+- **Config:** [`configs/config_lab1_csr.yaml`](../configs/config_lab1_csr.yaml) · **Code:** [`src/empirical_model.py`](../src/empirical_model.py) & [`legacy/model_audit.py`](../legacy/model_audit.py) (`sample_cartpole_transitions` → `StateDiscretizer` → `build_empirical_model_audit`) · **Run:** `python -m labs.lab1_rl_foundations.legacy.run_phase2_audit`
 - **Nơi lưu Samples & MDP:** `experiments/phase2_model_audit/results/cartpole_500k.npz` (`500k` dòng `(s, a, r, s', terminated)`, ~`15.1 MB`, `.gitignore`; metadata ở [`cartpole_500k.meta.json`](../experiments/phase2_model_audit/results/cartpole_500k.meta.json)) & `nb_<NB>/{counts_a0, counts_a1, n_sa}.npz`.
 
 | Tham số | Giá trị | Ý nghĩa |
@@ -189,7 +179,7 @@ Giới hạn 4 chiều (vị trí ±2.4 · tốc độ ±3 · góc ±12° · t�
 | `bins` | `4, 6, 8, 10, 14, 18` | 6 độ mịn lưới đánh giá song song |
 | `bounds` (4 chiều) | `x: ±2.4`, `v: ±3.0`, `θ: ±12°`, `ω: ±3.0` | Biên cắt trước khi chia bin |
 
-$$\hat{P}(s' \mid s, a) = \frac{\text{Số lần đi } (s, a \to s')}{\text{Tổng số lần gặp } (s, a)}, \qquad \hat{R}(s, a) = 1.000 \text{ (mọi cặp đã gặp)}$$
+#### Result kiểm định 6 mức Bins (`500k` mẫu)
 
 | Số bins | Tổng số ô | TB mẫu / cặp | Độ phủ (Coverage) | Ô ít mẫu nhất | Điểm mô phỏng (10k ván) | Dừng do gặp ô trống |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -209,7 +199,26 @@ $$\hat{P}(s' \mid s, a) = \frac{\text{Số lần đi } (s, a \to s')}{\text{Tổ
 - **Cần bao nhiêu samples để ước lượng tốt?** Cần trung bình từ **5 mẫu/cặp** để phủ gần kín (`~99.3%`), và từ **25 mẫu/cặp** để phủ **100% không còn ô trống**. Với 500k mẫu chỉ lưới tối đa **`10 bins`** đạt mức này (lưới 18 bins cần tới **`~5.25 triệu mẫu`**).
 - **Model ước lượng có chính xác không?** **Chỉ là bản xấp xỉ, không tuyệt đối.** Điểm thưởng ước lượng đúng 100% (vì luôn `+1`), còn luật chuyển trạng thái bị lệch do **gộp ô quá thô** ở lưới nhỏ (chết sớm hơn game thật `22.3` bước) và **thiếu dữ liệu** ở 18 bins (`81.8%` ván dừng vì gặp ô trống).
 
-### 4.4. Áp dụng Dynamic Programming (Value Iteration vs Policy Iteration)
+### 4.3. Mô hình hóa & Xây dựng Mô hình MDP (P 3D · R 2D · CSR)
+
+Một MDP được định nghĩa bởi bộ 5 **$(S, A, P, R, \gamma)$**, với **mục tiêu** là tìm **policy tối ưu $\pi^*(a \mid s)$** *(dạng bảng tất định $\pi^*(s) \to a$)* cực đại hóa tổng phần thưởng kỳ vọng chiết khấu $\mathbb{E}\big[\sum_{k \ge 0} \gamma^k r_{t+k}\big]$:
+
+- **$S$ (Trạng thái):** sau khi rời rạc hóa `10 bins` ở Mục 4.1 → `10,000` ô sống (`0..9999`) + `1` ô thua `TERM = 10,000` (`|S| = 10,001`).
+- **$A$ (Hành động):** rời rạc `{0: Trái, 1: Phải}` (`|A| = 2`).
+- **$P(s' \mid s, a)$ (Luật chuyển trạng thái):** ước lượng từ `500k` mẫu ở Mục 4.2 thành **khối 3D `|A| × 10,001²`** (`2` lát hình vuông `10,001 × 10,001`), lưu nén thưa **CSR** (`99.93%` bằng `0` → giảm từ `~800 MB` xuống **`< 1 MB`**, truy cập `P[a][s, s']`).
+- **$R(s, a)$ (Phần thưởng):** bảng **2D `10,001 × |A|`** nhận `+1.0` mỗi bước sống (`0.0` tại hàng `TERM`).
+- **$\gamma$ (Hệ số chiết khấu):** `0.99`.
+
+$$\hat{P}(s' \mid s, a) = \frac{\text{Số lần đi } (s, a \to s')}{\text{Tổng số lần gặp } (s, a)}, \qquad \hat{R}(s, a) = 1.000 \text{ (mọi cặp đã gặp; } 0 \text{ tại TERM)}$$
+
+![Infographic cấu trúc mô hình MDP (NB = 10): khối 3D P(s'|s,a) |A| x 10,001², bảng 2D R(s,a) 10,001 x |A|, và nén thưa CSR < 1 MB](infographic/MDP_result/img.png)
+
+- **Vì sao CartPole gốc không phải MDP hữu hạn?** Vì 4 thông số trạng thái `[x, v, θ, ω]` là **số thực liên tục** nên có vô số tình huống, không thể liệt kê thành bảng hữu hạn trước khi rời rạc hóa.
+- **Vì sao không áp dụng trực tiếp DP trên môi trường gốc?** DP dạng bảng cần 2 điều kiện: **(1) tập trạng thái hữu hạn** (giải quyết bằng `bins` ở Mục 4.1) và **(2) biết trước bảng chuyển $P(s'\mid s,a)$** (ước lượng từ `500k` mẫu ở Mục 4.2 → đóng gói thành `MDP` CSR ở đây).
+
+### 4.4. Dynamic Programming: Thuật toán (VI vs PI) & Đánh giá vs Random Agent
+
+#### 4.4.1. Thuật toán Value Iteration vs Policy Iteration
 
 - **Value Iteration (VI)** *(dừng khi $\max_s |V_{k+1}(s) - V_k(s)| < \varepsilon$)*:
   $$V_{k+1}(s) = \max_a \sum_{s'} \hat{P}(s' \mid s, a)\big[\hat{R}(s, a) + \gamma V_k(s')\big], \qquad \pi^*(s) = \arg\max_a \sum_{s'} \hat{P}(s' \mid s, a)\big[\hat{R}(s, a) + \gamma V^*(s')\big]$$
@@ -219,6 +228,8 @@ $$\hat{P}(s' \mid s, a) = \frac{\text{Số lần đi } (s, a \to s')}{\text{Tổ
   - **Policy Improvement:** $\pi'(s) = \arg\max_a \sum_{s'} \hat{P}(s' \mid s, a)\big[\hat{R}(s, a) + \gamma V^\pi(s')\big]$
 
 - **Kiểm chứng:** Bài toán mẫu 2 trạng thái khớp chuẩn ✓ · Lặp vs Giải trực tiếp sai lệch `< 0.00001` ✓ · Chiến lược VI & PI khớp `100%` (`10 bins`) và `99.97%` (`14 bins`) ✓ · Đo RAM thật trên 3 tiến trình độc lập.
+
+![Infographic 3 bảng đầu ra của Dynamic Programming (NB = 10): V* (1D) -> R + γP·V -> Q* (2D) -> argmax -> π* (1D, O(1) PLAY) qua ô 5595](infographic/DP_OUTPUT/img.png)
 
 | Số bins | Phương pháp | Số vòng ngoài | Tổng lượt quét | Thời gian chạy (3 lần) | RAM đỉnh (tăng thêm) | Chi phí / vòng |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -238,7 +249,7 @@ $$\hat{P}(s' \mid s, a) = \frac{\text{Số lần đi } (s, a \to s')}{\text{Tổ
 - **Q1. Phương pháp nào hội tụ nhanh hơn?** **Theo số vòng đổi chiến lược:** PI ít hơn hẳn (chỉ `8` vòng so với `969` vòng của VI). **Theo thời gian chạy thật:** **VI nhanh nhất** (`0.905s` / `4.24s`), sát sau là PI lặp (`1.015s` / `6.31s`); còn PI giải trực tiếp chậm nhất (**chậm hơn VI `11×–28×`**).
 - **Q2. Phương pháp nào tốn tài nguyên hơn?** **PI giải trực tiếp (`spsolve`) tốn tài nguyên nhất:** ngốn `227.3 MB` (`10 bins`) rồi vọt lên `516.5 MB` (`+389 MB`) và `10.9 giây/vòng` ở `14 bins` vì bảng trung gian khi giải hệ phương trình 4 chiều bị phình dày rất mạnh (LU fill-in). **VI nhẹ nhất.**
 
-### 4.5. Đánh giá & So sánh Policy DP vs Random Agent (chơi trên CartPole-v1 thật, 100 ván)
+#### 4.4.2. Đánh giá & So sánh Policy DP vs Random Agent (CartPole-v1 thật, 100 ván)
 
 | Tiêu chí | Kết quả nổi bật | Chi tiết |
 | :--- | :---: | :--- |

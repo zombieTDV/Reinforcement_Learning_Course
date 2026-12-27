@@ -200,6 +200,14 @@ def test_demo_media_html_and_notebook_integrity() -> None:
     assert infographic_png.is_file()
     assert infographic_png.read_bytes().startswith(PNG_MAGIC)
 
+    mdp_result_png = LAB_ROOT / "docs" / "infographic" / "MDP_result" / "img.png"
+    assert mdp_result_png.is_file()
+    assert mdp_result_png.read_bytes().startswith(PNG_MAGIC)
+
+    dp_output_png = LAB_ROOT / "docs" / "infographic" / "DP_OUTPUT" / "img.png"
+    assert dp_output_png.is_file()
+    assert dp_output_png.read_bytes().startswith(PNG_MAGIC)
+
     expected_videos = (
         "cart_poly_no_truncate.mp4",
         "cart_poly_truncate.mp4",
@@ -231,11 +239,14 @@ def test_demo_media_html_and_notebook_integrity() -> None:
             assert mp4_name in html_text
         for mp4_name in p3_videos:
             assert f"experiments/phase3_dp/media/{mp4_name}" in html_text
+        assert "10,001" in html_text and "CSR" in html_text
 
     final_md = (LAB_ROOT / "docs" / "FINAL_REPORT.md").read_text(encoding="utf-8")
     for mp4_name in expected_videos:
         assert mp4_name in final_md
     assert "infographic/DP_FLOW/mdp_dp_pipeline.png" in final_md
+    assert "infographic/MDP_result/img.png" in final_md
+    assert "infographic/DP_OUTPUT/img.png" in final_md
     for mp4_name in p3_videos:
         assert f"../experiments/phase3_dp/media/{mp4_name}" in final_md
 
@@ -245,6 +256,8 @@ def test_demo_media_html_and_notebook_integrity() -> None:
     for mp4_name in expected_videos:
         assert mp4_name in nb_raw
     assert "../docs/infographic/DP_FLOW/mdp_dp_pipeline.png" in nb_raw
+    assert "../docs/infographic/MDP_result/img.png" in nb_raw
+    assert "../docs/infographic/DP_OUTPUT/img.png" in nb_raw
     for mp4_name in p3_videos:
         assert f"../experiments/phase3_dp/media/{mp4_name}" in nb_raw
     nb = json.loads(nb_raw)
