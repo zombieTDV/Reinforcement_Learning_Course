@@ -4,7 +4,7 @@
 - **Purpose**: Mỗi file trong `src/` là một bước của bài toán; đầu file ghi công thức, thân file chỉ thực hiện công thức đó.
 - **Overview Pipeline**: MDP → rời rạc hóa → mẫu → $\hat P, \hat R$ → $V, Q$ → $\pi^*$ → chơi thật.
 - **Detailed Plan**: §1 Mạch công thức; §2 Cách chạy; §3 Kết quả; §4 Quan hệ với `legacy/`.
-- **References**: [REQUIREMENT.md](../docs/REQUIREMENT.md), [FINAL_REPORT.html](../docs/FINAL_REPORT.html), [test_core.py](../tests/test_core.py).
+- **References**: [REQUIREMENT.md](../docs/REQUIREMENT.md), [FINAL_REPORT_SLIDE.html](../docs/FINAL_REPORT_SLIDE.html), [test_core.py](../tests/test_core.py).
 - **Created**: 2026-12-23
 - **Last Updated**: 2026-12-23
 

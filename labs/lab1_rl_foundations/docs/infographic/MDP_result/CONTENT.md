@@ -4,7 +4,7 @@
 - **Purpose**: Cung cấp ảnh trực quan [img.png](img.png) minh họa hình thù khối 3D `P(s'|s,a)`, bảng 2D `R(s,a)` và bộ nhớ nén **CSR**, kèm lời thuyết trình ngắn (~15 giây) và bảng shape chuẩn.
 - **Overview Pipeline**: `P(s'|s,a) · 3D (|A| × 10,001²)` + `R(s,a) · 2D (10,001 × |A|)` → `MEMORY (CSR: 99.93% ZERO · < 1 MB vs 800 MB)`.
 - **Detailed Plan**: Ảnh Infographic · §1 Lời thuyết trình ngắn (~15 giây) · §2 Bảng kích thước theo số hành động `|A|` · §3 Giải thích nhanh về CSR.
-- **References**: [img.png](img.png), [FINAL_REPORT.md](../../FINAL_REPORT.md), [FINAL_REPORT.html](../../FINAL_REPORT.html), [FINAL_REPORT_SLIDE.html](../../FINAL_REPORT_SLIDE.html), [SCRIPT_DATA_FLOW.md](../../SCRIPT_DATA_FLOW.md), [mdp.py](../../../src/mdp.py), [empirical_model.py](../../../src/empirical_model.py), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [img.png](img.png), [FINAL_REPORT.md](../../FINAL_REPORT.md), [FINAL_REPORT_SLIDE.html](../../FINAL_REPORT_SLIDE.html), [SCRIPT_DATA_FLOW.md](../../SCRIPT_DATA_FLOW.md), [mdp.py](../../../src/mdp.py), [empirical_model.py](../../../src/empirical_model.py), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-27T22:18:00+07:00
 - **Last Updated**: 2026-12-27T22:18:00+07:00
 

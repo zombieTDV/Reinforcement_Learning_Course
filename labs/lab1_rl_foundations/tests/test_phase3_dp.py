@@ -208,6 +208,10 @@ def test_demo_media_html_and_notebook_integrity() -> None:
     assert dp_output_png.is_file()
     assert dp_output_png.read_bytes().startswith(PNG_MAGIC)
 
+    sample_output_png = LAB_ROOT / "docs" / "infographic" / "SAMPLE_OUTPUT" / "img.png"
+    assert sample_output_png.is_file()
+    assert sample_output_png.read_bytes().startswith(PNG_MAGIC)
+
     expected_videos = (
         "cart_poly_no_truncate.mp4",
         "cart_poly_truncate.mp4",
@@ -230,7 +234,7 @@ def test_demo_media_html_and_notebook_integrity() -> None:
         assert p3_video.is_file()
         assert p3_video.stat().st_size > 100_000
 
-    for html_name in ("FINAL_REPORT.html", "FINAL_REPORT_SLIDE.html"):
+    for html_name in ("FINAL_REPORT_SLIDE.html",):
         html_path = LAB_ROOT / "docs" / html_name
         assert html_path.is_file()
         html_text = html_path.read_text(encoding="utf-8")
@@ -360,7 +364,7 @@ def test_csr_yaml_config_matches_final_report_artifacts_and_cli() -> None:
         (LAB_ROOT / "experiments/phase3_dp/results/nb_10/metrics.json").read_text(encoding="utf-8")
     )
 
-    # Parity with published artifacts (FINAL_REPORT.html)
+    # Parity with published artifacts (FINAL_REPORT_SLIDE.html)
     assert cfg["seed"] == p1_summary["seed"] == p2_meta["seed"] == p3_m10["params"]["seed"] == 42
     assert cfg["phase1"]["episodes"] == p1_summary["episodes"] == 200
     assert cfg["phase1"]["moving_average_window"] == p1_summary["window"] == 20

@@ -12,7 +12,7 @@
 
 ---
 
-> **Đề bài:** [`REQUIREMENT.md`](REQUIREMENT.md) · **Báo cáo tổng hợp:** [`FINAL_REPORT.md`](FINAL_REPORT.md) · **Báo cáo trực quan:** [`FINAL_REPORT.html`](FINAL_REPORT.html)
+> **Đề bài:** [`REQUIREMENT.md`](REQUIREMENT.md) · **Báo cáo tổng hợp:** [`FINAL_REPORT.md`](FINAL_REPORT.md) · **Báo cáo trực quan:** [`FINAL_REPORT_SLIDE.html`](FINAL_REPORT_SLIDE.html)
 > File này chỉ tổng hợp **các thắc mắc thực tế trong quá trình làm Lab 1** và **các câu hỏi phản biện giảng viên thường hỏi khi chấm/vấn đáp Lab 1**, viết ngắn gọn, dễ hiểu, bám sát số liệu thật của bài.
 
 ---

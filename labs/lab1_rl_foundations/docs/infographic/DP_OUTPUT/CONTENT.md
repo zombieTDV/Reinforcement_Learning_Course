@@ -4,7 +4,7 @@
 - **Purpose**: Cung cấp ảnh trực quan [img.png](img.png) theo dõi xuyên suốt 1 trạng thái cụ thể (`s = 5595`, `NB = 10`) đi qua dây chuyền `V* (1D)` → `R + γP·V` → `Q* (2D)` → `argmax` → `π* (1D)` (`O(1) PLAY`), kèm lời thuyết trình ngắn (~15 giây).
 - **Overview Pipeline**: `1. V* · 1D (10,001,)` → `R + γP·V` → `2. Q* · 2D (10,001, |A|)` → `argmax` → `3. π* · 1D (10,001, · O(1) PLAY)`.
 - **Detailed Plan**: Ảnh Infographic · §1 Lời thuyết trình ngắn (~15 giây) · §2 Tóm tắt 3 bảng đầu ra tại ô `5595` · §3 Điểm khác giữa VI và PI.
-- **References**: [img.png](img.png), [FINAL_REPORT.md](../../FINAL_REPORT.md), [FINAL_REPORT.html](../../FINAL_REPORT.html), [FINAL_REPORT_SLIDE.html](../../FINAL_REPORT_SLIDE.html), [SCRIPT_DATA_FLOW.md](../../SCRIPT_DATA_FLOW.md), [dynamic_programming.py](../../../src/dynamic_programming.py), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [img.png](img.png), [FINAL_REPORT.md](../../FINAL_REPORT.md), [FINAL_REPORT_SLIDE.html](../../FINAL_REPORT_SLIDE.html), [SCRIPT_DATA_FLOW.md](../../SCRIPT_DATA_FLOW.md), [dynamic_programming.py](../../../src/dynamic_programming.py), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-27T22:25:00+07:00
 - **Last Updated**: 2026-12-27T22:25:00+07:00
 

@@ -1,10 +1,10 @@
 # Lab 1 — Báo Cáo Tổng Hợp: MDP & Dynamic Programming (`FINAL_REPORT.md`)
 
-- **Motivation/Background**: Cung cấp phiên bản Markdown chuẩn hóa, ngắn gọn và trực quan tương ứng hoàn toàn với [FINAL_REPORT.html](FINAL_REPORT.html) để người chấm bài và thành viên đọc trực tiếp ngay trên GitHub / IDE mà vẫn giữ trọn số liệu, biểu đồ, bảng so sánh và đường dẫn video demo của Phase 1–3.
+- **Motivation/Background**: Cung cấp phiên bản Markdown chuẩn hóa, ngắn gọn và trực quan tương ứng hoàn toàn với [FINAL_REPORT_SLIDE.html](FINAL_REPORT_SLIDE.html) để người chấm bài và thành viên đọc trực tiếp ngay trên GitHub / IDE mà vẫn giữ trọn số liệu, biểu đồ, bảng so sánh và đường dẫn video demo của Phase 1–3.
 - **Purpose**: Trả lời trực diện, ngắn gọn, dễ hiểu toàn bộ câu hỏi trong [REQUIREMENT.md](REQUIREMENT.md) dựa trên kết quả thực nghiệm Phase 1 – Phase 3 (`CartPole-v1` & `MountainCar-v0`, `seed = 42`).
 - **Overview Pipeline**: Tổng hợp trực tiếp từ các hiện vật đã nghiệm thu ở [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md) và ánh xạ đầy đủ nguồn/đích tại [INPUT_OUTPUT.md](INPUT_OUTPUT.md).
 - **Detailed Plan**: Tổng quan KPI · §1 Cài đặt thư viện · §2 Môi trường `CartPole-v1` & `MountainCar-v0` (HUD & Video demo) · §3 Random Agent · §4 MDP & Dynamic Programming (`4.1` Bins · `4.2` Samples · `4.3` MDP · `4.4` DP: Thuật toán & Đánh giá) · §5 Phân tích bản chất thuật toán (5 câu trọng tâm).
-- **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [basic_gym_pipeline.py](../legacy/demo/basic_gym_pipeline.py), [demo_cartpole_dp_inference.py](../legacy/demo/demo_cartpole_dp_inference.py), [infographic/DP_FLOW/CONTENT.md](infographic/DP_FLOW/CONTENT.md), [infographic/MDP_result/CONTENT.md](infographic/MDP_result/CONTENT.md), [infographic/DP_OUTPUT/CONTENT.md](infographic/DP_OUTPUT/CONTENT.md), [FINAL_REPORT.html](FINAL_REPORT.html), [FINAL_REPORT_SLIDE.html](FINAL_REPORT_SLIDE.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [REQUIREMENT.md](REQUIREMENT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [basic_gym_pipeline.py](../legacy/demo/basic_gym_pipeline.py), [demo_cartpole_dp_inference.py](../legacy/demo/demo_cartpole_dp_inference.py), [infographic/DP_FLOW/CONTENT.md](infographic/DP_FLOW/CONTENT.md), [infographic/MDP_result/CONTENT.md](infographic/MDP_result/CONTENT.md), [infographic/DP_OUTPUT/CONTENT.md](infographic/DP_OUTPUT/CONTENT.md), [FINAL_REPORT_SLIDE.html](FINAL_REPORT_SLIDE.html), [INPUT_OUTPUT.md](INPUT_OUTPUT.md), [QUESTIONS.md](QUESTIONS.md), [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb), [RESULTS_REPORTING.md](../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T13:28:00+07:00
 - **Last Updated**: 2026-12-27T22:25:00+07:00
 
@@ -12,7 +12,7 @@
 
 ---
 
-> **Phiên bản đồng bộ trực quan:** [FINAL_REPORT.html](FINAL_REPORT.html) · **Bản Slide thuyết trình:** [FINAL_REPORT_SLIDE.html](FINAL_REPORT_SLIDE.html) · **Bản đồ Input → Output & Chỉ mục Artifact:** [INPUT_OUTPUT.md](INPUT_OUTPUT.md) · **12 câu hỏi vấn đáp:** [QUESTIONS.md](QUESTIONS.md) · **Walkthrough Notebook:** [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb)
+> **Bản Slide thuyết trình trực quan:** [FINAL_REPORT_SLIDE.html](FINAL_REPORT_SLIDE.html) · **Bản đồ Input → Output & Chỉ mục Artifact:** [INPUT_OUTPUT.md](INPUT_OUTPUT.md) · **12 câu hỏi vấn đáp:** [QUESTIONS.md](QUESTIONS.md) · **Walkthrough Notebook:** [01_lab1_foundations_walkthrough.ipynb](../notebooks/01_lab1_foundations_walkthrough.ipynb)
 
 ## Table of Contents
 
