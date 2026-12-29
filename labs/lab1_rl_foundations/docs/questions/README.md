@@ -4,7 +4,7 @@
 - **Purpose**: Thiết lập không gian độc lập theo 3 phase (`PHASE1`, `PHASE2`, `PHASE3`) bảo đảm bao phủ trọn vẹn **6 mục tiêu bắt buộc của Lab 1**, kèm quy ước tỉ lệ 70/30, ràng buộc cách trả lời ngắn gọn phi kỹ thuật và hệ thống highlight chấm mức độ ưu tiên (`Rate`) cho cả nhóm.
 - **Overview Pipeline**: Mỗi thành viên sở hữu đúng 1 file độc lập (không conflict Git) → tự suy nghĩ & viết câu hỏi bao phủ đủ mục tiêu Lab 1 được giao theo chuẩn 70/30 → đọc soát lại & chấm `Rate` + highlight các câu dễ bị cô hỏi nhất → đối chiếu chéo trong nhóm trước buổi vấn đáp.
 - **Detailed Plan**: §1 Phân công 3 file độc lập; §2 Ràng buộc bao phủ đủ 6 mục tiêu Lab 1; §3 Tỉ lệ nội dung 70/30; §4 Ràng buộc cách viết & chống định nghĩa vòng vo; §5 Quy ước Highlight & Chấm Rate câu dễ bị cô hỏi nhất; §6 Khung mẫu 1 câu hỏi; §7 Checklist nộp bài đúng rules repo.
-- **References**: [REQUIREMENT.md](../REQUIREMENT.md), [FINAL_REPORT.md](../FINAL_REPORT.md), [LAB1_KNOWLEDGE.md](../LAB1_KNOWLEDGE.md), [QUESTIONS.md](../QUESTIONS.md), [RL_QA_NOTES.md](../RL_QA_NOTES.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md), [NAMING_CONVENTION.md](../../../../agents/rules/NAMING_CONVENTION.md), [COMMIT_CONVENTION.md](../../../../agents/rules/COMMIT_CONVENTION.md).
+- **References**: [REQUIREMENT.md](../REQUIREMENT.md), [FINAL_REPORT.md](../reports/FINAL_REPORT.md), [LAB1_KNOWLEDGE.md](../LAB1_KNOWLEDGE.md), [QUESTIONS.md](../QUESTIONS.md), [RL_QA_NOTES.md](../RL_QA_NOTES.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md), [NAMING_CONVENTION.md](../../../../agents/rules/NAMING_CONVENTION.md), [COMMIT_CONVENTION.md](../../../../agents/rules/COMMIT_CONVENTION.md).
 - **Created**: 2026-12-21T14:22:00+07:00
 - **Last Updated**: 2026-12-22T09:46:00+07:00
 
@@ -34,7 +34,7 @@ Mỗi thành viên chỉ chỉnh sửa **đúng 1 file của mình** để làm 
 | [PHASE2_QUESTIONS.md](PHASE2_QUESTIONS.md) | Mục 4.1–4.3: Mô hình hóa MDP `(S, A, P, R, γ)`, Rời rạc hóa (bins), Model từ Samples | Thành viên 2 *(Thanh / Nhật)* | `DRAFT` |
 | [PHASE3_QUESTIONS.md](PHASE3_QUESTIONS.md) | Mục 4.4–4.5 & Mục 5: Dynamic Programming trên MDP rời rạc (VI vs PI), DP vs Random, Giới hạn DP | Huy | `ACTIVE` |
 
-*(Tài liệu tham khảo nền có sẵn trong nhóm: [LAB1_KNOWLEDGE.md](../LAB1_KNOWLEDGE.md), [QUESTIONS.md](../QUESTIONS.md), [RL_QA_NOTES.md](../RL_QA_NOTES.md), [FINAL_REPORT.md](../FINAL_REPORT.md).)*
+*(Tài liệu tham khảo nền có sẵn trong nhóm: [LAB1_KNOWLEDGE.md](../LAB1_KNOWLEDGE.md), [QUESTIONS.md](../QUESTIONS.md), [RL_QA_NOTES.md](../RL_QA_NOTES.md), [FINAL_REPORT.md](../reports/FINAL_REPORT.md).)*
 
 ---
 

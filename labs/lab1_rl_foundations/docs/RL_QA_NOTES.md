@@ -4,7 +4,7 @@
 - **Purpose**: Lưu gọn 8 câu hỏi–đáp cốt lõi bằng văn giải thích tự nhiên, ngắn gọn, dễ nhớ, gắn đúng đường dẫn mã nguồn, cấu hình và biểu đồ trong repository kèm mục lưu ý dễ nhầm khi vấn đáp.
 - **Overview Pipeline**: Trích xuất các câu hỏi thực tế trong quá trình học Lab 1 → diễn đạt gọn theo ngôn ngữ con người → liên kết chéo sang mã nguồn, bảng và biểu đồ thực nghiệm → đúc kết bảng lưu ý nhanh trước buổi vấn đáp.
 - **Detailed Plan**: Q1 (`terminated` vs `truncated`); Q2 ($P(s' \mid s, a)$ — What/Why/When/Which); Q3 (Transition tất định hay ngẫu nhiên); Q4 ("Model" ở Mục 4.3); Q5 (Tại sao phải kiểm định Model trước DP); Q6 (Mục 4.4–4.5: PI gồm PE + PI, 2 cách giải PE, `vòng ngoài` vs `sweep`, log scale, đọc nhanh bảng & 5 biểu đồ 4.4–4.5); Q7 (Ngưỡng dừng `eps` trong DP & rủi ro khi quá nhỏ / Model Exploitation); Q8 (Làm sao tối ưu cả vị trí `x` và vận tốc `v` của xe); Lưu ý nhanh dễ nhầm khi vấn đáp.
-- **References**: [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [QUESTIONS.md](QUESTIONS.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [FINAL_REPORT.md](FINAL_REPORT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [model_audit.py](../legacy/model_audit.py), [run_phase2_audit.py](../legacy/run_phase2_audit.py), [phase3_dp_core.py](../legacy/phase3_dp_core.py), [demo_cartpole_dp_inference.py](../legacy/demo/demo_cartpole_dp_inference.py), [nb_10/metrics.json](../experiments/phase3_dp/results/nb_10/metrics.json), [nb_10/convergence.png](../experiments/phase3_dp/plots/nb_10/convergence.png), [nb_10/resources.png](../experiments/phase3_dp/plots/nb_10/resources.png), [nb_14/resources.png](../experiments/phase3_dp/plots/nb_14/resources.png), [nb_10/eval_vs_random.png](../experiments/phase3_dp/plots/nb_10/eval_vs_random.png), [nb_10/heatmap_V_pi.png](../experiments/phase3_dp/plots/nb_10/heatmap_V_pi.png), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [QUESTIONS.md](QUESTIONS.md), [PHASE2_REPORT.md](phases/PHASE2_REPORT.md), [PHASE3_REPORT.md](phases/PHASE3_REPORT.md), [FINAL_REPORT.md](reports/FINAL_REPORT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [model_audit.py](../legacy/model_audit.py), [run_phase2_audit.py](../legacy/run_phase2_audit.py), [phase3_dp_core.py](../legacy/phase3_dp_core.py), [demo_cartpole_dp_inference.py](../legacy/demo/demo_cartpole_dp_inference.py), [nb_10/metrics.json](../experiments/phase3_dp/results/nb_10/metrics.json), [nb_10/convergence.png](../experiments/phase3_dp/plots/nb_10/convergence.png), [nb_10/resources.png](../experiments/phase3_dp/plots/nb_10/resources.png), [nb_14/resources.png](../experiments/phase3_dp/plots/nb_14/resources.png), [nb_10/eval_vs_random.png](../experiments/phase3_dp/plots/nb_10/eval_vs_random.png), [nb_10/heatmap_V_pi.png](../experiments/phase3_dp/plots/nb_10/heatmap_V_pi.png), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T14:07:00+07:00
 - **Last Updated**: 2026-12-21T17:06:35+07:00
 
@@ -78,7 +78,7 @@ Cần tách rõ **2 tầng**:
   2. **Chọn đúng độ mịn lưới (`NB`) & số mẫu (`N`):** Nhờ bước kiểm định mới chốt được `NB = 10` (an toàn) và `NB = 14` (đối chiếu), loại ngay `NB = 18`.
   3. **Khoanh vùng khi debug:** Nếu sang Phase 3 Agent chơi kém, biết ngay lỗi do Model bị lệch hay do code DP sai.
 - **When:** Làm **ngay sau khi dựng $(\hat{P}, \hat{R})$ và trước khi chạy DP** (cuối Phase 2), và lặp lại mỗi khi đổi `NB`, `N`, `bounds` hay kiểu lấy mẫu.
-- **Which:** [run_phase2_audit.py](../legacy/run_phase2_audit.py), [model_audit.py](../legacy/model_audit.py#L514), và kết quả tổng hợp tại [PHASE2_REPORT.md](PHASE2_REPORT.md).
+- **Which:** [run_phase2_audit.py](../legacy/run_phase2_audit.py), [model_audit.py](../legacy/model_audit.py#L514), và kết quả tổng hợp tại [PHASE2_REPORT.md](phases/PHASE2_REPORT.md).
 - **Kết luận 1 câu:** Kiểm định Model giống như **kiểm tra bản đồ trước khi tìm đường** — bản đồ đúng thì tìm đường (DP) mới có giá trị.
 
 ---
@@ -101,7 +101,7 @@ Cần tách rõ **2 tầng**:
     - `PI-iter` phải quét lặp hàng trăm sweeps cho bước PE ⇒ cộng dồn `8` vòng thành **`4,676` sweeps** (`14 bins`: **`9,774` sweeps**).
     - `PI-spsolve` không quét lặp mà gọi bộ giải hệ tuyến tính **`8` lần** (`14 bins`: **`11` lần**).
 
-### 3. Cách đọc nhanh 3 biểu đồ ở Mục 4.4 ([FINAL_REPORT.md §4.4](FINAL_REPORT.md#44-áp-dụng-dynamic-programming-value-iteration-vs-policy-iteration))
+### 3. Cách đọc nhanh 3 biểu đồ ở Mục 4.4 ([FINAL_REPORT.md §4.4](reports/FINAL_REPORT.md#44-áp-dụng-dynamic-programming-value-iteration-vs-policy-iteration))
 1. **Biểu đồ 1 — Tốc độ hội tụ ([nb_10/convergence.png](../experiments/phase3_dp/plots/nb_10/convergence.png)):**
    - **Trục Y dùng `log scale` (`10¹ → 10⁻⁷`, mỗi nấc chia 10 lần):** Vì sai số giảm chênh `300 triệu lần` (nếu vẽ thang thường sẽ dính bệt xuống đáy `0`), đồng thời biến tốc độ co lũy thừa `0.99^k` của VI thành **đường thẳng tắp**.
    - **Đường xanh dương (VI):** Giảm thẳng đều từ `10⁰` xuống chạm vạch đỏ đứt $\varepsilon = 10^{-6}$ sau đúng **`969` sweeps**.
@@ -113,7 +113,7 @@ Cần tách rõ **2 tầng**:
 3. **Biểu đồ 3 — Tài nguyên ở `14 bins` ([nb_14/resources.png](../experiments/phase3_dp/plots/nb_14/resources.png)):**
    - Khi số ô tăng gấp `3.84×` (`10k → 38.4k`), `VI (4.240s, +6.2 MB)` và `PI-iter (6.310s, +13.1 MB)` vẫn tăng êm và siêu nhẹ; ngược lại **`PI-spsolve` vọt lên `120.201s` (chậm hơn VI `28.3×`) và ngốn tới `516.5 MB` (`+389.0 MB`)** — chứng minh trực quan vì sao giải trực tiếp nhanh chóng bế tắc khi bài toán lớn.
 
-### 4. Cách đọc nhanh 2 biểu đồ đánh giá ở Mục 4.5 ([FINAL_REPORT.md §4.5](FINAL_REPORT.md#45-đánh-giá--so-sánh-policy-dp-vs-random-agent-chơi-trên-cartpole-v1-thật-100-ván))
+### 4. Cách đọc nhanh 2 biểu đồ đánh giá ở Mục 4.5 ([FINAL_REPORT.md §4.5](reports/FINAL_REPORT.md#45-đánh-giá--so-sánh-policy-dp-vs-random-agent-chơi-trên-cartpole-v1-thật-100-ván))
 4. **Biểu đồ 4 — Boxplot DP Policy vs Random Agent trên `CartPole-v1` thật ([nb_10/eval_vs_random.png](../experiments/phase3_dp/plots/nb_10/eval_vs_random.png)):**
    - **Hộp xanh dương bên trái (`Random Agent`, 10,000 ván):** Bẹp sát đáy ở mức **`22.3 ± 11.9`** (thoi đỏ = trung bình), kể cả ván ăn may nhất (chấm ngoại lệ cao nhất) cũng chỉ **`113`**, và **`0.0%`** chạm trần `500`.
    - **Hộp xanh lá bên phải (`DP Policy`, 100 ván):** Tách biệt hoàn toàn lên phía trên — trung bình **`329.2 ± 114.1`** (**gấp `14.8×` Random**), ván tệ nhất **`157`** vẫn cao hơn ván tốt nhất của Random (`113`), và **`17.0%`** số ván chạm thẳng vạch xanh đứt trần **`500`**.

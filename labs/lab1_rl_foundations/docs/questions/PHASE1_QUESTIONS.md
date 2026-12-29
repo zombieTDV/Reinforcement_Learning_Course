@@ -2,9 +2,9 @@
 
 - **Motivation/Background**: Tổng hợp bộ câu hỏi ngắn gọn theo góc nhìn sinh viên cho Phase 1 (Mục 1–3: mô hình Agent–Environment, khảo sát `CartPole-v1` & `MountainCar-v0`, Random Agent) để ôn vấn đáp thực chất mà không học vẹt code.
 - **Purpose**: Xây dựng 8–10 câu hỏi–đáp ngắn gọn (70% nền tảng RL, 30% suy luận số liệu báo cáo Phase 1), có đọc soát và highlight đánh giá các câu dễ bị giảng viên hỏi nhất.
-- **Overview Pipeline**: Đọc [PHASE1_REPORT.md](../PHASE1_REPORT.md) & [FINAL_REPORT.md](../FINAL_REPORT.md) → tự viết câu hỏi/trả lời theo quy ước [questions/README.md](README.md) → đọc lại, chấm `Rate` và highlight Top 3 câu dễ bị cô hỏi nhất.
+- **Overview Pipeline**: Đọc [PHASE1_REPORT.md](../phases/PHASE1_REPORT.md) & [FINAL_REPORT.md](../reports/FINAL_REPORT.md) → tự viết câu hỏi/trả lời theo quy ước [questions/README.md](README.md) → đọc lại, chấm `Rate` và highlight Top 3 câu dễ bị cô hỏi nhất.
 - **Detailed Plan**: Ràng buộc mục tiêu Phase 1 · Top câu hỏi ưu tiên (`★★★`) · Phần 1 (70% Nền tảng RL) · Phần 2 (30% Hiểu sâu số liệu Phase 1) · Checklist tự kiểm.
-- **References**: [questions/README.md](README.md), [REQUIREMENT.md](../REQUIREMENT.md), [PHASE1_REPORT.md](../PHASE1_REPORT.md), [FINAL_REPORT.md](../FINAL_REPORT.md), [LAB1_KNOWLEDGE.md](../LAB1_KNOWLEDGE.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [questions/README.md](README.md), [REQUIREMENT.md](../REQUIREMENT.md), [PHASE1_REPORT.md](../phases/PHASE1_REPORT.md), [FINAL_REPORT.md](../reports/FINAL_REPORT.md), [LAB1_KNOWLEDGE.md](../LAB1_KNOWLEDGE.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T14:22:00+07:00
 - **Last Updated**: 2026-12-21T14:30:16+07:00
 

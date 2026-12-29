@@ -2,11 +2,11 @@
 
 - **Motivation/Background**: Người mới chuyển từ Machine Learning / Deep Learning truyền thống sang Reinforcement Learning (RL) thường nhầm lẫn giữa dữ liệu tĩnh có nhãn với tương tác tuần tự không dừng, giữa planning trên mô hình với học từ tương tác, và dễ bỏ sót các chi tiết kỹ thuật khi huấn luyện hoặc suy luận (seed, tiền xử lý, `terminated` vs `truncated`, checkpoint).
 - **Purpose**: Cung cấp tài liệu tham chiếu độc lập, ngắn gọn về kiến thức tổng quan toàn ngành Reinforcement Learning — từ thuật ngữ cốt lõi, khác biệt với Deep Learning, Dynamic Programming đến vòng đời dự án, pipeline huấn luyện/inference và các lưu ý triển khai dùng chung cho toàn học phần.
-- **Overview Pipeline**: Hệ thống hóa các nền tảng chung của RL thành 7 mục tra cứu nhanh, áp dụng xuyên suốt mọi hướng bài toán (DP, Tabular TD, DQN, Policy Gradient, Offline RL) và các track lab trong repository.
-- **Detailed Plan**: §1 Thuật ngữ RL; §2 RL khác Deep Learning pipeline ở đâu; §3 Dynamic Programming (model-based planning); §4 Vòng đời dự án RL; §5 Pipeline huấn luyện; §6 Pipeline inference; §7 Vấn đề kỹ thuật dễ quên & cấu trúc code gợi ý.
+- **Overview Pipeline**: Hệ thống hóa các nền tảng chung của RL thành 8 mục tra cứu nhanh, áp dụng xuyên suốt mọi hướng bài toán (DP, Tabular TD, DQN, Policy Gradient, Offline RL) và các track lab trong repository.
+- **Detailed Plan**: §1 Thuật ngữ RL; §2 RL khác Deep Learning pipeline ở đâu; §3 Dynamic Programming (model-based planning); §4 Vòng đời dự án RL; §5 Pipeline huấn luyện; §6 Pipeline inference; §7 Evaluation (Đánh giá trong RL); §8 Vấn đề kỹ thuật dễ quên & cấu trúc code gợi ý.
 - **References**: [docs/README.md](../README.md), [docs/references/README.md](README.md), [docs/DEFINE.md](../DEFINE.md), [docs/DESIGN.md](../DESIGN.md), [LOGGING_CHECKPOINT_RULES.md](../../agents/rules/LOGGING_CHECKPOINT_RULES.md), [RESULTS_REPORTING.md](../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../agents/rules/MD_CONVENTION.md), [Gymnasium Docs](https://gymnasium.farama.org/).
 - **Created**: 2026-12-21T11:40:00+07:00
-- **Last Updated**: 2026-12-22T00:53:48+07:00
+- **Last Updated**: 2026-12-29T16:51:05+07:00
 
 `[STATUS: ACTIVE]`
 
@@ -20,7 +20,8 @@
 - [4. Vòng đời dự án RL](#4-vòng-đời-dự-án-rl)
 - [5. Pipeline huấn luyện](#5-pipeline-huấn-luyện)
 - [6. Pipeline inference](#6-pipeline-inference)
-- [7. Vấn đề nhỏ nhưng quan trọng](#7-vấn-đề-nhỏ-nhưng-quan-trọng)
+- [7. Evaluation (Đánh giá trong RL)](#7-evaluation-đánh-giá-trong-rl)
+- [8. Vấn đề nhỏ nhưng quan trọng](#8-vấn-đề-nhỏ-nhưng-quan-trọng)
 
 ---
 
@@ -208,7 +209,36 @@ load model + (config, preprocessing) → env.reset
 
 ---
 
-## 7. Vấn đề nhỏ nhưng quan trọng
+## 7. Evaluation (Đánh giá trong RL)
+
+### 7.1. Khác biệt cốt lõi: Model-Based DP vs Model-Free RL
+
+| Nhánh thuật toán | Có Reward Learning Curve theo episode? | Biểu đồ hội tụ chính | Cách đánh giá kết quả cuối |
+| :--- | :---: | :--- | :--- |
+| **Model-Free** *(MC, SARSA, Q-Learning, DQN, PPO)* | **Có** — agent tương tác và học qua từng episode | Return trung bình (moving average) tăng dần theo episode/step | Tắt exploration, đánh giá trên nhiều episode & nhiều seed |
+| **Model-Based DP** *(VI, PI)* | **Không** — giải hoàn toàn *offline* trên $(\hat{P}, \hat{R})$, không chơi ván thật nào trong lúc giải | **Bellman residual** $\max_s\lvert\Delta V\rvert$ giảm dần về $0$ theo vòng lặp | Cố định $\pi^*$, đánh giá phân phối return trên môi trường thật |
+
+### 7.2. Đánh giá Model-Based MDP + DP theo 3 tầng
+
+1. **Tầng 1 — Đánh giá Mô hình ước lượng $(\hat{P}, \hat{R})$ *(trước khi chạy DP)*:**
+   - **Độ phủ dữ liệu:** tỉ lệ cặp $(s, a)$ đã có mẫu (`coverage`) và số mẫu nhỏ nhất (`n_min`) để phát hiện lỗ hổng/thưa mẫu.
+   - **Độ sát động lực học (Model vs Real):** chạy rollout cùng một policy (VD Random) trong mô hình $\hat{P}$ và trên môi trường thật, so phân phối độ dài/return (khoảng cách **Wasserstein / KS**) và tỉ lệ dừng sớm do gặp cặp chưa từng thấy (`unseen_stop`).
+2. **Tầng 2 — Đánh giá Quá trình giải DP *(VI vs PI)*:**
+   - **Đường hội tụ:** $\max_s \lvert V_{k+1}(s) - V_k(s) \rvert < \varepsilon$ (VI) hoặc policy ổn định $\pi' = \pi$ (PI).
+   - **Chi phí tính toán & tính nhất quán:** số vòng ngoài, tổng lượt sweep, wall-clock time, RAM đỉnh và độ khớp hành động giữa $\pi_{\text{VI}}$ và $\pi_{\text{PI}}$.
+3. **Tầng 3 — Đánh giá Policy cuối $\pi^*$ trên môi trường thật *(sau khi giải xong)*:**
+   - Cố định bảng $\pi^*$ (không học thêm), chạy $\ge 100$ episodes thật (khuyến nghị ghép cặp `reset_seed` với **Random Agent** baseline).
+   - Xem **phân phối return** (Boxplot / Histogram): `mean ± std`, `min`, phân vị thấp (`p10`), tỉ lệ thất bại (`terminated`) và tỉ lệ đạt mục tiêu (`truncated` / thắng).
+   - **Kiểm tra trực giác vật lý:** trực quan hóa **heatmap $V^*(s)$ và $\pi^*(s)$** để xác nhận policy hành xử hợp lý chứ không chỉ ăn may điểm số.
+
+### 7.3. Nguyên tắc đánh giá chung cho mọi bài RL
+
+- **Tắt exploration khi đánh giá:** dùng $\arg\max_a Q(s, a)$ hoặc `deterministic=True`, không lấy return lúc đang khám phá làm kết quả cuối.
+- **So với baseline & nhiều seed:** luôn đối chiếu với mốc tối thiểu (Random Agent), chạy nhiều seed và báo `mean ± std` kèm đầy đủ ngữ cảnh 5W1H theo [RESULTS_REPORTING.md](../../agents/rules/RESULTS_REPORTING.md).
+
+---
+
+## 8. Vấn đề nhỏ nhưng quan trọng
 
 ### Resume / checkpoint
 

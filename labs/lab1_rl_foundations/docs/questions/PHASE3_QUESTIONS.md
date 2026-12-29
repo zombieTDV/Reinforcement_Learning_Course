@@ -2,9 +2,9 @@
 
 - **Motivation/Background**: Tổng hợp bộ câu hỏi ngắn gọn cho Phase 3 (Mục 4.4–4.5 & Mục 5: Dynamic Programming — Value Iteration vs Policy Iteration, so sánh DP với Random Agent và bản chất/giới hạn của Model-Based DP) theo ngôn ngữ trực quan, dễ trả lời trực tiếp khi vấn đáp.
 - **Purpose**: Xây dựng 11 câu hỏi–đáp ngắn gọn (nền tảng DP/RL cơ bản & suy luận sâu từ số liệu Phase 3), đã tự đọc soát, chấm `Rate` và highlight Top 3 câu dễ bị giảng viên hỏi nhất.
-- **Overview Pipeline**: Đọc [PHASE3_REPORT.md](../PHASE3_REPORT.md), [FINAL_REPORT.md](../FINAL_REPORT.md) & [RL_QA_NOTES.md](../RL_QA_NOTES.md) → chọn lọc 7 câu nền tảng + 3 câu số liệu theo quy ước [questions/README.md](README.md) → đọc soát, chấm `Rate` và highlight Top 3 câu `★★★`.
+- **Overview Pipeline**: Đọc [PHASE3_REPORT.md](../phases/PHASE3_REPORT.md), [FINAL_REPORT.md](../reports/FINAL_REPORT.md) & [RL_QA_NOTES.md](../RL_QA_NOTES.md) → chọn lọc 7 câu nền tảng + 3 câu số liệu theo quy ước [questions/README.md](README.md) → đọc soát, chấm `Rate` và highlight Top 3 câu `★★★`.
 - **Detailed Plan**: Ràng buộc mục tiêu Phase 3 · Top câu hỏi ưu tiên (`★★★`) · Phần 1 (70% Nền tảng Dynamic Programming — 7 câu) · Phần 2 (30% Suy luận gắn số liệu Phase 3 — 3 câu) · Checklist tự kiểm.
-- **References**: [questions/README.md](README.md), [REQUIREMENT.md](../REQUIREMENT.md), [PHASE3_REPORT.md](../PHASE3_REPORT.md), [FINAL_REPORT.md](../FINAL_REPORT.md), [QUESTIONS.md](../QUESTIONS.md), [LAB1_KNOWLEDGE.md](../LAB1_KNOWLEDGE.md), [RL_QA_NOTES.md](../RL_QA_NOTES.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [questions/README.md](README.md), [REQUIREMENT.md](../REQUIREMENT.md), [PHASE3_REPORT.md](../phases/PHASE3_REPORT.md), [FINAL_REPORT.md](../reports/FINAL_REPORT.md), [QUESTIONS.md](../QUESTIONS.md), [LAB1_KNOWLEDGE.md](../LAB1_KNOWLEDGE.md), [RL_QA_NOTES.md](../RL_QA_NOTES.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T14:22:00+07:00
 - **Last Updated**: 2026-12-22T10:32:00+07:00
 

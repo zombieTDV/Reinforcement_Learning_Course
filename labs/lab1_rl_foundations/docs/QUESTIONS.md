@@ -2,9 +2,9 @@
 
 - **Motivation/Background**: Trong quá trình thực hành Lab 1 và chuẩn bị vấn đáp cuối buổi với giảng viên, sinh viên thường gặp các câu hỏi sâu về rời rạc hóa biên vô hạn (`±inf`), phân biệt `terminated`/`truncated`, cơ chế sweep của DP, hiện tượng LU fill-in, và sai số mô hình.
 - **Purpose**: Tổng hợp ngắn gọn, dễ hiểu 12 câu hỏi & câu trả lời cốt lõi gắn chặt với số liệu thực nghiệm Lab 1 (Mục 1–5) để hỗ trợ ôn tập và phản biện.
-- **Overview Pipeline**: Rút ra trực tiếp từ kết quả kiểm chứng Phase 1 ([PHASE1_REPORT.md](PHASE1_REPORT.md)), Phase 2 ([PHASE2_REPORT.md](PHASE2_REPORT.md)) và Phase 3 ([PHASE3_REPORT.md](PHASE3_REPORT.md)).
+- **Overview Pipeline**: Rút ra trực tiếp từ kết quả kiểm chứng Phase 1 ([PHASE1_REPORT.md](phases/PHASE1_REPORT.md)), Phase 2 ([PHASE2_REPORT.md](phases/PHASE2_REPORT.md)) và Phase 3 ([PHASE3_REPORT.md](phases/PHASE3_REPORT.md)).
 - **Detailed Plan**: Phần A (Q1–Q5: thắc mắc thực hành cốt lõi trong Lab 1); Phần B (Q6–Q12: câu hỏi phản biện giảng viên thường hỏi về kết quả Lab 1).
-- **References**: [REQUIREMENT.md](REQUIREMENT.md), [FINAL_REPORT.md](FINAL_REPORT.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [PHASE3_REPORT.md](PHASE3_REPORT.md), [model_audit.py](../legacy/model_audit.py), [convergence.png](../experiments/phase3_dp/plots/nb_10/convergence.png), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [REQUIREMENT.md](REQUIREMENT.md), [FINAL_REPORT.md](reports/FINAL_REPORT.md), [PHASE1_REPORT.md](phases/PHASE1_REPORT.md), [PHASE2_REPORT.md](phases/PHASE2_REPORT.md), [PHASE3_REPORT.md](phases/PHASE3_REPORT.md), [model_audit.py](../legacy/model_audit.py), [convergence.png](../experiments/phase3_dp/plots/nb_10/convergence.png), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T10:50:00+07:00
 - **Last Updated**: 2026-12-21T10:50:00+07:00
 
@@ -12,7 +12,7 @@
 
 ---
 
-> **Đề bài:** [`REQUIREMENT.md`](REQUIREMENT.md) · **Báo cáo tổng hợp:** [`FINAL_REPORT.md`](FINAL_REPORT.md) · **Báo cáo trực quan:** [`FINAL_REPORT.html`](FINAL_REPORT.html)
+> **Đề bài:** [`REQUIREMENT.md`](REQUIREMENT.md) · **Báo cáo tổng hợp:** [`FINAL_REPORT.md`](reports/FINAL_REPORT.md) · **Báo cáo trực quan:** [`FINAL_REPORT_SLIDE.html`](presentation/FINAL_REPORT_SLIDE.html)
 > File này chỉ tổng hợp **các thắc mắc thực tế trong quá trình làm Lab 1** và **các câu hỏi phản biện giảng viên thường hỏi khi chấm/vấn đáp Lab 1**, viết ngắn gọn, dễ hiểu, bám sát số liệu thật của bài.
 
 ---
