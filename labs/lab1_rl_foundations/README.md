@@ -3,10 +3,10 @@
 - **Motivation/Background**: Build foundational intuition for the Agent–Environment loop, Markov Decision Processes (MDPs), state discretization, empirical transition/reward estimation, and Dynamic Programming on continuous/discrete Gymnasium tasks.
 - **Purpose**: Track specification, implementation map, exercises, and analysis questions for Lab 1 ([docs/assignments/Lab1.pdf](../../docs/assignments/Lab1.pdf)).
 - **Overview Pipeline**: Env Inspection (`CartPole-v1`, `MountainCar-v0`) → Random Agent (`200` episodes, `seed=42`) → CartPole MDP + State Discretization (`NB^4 + TERM`) + Model-Based MDP Estimation (`500,000` samples, no DP/VI) → Value Iteration & Policy Iteration vs. Random Agent (Phase 3 Study).
-- **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Lab Layout; §6 Implementation & Reproduction.
+- **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Folder Structure & Lab Layout; §6 Implementation & Reproduction.
 - **References**: [Assignment](../../docs/assignments/Lab1.pdf), [requirements](docs/REQUIREMENT.md), [Q&A](docs/QUESTIONS.md), [definition](../../docs/DEFINE.md), [design](../../docs/DESIGN.md), [audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md), [reporting rules](../../agents/rules/RESULTS_REPORTING.md).
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-23T07:40:00+07:00
+- **Last Updated**: 2026-12-29T13:50:33+07:00
 
 ---
 
@@ -58,9 +58,57 @@
 
 ---
 
-## 5. Lab Layout
+## 5. Folder Structure & Lab Layout
 
-- **[Core code](src/README.md)** (đọc phần này trước: mỗi file là một bước công thức), [legacy code](legacy/) (pipeline cũ, tái lập số liệu báo cáo), [tests](tests/), [walkthrough notebook (bản hoàn chỉnh chuẩn)](notebooks/01_lab1_foundations_walkthrough.ipynb), [basic concepts notebook (bản cơ bản học hiểu)](notebooks/02_lab1_basic_concepts.ipynb), [Phase 1–3 CSR config](configs/config_lab1_csr.yaml), [Phase 3 study config](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
+```text
+labs/lab1_rl_foundations/
+├── README.md                              # Tổng quan Lab 1, cấu trúc thư mục & lệnh tái lập
+├── __init__.py
+├── configs/                               # Cấu hình YAML cho 2 pipeline
+│   ├── config_lab1_csr.yaml               # Config chuẩn cho core src/ & Phase 1–3 CSR DP
+│   └── config_lab1.yaml                   # Config cho Phase 3 Study 3-seed
+├── src/                                   # Code lõi chuẩn (7 file gọn, 1 file = 1 bước công thức)
+│   ├── README.md                          # Cấu trúc script, đồ thị import & bản đồ công thức -> code
+│   ├── mdp.py                             # Lớp MDP(P, R, gamma, terminal)
+│   ├── discretizer.py                     # StateDiscretizer (4D obs -> 0..B^4-1 + TERM)
+│   ├── empirical_model.py                 # TransitionSampler & EmpiricalModel (CSR P_hat, R_hat)
+│   ├── dynamic_programming.py             # DPSolver, ValueIteration, PolicyIteration (iter & solve)
+│   ├── agents.py                          # RandomAgent, PolicyAgent, play_episodes
+│   ├── plots.py                           # Vẽ learning curve, hội tụ DP & so sánh DP vs Random
+│   └── main.py                            # Lab1Pipeline CLI chạy xuyên suốt cả Lab 1
+├── legacy/                                # Pipeline trước khi viết lại (tái lập đầy đủ số liệu báo cáo)
+│   ├── demo/                              # 4 script demo HUD Pygame & basic_gym_pipeline.py
+│   ├── phase1_random_baseline.py          # Phase 1: khảo sát env + Random 200 ep
+│   ├── run_phase2_audit.py                # Phase 2: 500k mẫu + audit 6 mức bins (không DP/VI)
+│   ├── run_phase3_dp.py                   # Phase 3 CSR: benchmark VI / PI-iter / PI-spsolve + RSS
+│   └── run_lab1.py, run_study.py, ...     # Phase 3 Study 3-seed & module hỗ trợ
+├── notebooks/                             # 2 notebook học & thuyết trình
+│   ├── 01_lab1_foundations_walkthrough.ipynb  # Bản hoàn chỉnh gắn config, video & biểu đồ Phase 1–3
+│   └── 02_lab1_basic_concepts.ipynb           # Bản cơ bản tối giản tự chạy từng bước để học hiểu
+├── tests/                                 # Bộ kiểm thử unit, smoke & toàn vẹn artifact (6 file)
+│   ├── test_core.py                       # Kiểm thử nhánh src/ mới
+│   └── test_{foundations,demo_configs,phase2_audit,phase3_dp,pipeline}.py
+├── docs/                                  # Toàn bộ báo cáo, slide, Q&A & infographic
+│   ├── FINAL_REPORT.md                    # Báo cáo tổng hợp Markdown
+│   ├── FINAL_REPORT_SLIDE.html            # Slide thuyết trình 14 trang (tự chứa Base64)
+│   ├── PHASE{1,2,3}_REPORT.md             # Báo cáo chi tiết từng Phase
+│   ├── REQUIREMENT.md, INPUT_OUTPUT.md    # Đề bài, phân công & bản đồ Input -> Output
+│   ├── SCRIPT_DATA_FLOW.md                # Sổ soi luồng biến (Debugger Watch) cho 7 file src/
+│   ├── LAB1_KNOWLEDGE.md, QUESTIONS.md, RL_QA_NOTES.md, ANALYSIS_ANSWERS.md
+│   ├── infographic/                       # 5 bộ infographic (DP_FLOW, SAMPLE_OUTPUT, MDP_result, DP_OUTPUT, SCRIPT_DATA_FLOW)
+│   ├── questions/                         # Ngân hàng câu hỏi vấn đáp 3 Phase (PHASE{1,2,3}_QUESTIONS.md)
+│   ├── phases/                            # Đặc tả thiết kế (01_LAB1_FOUNDATIONS.md)
+│   └── progress/                          # Trạng thái nghiệm thu (LAB1_STATUS.md)
+└── experiments/                           # Kết quả, biểu đồ & video theo từng thí nghiệm (runs/, checkpoints/, *.npz bị .gitignore)
+    ├── lab1_core/                         # Output của src/main.py (plots/ + results/summary.json)
+    ├── random_baseline/                   # Phase 1: plots/, results/, media/ (5 video HUD)
+    ├── phase2_model_audit/                # Phase 2: 6 mức bins nb_{4..18}, summary.csv, 2 biểu đồ Q1/Q2
+    ├── phase3_dp/                         # Phase 3 CSR DP: nb_{10,14}, 10 biểu đồ, media/ (3 video inference)
+    ├── lab1_foundations/                  # Phase 3 Study 3-seed (33 runs, 6 biểu đồ)
+    └── example/                           # Thư mục mẫu khung thí nghiệm
+```
+
+- **[Core code & Script Structure](src/README.md)** (đọc phần này trước: cấu trúc script, đồ thị phụ thuộc & bản đồ công thức → code), [Data-Flow Trace](docs/SCRIPT_DATA_FLOW.md), [legacy code](legacy/) (pipeline cũ, tái lập số liệu báo cáo), [tests](tests/), [walkthrough notebook (bản hoàn chỉnh chuẩn)](notebooks/01_lab1_foundations_walkthrough.ipynb), [basic concepts notebook (bản cơ bản học hiểu)](notebooks/02_lab1_basic_concepts.ipynb), [Phase 1–3 CSR config](configs/config_lab1_csr.yaml), [Phase 3 study config](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
 - Reports: [Requirements](docs/REQUIREMENT.md), [Minimum knowledge guide](docs/LAB1_KNOWLEDGE.md), [RL/MDP Q&A notes](docs/RL_QA_NOTES.md), [3-Phase oral Q&A bank](docs/questions/README.md), [Pipeline infographic & script](docs/infographic/DP_FLOW/CONTENT.md), [Phase 1 report](docs/PHASE1_REPORT.md), [Phase 2 report](docs/PHASE2_REPORT.md), [Phase 3 CSR DP report](docs/PHASE3_REPORT.md), [Q&A](docs/QUESTIONS.md), [Final report (Markdown)](docs/FINAL_REPORT.md), [Presentation slide deck](docs/FINAL_REPORT_SLIDE.html), [Input/Output & artifact map](docs/INPUT_OUTPUT.md), [Phase 3 3-seed study answers](docs/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md), and [formal Phase 1–2 audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
 - Result indices: [Phase 1 results & demo media index](experiments/random_baseline/results/README.md), [Phase 2 model audit results index](experiments/phase2_model_audit/results/README.md), [Phase 3 CSR DP results index](experiments/phase3_dp/results/README.md), and [Phase 3 study results index](experiments/lab1_foundations/results/README.md).
 
