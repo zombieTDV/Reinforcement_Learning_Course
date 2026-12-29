@@ -78,6 +78,9 @@ python -m labs.lab2_single_agent_rl.src.run_lab2
 # Full run + FrozenLake 8x8 (EXP 5, ~15 min on CPU)
 python -m labs.lab2_single_agent_rl.src.run_lab2 --with-8x8
 
+# Only FrozenLake 8x8 (EXP 5); seeds run in parallel
+python -m labs.lab2_single_agent_rl.src.run_lab2 --only-8x8
+
 # Unit tests
 python -m pytest labs/lab2_single_agent_rl/tests -q
 ```
@@ -94,6 +97,24 @@ Each run writes a new timestamped folder `experiments/lab2_td_control/runs/<YYYY
 
 Answers to the analysis questions: [docs/LAB2_ANSWERS.md](docs/LAB2_ANSWERS.md).
 
+### Slide deck
+
+[docs/FINAL_REPORT_SLIDE.html](docs/FINAL_REPORT_SLIDE.html) answers the assignment question by question (31 slides, single offline file).
+
+- **Keys:** `←` `→` change slide, `S` open the speaker-notes window, `F` full screen, `Home` / `End` first / last slide. Click a figure to zoom in; click again or press `Esc` to close.
+- **Edit:** change `docs/slides/slides_content.py`, then rebuild with `python -m labs.lab2_single_agent_rl.docs.slides.build_slides`. Code snippets and result tables are pulled from `src/` and `summary.json` at build time.
+
+### Interactive demo
+
+```bash
+python -m labs.lab2_single_agent_rl.demo.server        # opens http://127.0.0.1:8020/
+```
+
+- **Maps:** 4×4 non-slippery, 4×4 slippery, 8×8 slippery, CliffWalking.
+- **Players:** you (arrow keys), Q-learning, SARSA, random.
+- **Parameters:** edit episodes, α, γ, ε and seed, then press **Train** to learn a new Q-table live.
+- **Đặt về tốt nhất:** restores the lab's best parameters and the matching pre-trained Q-table (`demo/best_q_tables.npz`) for the selected map and algorithm.
+
 ---
 
 ## 7. Code Map & Reading Order
@@ -109,3 +130,4 @@ Read the files in this order. Each one is short and only depends on files above 
 7. [src/plotting.py](src/plotting.py): plotting helpers.
 8. [src/run_lab2.py](src/run_lab2.py): runs EXP 1–5 and saves plots and results.
 9. [tests/test_td_agents.py](tests/test_td_agents.py): unit tests for every piece above.
+10. [demo/server.py](demo/server.py) and [demo/index.html](demo/index.html): interactive demo on top of the same training code.

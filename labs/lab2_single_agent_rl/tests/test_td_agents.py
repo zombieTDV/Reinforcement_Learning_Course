@@ -107,6 +107,18 @@ def test_training_is_reproducible_with_same_seed():
     np.testing.assert_array_equal(a.episode_rewards, b.episode_rewards)
 
 
+@pytest.mark.parametrize("train", [train_q_learning, train_sarsa])
+def test_alpha_decay_reaches_zero_and_stops_learning(train):
+    """alpha_decay = 0 thì chỉ episode đầu được học; các episode sau có α = 0, Q giữ nguyên."""
+    env = make_frozenlake("4x4", False)
+    config = TrainConfig(episodes=300, epsilon_decay=1.0, alpha_decay=0.0, eval_every=1, eval_episodes=1)
+    result = train(env, config, eval_env=make_frozenlake("4x4", False))
+    np.testing.assert_array_equal(result.q_snapshots[0], result.q_table)
+
+    fixed = train(make_frozenlake("4x4", False), TrainConfig(episodes=300, epsilon_decay=1.0))
+    assert fixed.q_table.max() > 0  # α cố định (mặc định) thì vẫn học được
+
+
 # ---------------- Value Iteration (đáp án chuẩn để kiểm tra hội tụ) ----------------
 
 def test_value_iteration_on_deterministic_lake():

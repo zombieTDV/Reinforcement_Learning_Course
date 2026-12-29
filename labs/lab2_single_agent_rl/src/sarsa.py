@@ -21,6 +21,8 @@ So sánh với q_learning.py: cấu trúc giống hệt, chỉ khác 3 chỗ, đ
 
 from __future__ import annotations
 
+from typing import Callable
+
 import gymnasium as gym
 import numpy as np
 
@@ -54,7 +56,10 @@ def sarsa_update(
 
 
 def train_sarsa(
-    env: gym.Env, config: TrainConfig, eval_env: gym.Env | None = None
+    env: gym.Env,
+    config: TrainConfig,
+    eval_env: gym.Env | None = None,
+    on_episode: Callable[[int, TrainingResult], None] | None = None,
 ) -> TrainingResult:
     """Huấn luyện SARSA, đúng quy trình tóm tắt trong đề:
 
@@ -77,6 +82,7 @@ def train_sarsa(
     n_actions = env.action_space.n
     q_table = np.zeros((n_states, n_actions))
     epsilon = config.epsilon_start
+    alpha = config.alpha
 
     episode_rewards = np.zeros(config.episodes)
     episode_lengths = np.zeros(config.episodes, dtype=int)
@@ -102,7 +108,7 @@ def train_sarsa(
 
             sarsa_update(                                                           # Update Q(s, a)
                 q_table, state, action, reward, next_state, next_action, terminated,
-                config.alpha, config.gamma,
+                alpha, config.gamma,
             )
 
             episode_rewards[episode] += reward
@@ -119,6 +125,7 @@ def train_sarsa(
         # ---------- Bước 6: Kết thúc episode, giảm ε ----------
         epsilons[episode] = epsilon
         epsilon = decay_epsilon(epsilon, config.epsilon_decay, config.epsilon_min)
+        alpha = max(config.alpha_min, alpha * config.alpha_decay)  # mặc định α giữ nguyên
 
         # ---------- Bước 7 (định kỳ): Đánh giá chính sách greedy ----------
         if eval_env is not None and (episode + 1) % config.eval_every == 0:
@@ -128,5 +135,9 @@ def train_sarsa(
             result.eval_at_episode.append(episode + 1)
             result.eval_win_rate.append(metrics["win_rate"])
             result.q_snapshots.append(q_table.copy())
+
+        # Báo tiến độ cho bên ngoài (demo dùng để vẽ curve và để dừng giữa chừng).
+        if on_episode is not None:
+            on_episode(episode, result)
 
     return result

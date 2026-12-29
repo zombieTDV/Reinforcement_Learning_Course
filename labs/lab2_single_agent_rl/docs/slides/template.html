@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2: Q-learning và SARSA trên FrozenLake</title>
+<style>
+@@FONTS@@
+:root {
+  --lake: #0c3144; --ice: #f3f8fa; --white: #ffffff; --ink: #10222c; --ink-2: #475b66; --line: #c9d7de;
+  --q: #1f6fc9; --q-bg: #e2eefb; --s: #b84a10; --s-line: #f47230; --s-bg: #fdeade; --good: #006c10; --bad: #b92f30;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { background: var(--lake); color: var(--ink); font-family: Commissioner, "Segoe UI", Arial, sans-serif; overflow: hidden; }
+::selection { background: var(--q); color: #fff; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: 0 0; }
+.slide { position: absolute; inset: 0; background: var(--ice); padding: 56px 72px 84px; display: none; flex-direction: column; font-size: 27px; line-height: 1.45; }
+.slide.on { display: flex; }
+h1 { font-size: 78px; line-height: 1.12; letter-spacing: -.02em; font-weight: 700; text-wrap: balance; }
+h2 { font-size: 46px; line-height: 1.18; letter-spacing: -.012em; font-weight: 700; text-wrap: balance; margin-bottom: 30px; }
+h3 { font-size: 29px; line-height: 1.3; font-weight: 700; margin-bottom: 10px; }
+p { text-wrap: pretty; } p + p { margin-top: 16px; }
+.ask { color: var(--ink-2); margin: -16px 0 26px; }
+.body { flex: 1; min-height: 0; display: grid; gap: 48px; align-items: start; }
+.body { grid-auto-columns: minmax(0, 1fr); }
+.body:not(:nth-last-child(2)) { flex: none; margin-bottom: 34px; }
+.body > p + p, .stack > p + p { margin-top: 0; }
+.c2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .c-code { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 40px; }
+.c-fig { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } .c-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.stack { display: grid; gap: 26px; align-content: start; }
+ul, ol { padding-left: 1.15em; display: grid; gap: 12px; } li::marker { color: var(--ink-2); }
+ol.steps { counter-reset: n; list-style: none; padding: 0; gap: 16px; }
+ol.steps li { counter-increment: n; position: relative; padding-left: 58px; min-height: 40px; }
+ol.steps li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--lake); color: #fff; font-weight: 700; font-size: 22px; line-height: 40px; text-align: center; }
+.q { color: var(--q); font-weight: 700; } .s { color: var(--s); font-weight: 700; } .good { color: var(--good); font-weight: 700; } .bad { color: var(--bad); font-weight: 700; }
+.muted { color: var(--ink-2); } .small { font-size: 22px; line-height: 1.4; }
+code, pre { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-variant-ligatures: none; }
+code { font-size: .86em; white-space: nowrap; } .cmd { white-space: normal; overflow-wrap: anywhere; }
+.code { background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.code pre { padding: 20px 0; font-size: 18.6px; line-height: 1.55; }
+.code pre span.l { display: block; padding: 0 20px; white-space: pre; }
+.roomy .code pre { font-size: 22px; }
+.tight .code pre { font-size: 17.6px; }
+.snug .code pre { line-height: 1.42; padding: 14px 0; }
+.code .hit { background: #fff0b8; }
+.code .src { font-size: 19px; color: var(--ink-2); padding: 9px 24px; border-bottom: 1px solid var(--line); }
+.k { color: #8a2577; } .n { color: #0b5f9e; } .t { color: #2d6a1f; } .m { color: #5d6b73; }
+.formula { font-size: 31px; line-height: 1.5; padding: 20px 28px; background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
+.formula mark { background: none; color: inherit; font-weight: 700; border-radius: 6px; padding: 2px 10px; }
+.formula mark.q { background: var(--q-bg); color: var(--q); } .formula mark.s { background: var(--s-bg); color: var(--s); }
+.katex { font-size: 1.08em; } .katex-display { margin: 0; } .formula .katex-display { text-align: center; }
+.math td { vertical-align: middle; padding-top: 12px; padding-bottom: 12px; } .math td:first-child { font-weight: 600; } .math .katex { font-size: 1.1em; } .math td.small { font-size: 24px; }
+.env th { width: 118px; } .env td, .env th { vertical-align: middle; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 23px; } .num { text-align: right; padding-right: 20px; white-space: nowrap; }
+tr.pick td { background: #e4f3e4; } .dense { font-size: 24px; } .dense td, .dense th { padding-top: 8px; padding-bottom: 8px; }
+figure { display: grid; gap: 10px; } figcaption { font-size: 22px; line-height: 1.4; color: var(--ink-2); }
+svg { overflow: visible; display: block; width: 100%; height: auto; } svg text { font-family: Commissioner, Arial, sans-serif; }
+img { display: block; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+.answer { font-size: 32px; line-height: 1.4; font-weight: 600; margin-bottom: 26px; max-width: 1380px; }
+.cover { background: var(--lake); color: #fff; } .cover .muted { color: #b9d2de; }
+.cover .body { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 72px; } .cover p { font-size: 31px; margin-top: 26px; }
+nav { position: absolute; left: 0; right: 0; bottom: 0; height: 50px; padding: 0 72px; display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); background: var(--ice); font-size: 20px; }
+nav button { font: inherit; color: var(--ink-2); background: none; border: 0; border-radius: 6px; padding: 5px 13px; cursor: pointer; }
+nav button:hover { background: #dfeaf0; color: var(--ink); } nav button[aria-current] { background: var(--lake); color: #fff; font-weight: 600; }
+nav .count { margin-left: auto; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--q); outline-offset: 2px; }
+.dark nav { background: var(--lake); border-color: #2c5468; } .dark nav button, .dark nav .count { color: #b9d2de; }
+.dark nav button:hover { background: #1d4a60; color: #fff; } .dark nav button[aria-current] { background: #fff; color: var(--lake); }
+aside { display: none; }
+.zoomable { cursor: zoom-in; }
+#zoom { margin: auto; padding: 24px; border: 0; border-radius: 10px; background: var(--ice); color: var(--ink); max-width: none; max-height: none; overflow: hidden; cursor: zoom-out; }
+#zoom::backdrop { background: rgba(6, 24, 34, .82); }
+#zoom:focus-visible { outline: none; }
+@page { size: 1600px 900px; margin: 0; }
+@media print {
+  html, body { height: auto; overflow: visible; background: none; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .stage { position: static; transform: none !important; height: auto; } nav { display: none; }
+  .slide { position: relative; display: flex; height: 900px; break-after: page; }
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+@@SLIDES@@
+<nav id="nav" aria-label="Các phần"></nav>
+</main>
+<dialog id="zoom" aria-label="Hình phóng to, bấm để đóng"></dialog>
+<script>@@KATEX@@</script>
+<script>
+"use strict";
+document.querySelectorAll(".tex").forEach(e => katex.render(e.textContent, e, {displayMode: e.classList.contains("d"), throwOnError: false}));
+const slides = [...document.querySelectorAll(".slide")], stage = document.getElementById("stage"), nav = document.getElementById("nav");
+let at = 0, notes = null, started = Date.now();
+const sections = [...new Set(slides.map(s => s.dataset.section))];
+nav.innerHTML = sections.map(s => `<button type="button">${s}</button>`).join("") + '<span class="count"></span>';
+[...nav.querySelectorAll("button")].forEach((b, i) => b.onclick = () => { go(slides.findIndex(s => s.dataset.section === sections[i])); b.blur(); });
+function fit() {
+  const k = Math.min(innerWidth / 1600, innerHeight / 900);
+  stage.style.transform = `scale(${k}) translate(-50%, -50%)`;
+}
+// Bấm vào hình để phóng to; bấm lần nữa, Esc hoặc chuyển slide để đóng.
+const zoom = document.getElementById("zoom");
+function zoomIn(figure) {
+  const copy = figure.cloneNode(true), box = figure.getBoundingClientRect(), ratio = box.width / box.height;
+  const width = Math.min(innerWidth * .96 - 48, (innerHeight * .96 - 48) * ratio);
+  copy.removeAttribute("tabindex"); copy.classList.remove("zoomable");
+  copy.style.cssText += `;width:${width}px;height:${width / ratio}px;max-width:none`;
+  zoom.replaceChildren(copy); zoom.showModal();
+}
+document.querySelectorAll(".slide svg, .slide img").forEach(f => {
+  if (f.closest(".katex")) return;
+  f.classList.add("zoomable"); f.setAttribute("tabindex", "0");
+  f.addEventListener("click", () => zoomIn(f));
+  f.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); zoomIn(f); } });
+});
+zoom.addEventListener("click", () => zoom.close());
+addEventListener("resize", () => zoom.close());
+function go(i, push = true) {
+  zoom.close();
+  at = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, n) => s.classList.toggle("on", n === at));
+  stage.classList.toggle("dark", slides[at].classList.contains("cover"));
+  [...nav.querySelectorAll("button")].forEach((b, n) => sections[n] === slides[at].dataset.section ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+  nav.querySelector(".count").textContent = `${at + 1} / ${slides.length}`;
+  if (push) history.replaceState(null, "", "#" + (at + 1));
+  drawNotes();
+}
+const title = i => slides[i] ? slides[i].querySelector("h1,h2").textContent : "Hết";
+function drawNotes() {
+  if (!notes || notes.closed) return;
+  const d = notes.document;
+  d.getElementById("now").textContent = `${at + 1}. ${title(at)}`;
+  d.getElementById("text").innerHTML = slides[at].querySelector("aside").innerHTML;
+  d.getElementById("next").textContent = "Tiếp theo: " + title(at + 1);
+}
+function openNotes() {
+  notes = open("", "lab2-notes", "width=820,height=640");
+  if (!notes) { alert("Trình duyệt đang chặn cửa sổ ghi chú. Hãy cho phép cửa sổ bật lên rồi bấm S lại."); return; }
+  notes.document.open();
+  notes.document.write(`<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Ghi chú người thuyết trình</title><style>body{font:24px/1.5 system-ui,sans-serif;margin:28px;color:#10222c;background:#fff}h1{font-size:26px;line-height:1.3;margin:12px 0}p{margin:0 0 14px}#next,#time{color:#475b66;font-size:20px}</style><div id="time"></div><h1 id="now"></h1><div id="text"></div><p id="next"></p></html>`);
+  notes.document.close();
+  notes.document.onkeydown = onKey;
+  drawNotes(); tick();
+}
+function tick() {
+  if (!notes || notes.closed) return;
+  const s = Math.floor((Date.now() - started) / 1000);
+  notes.document.getElementById("time").textContent = `Đã nói ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+setInterval(tick, 1000);
+function onKey(e) {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const act = {ArrowRight: () => go(at + 1), ArrowDown: () => go(at + 1), PageDown: () => go(at + 1), " ": () => go(at + (e.shiftKey ? -1 : 1)),
+    ArrowLeft: () => go(at - 1), ArrowUp: () => go(at - 1), PageUp: () => go(at - 1), Home: () => go(0), End: () => go(slides.length - 1),
+    f: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(), s: openNotes}[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+  if (!act || (e.key === " " && e.target.tagName === "BUTTON")) return;
+  e.preventDefault(); act();
+}
+addEventListener("keydown", onKey); addEventListener("resize", fit);
+addEventListener("hashchange", () => go((parseInt(location.hash.slice(1)) || 1) - 1, false));
+let touchX = null;
+addEventListener("touchstart", e => touchX = e.touches[0].clientX, {passive: true});
+addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - touchX; if (Math.abs(d) > 60) go(at + (d < 0 ? 1 : -1)); });
+fit(); go((parseInt(location.hash.slice(1)) || 1) - 1, false);
+</script>
+</body>
+</html>

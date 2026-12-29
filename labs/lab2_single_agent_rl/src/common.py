@@ -81,6 +81,9 @@ class TrainConfig:
         eval_every:      cứ sau bao nhiêu episode thì dừng lại đánh giá chính sách greedy.
         eval_episodes:   số episode chạy trong mỗi lần đánh giá greedy.
         seed:            hạt giống ngẫu nhiên, đảm bảo chạy lại ra đúng kết quả cũ.
+        alpha_decay:     sau MỖI episode: α ← max(alpha_min, α × alpha_decay).
+                         Mặc định 1.0 = giữ α cố định. Giảm α giúp Q bớt dao động ở cuối quá trình train.
+        alpha_min:       α không bao giờ giảm thấp hơn giá trị này.
     """
 
     episodes: int = 20_000
@@ -92,6 +95,8 @@ class TrainConfig:
     eval_every: int = 500
     eval_episodes: int = 200
     seed: int = 0
+    alpha_decay: float = 1.0
+    alpha_min: float = 0.0
 
 
 @dataclass

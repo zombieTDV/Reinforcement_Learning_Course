@@ -18,6 +18,8 @@ So sánh với sarsa.py: hai file có cấu trúc giống hệt nhau, chỉ khá
 
 from __future__ import annotations
 
+from typing import Callable
+
 import gymnasium as gym
 import numpy as np
 
@@ -54,7 +56,10 @@ def q_learning_update(
 
 
 def train_q_learning(
-    env: gym.Env, config: TrainConfig, eval_env: gym.Env | None = None
+    env: gym.Env,
+    config: TrainConfig,
+    eval_env: gym.Env | None = None,
+    on_episode: Callable[[int, TrainingResult], None] | None = None,
 ) -> TrainingResult:
     """Huấn luyện Q-learning trên môi trường rời rạc (FrozenLake, CliffWalking, ...).
 
@@ -77,6 +82,7 @@ def train_q_learning(
     n_actions = env.action_space.n
     q_table = np.zeros((n_states, n_actions))
     epsilon = config.epsilon_start
+    alpha = config.alpha
 
     # Các mảng ghi lại quá trình học (để vẽ đồ thị sau này).
     episode_rewards = np.zeros(config.episodes)
@@ -101,7 +107,7 @@ def train_q_learning(
 
             q_learning_update(                                          # 4. Cập nhật Q-table
                 q_table, state, action, reward, next_state, terminated,
-                config.alpha, config.gamma,
+                alpha, config.gamma,
             )
 
             # Ghi log của bước này.
@@ -116,6 +122,7 @@ def train_q_learning(
         # Ghi lại ε đã dùng trong episode này, rồi giảm ε cho episode sau.
         epsilons[episode] = epsilon
         epsilon = decay_epsilon(epsilon, config.epsilon_decay, config.epsilon_min)
+        alpha = max(config.alpha_min, alpha * config.alpha_decay)  # mặc định α giữ nguyên
 
         # Định kỳ đánh giá chính sách greedy để xem "tỉ lệ thắng tăng dần theo số episode".
         if eval_env is not None and (episode + 1) % config.eval_every == 0:
@@ -125,5 +132,9 @@ def train_q_learning(
             result.eval_at_episode.append(episode + 1)
             result.eval_win_rate.append(metrics["win_rate"])
             result.q_snapshots.append(q_table.copy())
+
+        # Báo tiến độ cho bên ngoài (demo dùng để vẽ curve và để dừng giữa chừng).
+        if on_episode is not None:
+            on_episode(episode, result)
 
     return result

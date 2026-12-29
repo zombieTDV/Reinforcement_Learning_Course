@@ -22,8 +22,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, replace
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 from typing import Callable
 
@@ -88,8 +91,11 @@ CLIFF_CONFIG = TrainConfig(
 )
 
 # FrozenLake 8x8: nhiều trạng thái hơn nên cần nhiều episode hơn và giảm ε chậm hơn.
+#   γ = 0.995: đường đi dài hơn 4x4, γ = 0.99 coi nhẹ GOAL ở xa quá mức.
+#   α giảm từ 0.1 xuống 0.005 ở episode cuối, để Q-table bớt dao động và chính sách ổn định.
 FROZENLAKE_8X8_CONFIG = replace(
-    FROZENLAKE_CONFIG, episodes=100_000, epsilon_decay=0.99995, eval_every=2_500
+    FROZENLAKE_CONFIG, episodes=100_000, gamma=0.995, epsilon_decay=0.99995, eval_every=2_500,
+    alpha_min=0.005, alpha_decay=0.05 ** (1 / 100_000),
 )
 
 FINAL_EVAL_EPISODES = 1_000   # số episode dùng để đánh giá chính sách greedy cuối cùng
@@ -107,12 +113,16 @@ def train_many_seeds(
     seeds: list[int],
 ) -> list[TrainingResult]:
     """Huấn luyện `algorithm` một lần cho mỗi seed. Mỗi seed dùng env train và env eval riêng."""
-    runs = []
-    for seed in seeds:
-        seeded_config = replace(config, seed=seed)
-        train = ALGORITHMS[algorithm]
-        runs.append(train(make_env(), seeded_config, eval_env=make_env()))
-        print(f"    {algorithm:<10} seed={seed}  xong")
+    # Mỗi seed độc lập (rng và env riêng) nên chạy song song không làm đổi kết quả.
+    # Chừa lại vài nhân CPU để máy không bị quá tải.
+    workers = min(len(seeds), max(1, (os.cpu_count() or 1) // 2))
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        futures = [
+            pool.submit(ALGORITHMS[algorithm], make_env(), replace(config, seed=seed), make_env())
+            for seed in seeds
+        ]
+        runs = [future.result() for future in futures]
+    print(f"    {algorithm:<10} seeds={seeds}  xong", flush=True)
     return runs
 
 
@@ -158,7 +168,7 @@ def frozenlake_optimal_values(map_name: str, slippery: bool, gamma: float) -> np
 
 def frozenlake_factory(map_name: str, slippery: bool) -> Callable:
     """Trả về một hàm không tham số, mỗi lần gọi tạo một env FrozenLake mới."""
-    return lambda: make_frozenlake(map_name, slippery)
+    return partial(make_frozenlake, map_name, slippery)
 
 
 # =============================================================================
@@ -426,6 +436,7 @@ def main() -> None:
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     parser.add_argument("--quick", action="store_true", help="chạy thử: ít episode, 2 seed")
     parser.add_argument("--with-8x8", action="store_true", help="thêm EXP 5 trên bản đồ 8x8 (chậm)")
+    parser.add_argument("--only-8x8", action="store_true", help="chỉ chạy EXP 5")
     args = parser.parse_args()
 
     frozen_config, cliff_config, big_config = FROZENLAKE_CONFIG, CLIFF_CONFIG, FROZENLAKE_8X8_CONFIG
@@ -434,9 +445,12 @@ def main() -> None:
         seeds = seeds[:2]
         frozen_config = replace(frozen_config, episodes=3_000, epsilon_decay=0.998, eval_every=500)
         cliff_config = replace(cliff_config, episodes=200)
-        big_config = replace(big_config, episodes=5_000, epsilon_decay=0.999, eval_every=1_000)
+        big_config = replace(big_config, episodes=5_000, epsilon_decay=0.999, eval_every=1_000,
+                             alpha_decay=0.05 ** (1 / 5_000))
 
     run_name = "lab2_quick" if args.quick else f"lab2_seeds{len(seeds)}"
+    if args.only_8x8:
+        run_name += "_8x8"
     run_dir = OUTPUT_ROOT / f"{datetime.now():%Y%m%d_%H%M%S}_{run_name}"
     plots_dir, results_dir = run_dir / "plots", run_dir / "results"
     plots_dir.mkdir(parents=True)
@@ -445,46 +459,48 @@ def main() -> None:
     summary = {
         "run_dir": str(run_dir),
         "seeds": seeds,
-        "configs": {"frozenlake_4x4": asdict(frozen_config), "cliffwalking": asdict(cliff_config)},
+        "configs": {},
     }
     q_tables = {}
 
-    print("EXP 1 + 2: Q-learning & SARSA trên FrozenLake 4x4")
-    runs_4x4 = run_frozenlake_4x4(seeds, frozen_config)
-    summary["exp1"] = plot_exp1_q_learning(runs_4x4, plots_dir)
-    plot_exp2_comparison(runs_4x4, plots_dir)
-    summary["exp2"] = {
-        f"is_slippery={slip}": {
-            algo: summarize_runs(runs_4x4[(slip, algo)], frozenlake_factory("4x4", slip),
-                                 frozenlake_optimal_values("4x4", slip, frozen_config.gamma))
-            for algo in ALGORITHMS
+    if not args.only_8x8:
+        summary["configs"].update(frozenlake_4x4=asdict(frozen_config), cliffwalking=asdict(cliff_config))
+        print("EXP 1 + 2: Q-learning & SARSA trên FrozenLake 4x4")
+        runs_4x4 = run_frozenlake_4x4(seeds, frozen_config)
+        summary["exp1"] = plot_exp1_q_learning(runs_4x4, plots_dir)
+        plot_exp2_comparison(runs_4x4, plots_dir)
+        summary["exp2"] = {
+            f"is_slippery={slip}": {
+                algo: summarize_runs(runs_4x4[(slip, algo)], frozenlake_factory("4x4", slip),
+                                     frozenlake_optimal_values("4x4", slip, frozen_config.gamma))
+                for algo in ALGORITHMS
+            }
+            for slip in (False, True)
         }
-        for slip in (False, True)
-    }
-    for (slip, algo), runs in runs_4x4.items():
-        q_tables[f"frozenlake4x4_slippery{slip}_{algo}"] = np.stack([r.q_table for r in runs])
+        for (slip, algo), runs in runs_4x4.items():
+            q_tables[f"frozenlake4x4_slippery{slip}_{algo}"] = np.stack([r.q_table for r in runs])
 
-    print("EXP 3: epsilon decay")
-    runs_decay = run_epsilon_decay_sweep(seeds, frozen_config, runs_4x4)
-    summary["exp3"] = {
-        f"decay={decay}": {
-            algo: summarize_runs(runs_decay[(decay, algo)], frozenlake_factory("4x4", True),
-                                 frozenlake_optimal_values("4x4", True, frozen_config.gamma))
-            for algo in ALGORITHMS
+        print("EXP 3: epsilon decay")
+        runs_decay = run_epsilon_decay_sweep(seeds, frozen_config, runs_4x4)
+        summary["exp3"] = {
+            f"decay={decay}": {
+                algo: summarize_runs(runs_decay[(decay, algo)], frozenlake_factory("4x4", True),
+                                     frozenlake_optimal_values("4x4", True, frozen_config.gamma))
+                for algo in ALGORITHMS
+            }
+            for decay in EPSILON_DECAYS
         }
-        for decay in EPSILON_DECAYS
-    }
-    plot_exp3_epsilon_decay(runs_decay, summary["exp3"], plots_dir)
+        plot_exp3_epsilon_decay(runs_decay, summary["exp3"], plots_dir)
 
-    print("EXP 4: CliffWalking")
-    runs_cliff = run_cliff(seeds, cliff_config)
-    summary["exp4"] = {"CliffWalking": {algo: summarize_runs(r, make_cliffwalking)
-                                        for algo, r in runs_cliff.items()}}
-    summary["exp4"]["paths"] = plot_exp4_cliff(runs_cliff, plots_dir)
-    for algo, runs in runs_cliff.items():
-        q_tables[f"cliffwalking_{algo}"] = np.stack([r.q_table for r in runs])
+        print("EXP 4: CliffWalking")
+        runs_cliff = run_cliff(seeds, cliff_config)
+        summary["exp4"] = {"CliffWalking": {algo: summarize_runs(r, make_cliffwalking)
+                                            for algo, r in runs_cliff.items()}}
+        summary["exp4"]["paths"] = plot_exp4_cliff(runs_cliff, plots_dir)
+        for algo, runs in runs_cliff.items():
+            q_tables[f"cliffwalking_{algo}"] = np.stack([r.q_table for r in runs])
 
-    if args.with_8x8:
+    if args.with_8x8 or args.only_8x8:
         print("EXP 5: FrozenLake 8x8")
         summary["configs"]["frozenlake_8x8"] = asdict(big_config)
         runs_8x8, summary["exp5"] = run_and_plot_8x8(seeds, big_config, plots_dir)
@@ -494,13 +510,14 @@ def main() -> None:
     (results_dir / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
     np.savez(results_dir / "q_tables.npz", **q_tables)
 
-    print_table("EXP 2: Q-learning vs SARSA (FrozenLake 4x4)", summary["exp2"])
-    print_table("EXP 3: epsilon decay (FrozenLake 4x4, is_slippery=True)", summary["exp3"])
-    print_table("EXP 4: CliffWalking (ε = 0.1 cố định)",
-                {"CliffWalking": summary["exp4"]["CliffWalking"]})
-    for algo, s in summary["exp4"]["CliffWalking"].items():
-        print(f"    {algo}: reward TB 100 episode train cuối = {s['train_mean_reward_last_100']:.1f}")
-    if args.with_8x8:
+    if not args.only_8x8:
+        print_table("EXP 2: Q-learning vs SARSA (FrozenLake 4x4)", summary["exp2"])
+        print_table("EXP 3: epsilon decay (FrozenLake 4x4, is_slippery=True)", summary["exp3"])
+        print_table("EXP 4: CliffWalking (ε = 0.1 cố định)",
+                    {"CliffWalking": summary["exp4"]["CliffWalking"]})
+        for algo, s in summary["exp4"]["CliffWalking"].items():
+            print(f"    {algo}: reward TB 100 episode train cuối = {s['train_mean_reward_last_100']:.1f}")
+    if args.with_8x8 or args.only_8x8:
         print_table("EXP 5: FrozenLake 8x8 (is_slippery=True)", {"8x8": summary["exp5"]})
     print(f"\nĐã lưu kết quả vào: {run_dir}")
 

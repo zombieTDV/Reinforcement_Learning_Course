@@ -33,13 +33,15 @@
     "frozenlake_8x8": {
       "episodes": 100000,
       "alpha": 0.1,
-      "gamma": 0.99,
+      "gamma": 0.995,
       "epsilon_start": 1.0,
       "epsilon_min": 0.01,
       "epsilon_decay": 0.99995,
       "eval_every": 2500,
       "eval_episodes": 200,
-      "seed": 0
+      "seed": 0,
+      "alpha_decay": 0.9999700431259806,
+      "alpha_min": 0.005
     }
   },
   "exp1": {
@@ -490,21 +492,21 @@
         3,
         4
       ],
-      "final_greedy_win_rate_mean": 0.8382,
-      "final_greedy_win_rate_std": 0.0666375269649167,
+      "final_greedy_win_rate_mean": 0.8914,
+      "final_greedy_win_rate_std": 0.002059126028197402,
       "final_greedy_win_rate_per_seed": [
-        0.868,
-        0.872,
-        0.871,
-        0.875,
-        0.705
+        0.889,
+        0.892,
+        0.895,
+        0.891,
+        0.89
       ],
-      "final_greedy_mean_length": 87.8612,
-      "train_success_last_1000": 0.8068,
-      "train_mean_reward_last_100": 0.7820000000000001,
-      "train_total_falls_mean": 49836.0,
+      "final_greedy_mean_length": 98.0832,
+      "train_success_last_1000": 0.8615999999999999,
+      "train_mean_reward_last_100": 0.858,
+      "train_total_falls_mean": 43647.8,
       "final_epsilon": 0.01,
-      "final_value_error_mean": 0.02071645379409346
+      "final_value_error_mean": 0.023546714207010606
     },
     "SARSA": {
       "seeds": [
@@ -514,21 +516,22 @@
         3,
         4
       ],
-      "final_greedy_win_rate_mean": 0.8196,
-      "final_greedy_win_rate_std": 0.03929681920970194,
+      "final_greedy_win_rate_mean": 0.8855999999999999,
+      "final_greedy_win_rate_std": 0.007552483035399689,
       "final_greedy_win_rate_per_seed": [
-        0.857,
-        0.845,
-        0.748,
-        0.84,
-        0.808
+        0.874,
+        0.88,
+        0.89,
+        0.895,
+        0.889
       ],
-      "final_greedy_mean_length": 84.3998,
-      "train_success_last_1000": 0.8093999999999999,
-      "train_mean_reward_last_100": 0.774,
-      "train_total_falls_mean": 48838.0,
+      "final_greedy_mean_length": 101.7,
+      "train_success_last_1000": 0.8572,
+      "train_mean_reward_last_100": 0.8460000000000001,
+      "train_total_falls_mean": 39965.6,
       "final_epsilon": 0.01,
-      "final_value_error_mean": 0.043806237766071246
+      "final_value_error_mean": 0.08178320194020135
     }
-  }
+  },
+  "exp5_run_dir": "/Users/quangmanh/Project/Reinforcement_Learning_Course/labs/lab2_single_agent_rl/experiments/lab2_td_control/runs/20261229_113211_lab2_seeds5_8x8"
 }

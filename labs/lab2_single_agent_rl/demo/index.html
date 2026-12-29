@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Lab 2: Q-learning và SARSA</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f3f5f7; --surface: #ffffff; --ink: #191919; --ink-2: #5c6166; --line: #d9dee3;
+  --accent: #2370cd; --on-accent: #ffffff; --heat: #257de0; --token: #f47230;
+  --hole: #22303d; --goal: #006c10; --bad: #b92f30; --cell: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #111315; --surface: #191919; --ink: #efefef; --ink-2: #a3a8ad; --line: #34383c;
+    --accent: #6aabf1; --on-accent: #10161c; --heat: #338ced; --token: #e76624;
+    --hole: #000000; --goal: #0aac23; --bad: #f07a7b; --cell: #212427;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, sans-serif; }
+main { max-width: 1240px; margin: 0 auto; padding: 20px 16px 40px; }
+h1 { font-size: 22px; line-height: 1.25; margin: 0 0 14px; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+button, input, select { font: inherit; color: inherit; }
+button { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pickers { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 16px; }
+.picker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.picker > span { color: var(--ink-2); margin-right: 4px; }
+.picker button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; min-width: 0; }
+.side { display: grid; gap: 16px; min-width: 0; }
+.note { color: var(--ink-2); margin: 0 0 12px; }
+.board { position: relative; display: grid; gap: 2px; margin: 0 auto; background: var(--line); border: 2px solid var(--line); border-radius: 6px; overflow: hidden; }
+.cell { aspect-ratio: 1; display: grid; place-items: center; background: var(--cell); min-width: 0; font-size: clamp(10px, 1.5vw, 15px); font-weight: 600; }
+.cell svg { width: 42%; height: 42%; }
+.cell.hole { background: var(--hole); color: #fff; }
+.cell.goal { background: #006c10; color: #fff; }
+.cell.crash { box-shadow: inset 0 0 0 4px var(--bad); }
+.token { position: absolute; display: grid; place-items: center; pointer-events: none; transition: left .12s, top .12s; }
+.token::before { content: ""; width: 46%; height: 46%; border-radius: 50%; background: var(--token); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
+.status { min-height: 48px; margin: 14px 0 10px; }
+.status b { display: block; }
+.bad { color: var(--bad); } .good { color: var(--goal); }
+.row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.row label { display: flex; gap: 6px; align-items: center; }
+.pad { display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; }
+.pad button { height: 40px; padding: 0; display: grid; place-items: center; }
+.pad svg { width: 18px; height: 18px; }
+.pad [data-dir=up] { grid-area: 1/2; } .pad [data-dir=left] { grid-area: 2/1; }
+.pad [data-dir=down] { grid-area: 2/2; } .pad [data-dir=right] { grid-area: 2/3; }
+[hidden] { display: none !important; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fields label { display: grid; gap: 2px; font-size: 13px; color: var(--ink-2); }
+.fields input { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--cell); color: var(--ink); font-size: 15px; }
+.fields input:user-invalid { border-color: var(--bad); }
+.hint { font-size: 13px; color: var(--ink-2); margin: 10px 0; }
+.best { width: 100%; margin-top: 8px; }
+progress { width: 100%; height: 8px; accent-color: var(--accent); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 5px 6px; text-align: right; border-top: 1px solid var(--line); }
+th { font-weight: 500; color: var(--ink-2); font-size: 13px; }
+th:first-child, td:first-child { text-align: left; }
+thead th { border-top: 0; }
+.qmax { font-weight: 700; }
+.scroll { overflow-x: auto; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; touch-action: pan-y; }
+.chart text { fill: var(--ink-2); font-size: 11px; }
+.tip { position: absolute; top: 0; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 3px 7px; font-size: 12px; white-space: nowrap; }
+.lower { margin-top: 16px; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .token { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .token { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lab 2: chơi FrozenLake và CliffWalking</h1>
+  <div class="pickers">
+    <div class="picker" id="modes" role="group" aria-label="Bản đồ"><span>Bản đồ</span></div>
+    <div class="picker" id="players" role="group" aria-label="Người chơi"><span>Người chơi</span></div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <section class="panel">
+        <p class="note" id="modeNote"></p>
+        <div class="board" id="board"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <div class="row">
+          <div class="pad" id="pad" aria-label="Di chuyển"></div>
+          <button class="primary" id="auto">Tự chơi</button>
+          <button id="one">Đi 1 bước</button>
+          <button id="fresh">Ván mới</button>
+          <label id="speedBox">Tốc độ <input type="range" id="speed" min="1" max="30" value="8"></label>
+          <label id="epsBox">ε khi chơi <input type="range" id="playEps" min="0" max="1" step="0.01" value="0"> <output id="playEpsOut">0.00</output></label>
+          <label><input type="checkbox" id="showQ" checked> Hiện Q-table</label>
+        </div>
+      </section>
+
+      <section class="panel lower">
+        <div class="row" style="justify-content:space-between">
+          <h2 style="margin:0">Kết quả trên bản đồ này</h2>
+          <div class="row"><button id="evaluate">Chơi nhanh nhiều ván</button><button id="clear">Xóa bảng</button></div>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Người chơi</th><th>Số ván</th><th>Thắng</th><th>Rơi / ván</th><th>Điểm TB</th><th>Bước TB</th></tr></thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="side">
+      <section class="panel">
+        <h2 id="trainTitle"></h2>
+        <form id="form">
+          <fieldset id="fields" style="border:0;padding:0;margin:0;min-width:0"><div class="fields" id="inputs"></div></fieldset>
+          <p class="hint" id="hint"></p>
+          <div class="row">
+            <button class="primary" id="train">Train</button>
+            <button type="button" id="stop" hidden>Dừng</button>
+          </div>
+          <button type="button" class="best" id="best">Đặt về tốt nhất</button>
+        </form>
+        <div id="progressBox" hidden>
+          <p class="hint" id="progressText"></p>
+          <progress id="progress" max="1" value="0" aria-label="Tiến độ train"></progress>
+        </div>
+      </section>
+      <section class="panel" id="chartBox" hidden>
+        <h2 id="chartTitle"></h2>
+        <div class="chart" id="chart"></div>
+      </section>
+      <section class="panel" id="qBox">
+        <h2 id="qTitle"></h2>
+        <table><tbody id="qValues"></tbody></table>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const DIR = {
+  left: {name: "trái", delta: [0, -1], turn: 180}, right: {name: "phải", delta: [0, 1], turn: 0},
+  up: {name: "lên", delta: [-1, 0], turn: 270}, down: {name: "xuống", delta: [1, 0], turn: 90},
+};
+const PLAYERS = {human: "Bạn", "Q-learning": "Q-learning", SARSA: "SARSA", random: "Ngẫu nhiên"};
+const FIELDS = {
+  episodes: "Số episode", seed: "Seed", alpha: "α ban đầu", alpha_end: "α cuối",
+  gamma: "γ (coi trọng tương lai)", epsilon_decay: "ε decay mỗi episode",
+  epsilon_start: "ε ban đầu", epsilon_min: "ε nhỏ nhất",
+};
+const arrow = dir => `<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${DIR[dir].turn}deg)"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+let sessionId = sessionStorage.getItem("lab2-demo");
+if (!sessionId) { sessionId = [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, "0")).join(""); sessionStorage.setItem("lab2-demo", sessionId); }
+
+let modes, limits, modeKey = "lake4_slippery", player = "Q-learning", algorithm = "Q-learning";
+let agent = null, position = 0, finished = true, moving = false, playing = false, timer = 0;
+let game = {steps: 0, reward: 0, falls: 0}, training = false, trainTarget = null, epoch = 0;
+const scores = {};
+
+async function api(path, body = {}) {
+  let response;
+  try {
+    response = await fetch("/api/" + path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({session: sessionId, ...body})});
+  } catch { throw new Error("Mất kết nối với server. Kiểm tra cửa sổ terminal đang chạy demo."); }
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error);
+  return data;
+}
+function say(title, detail = "", tone = "") {
+  const b = document.createElement("b"); b.className = tone; b.textContent = title;
+  $("status").replaceChildren(b, detail);
+}
+const guard = fn => async (...args) => { try { await fn(...args); } catch (e) { stopAuto(); say("Có lỗi", e.message, "bad"); } };
+const mode = () => modes[modeKey];
+const format = (x, digits = 2) => x.toLocaleString("vi-VN", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+
+// ---------- Bàn chơi ----------
+function drawBoard() {
+  const {cells, columns, actions} = mode(), board = $("board");
+  const rows = cells.length / columns;
+  board.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
+  board.style.maxWidth = columns > 8 ? "100%" : "min(100%, 520px)";
+  const values = agent.q.map(q => Math.max(...q));
+  const open = values.filter((v, s) => "SF".includes(cells[s]));
+  const low = Math.min(...open), high = Math.max(...open);
+  board.replaceChildren(...[...cells].map((kind, s) => {
+    const cell = document.createElement("div");
+    cell.className = "cell";
+    if (kind === "H" || kind === "C") { cell.classList.add("hole"); cell.textContent = kind === "H" ? "Hố" : "Vực"; }
+    else if (kind === "G") { cell.classList.add("goal"); cell.textContent = "Đích"; }
+    else {
+      const known = agent.q[s].some(q => q !== 0);
+      if ($("showQ").checked && known) {
+        const share = high > low ? (values[s] - low) / (high - low) : 0;
+        cell.style.background = `color-mix(in srgb, var(--heat) ${Math.round(5 + share * 50)}%, var(--cell))`;
+        cell.innerHTML = arrow(actions[agent.q[s].indexOf(values[s])]);
+      } else if (kind === "S") cell.textContent = "Đầu";
+      cell.title = actions.map((a, i) => `${DIR[a].name}: ${agent.q[s][i].toFixed(3)}`).join("\n");
+    }
+    return cell;
+  }));
+  const token = document.createElement("div");
+  token.className = "token"; token.id = "token";
+  token.style.width = 100 / columns + "%"; token.style.height = 100 / rows + "%";
+  board.append(token);
+  drawPosition();
+}
+function drawPosition() {
+  const {columns, cells, actions} = mode(), rows = cells.length / columns;
+  $("token").style.left = position % columns * 100 / columns + "%";
+  $("token").style.top = Math.floor(position / columns) * 100 / rows + "%";
+  $("qTitle").textContent = `Q của ${algorithm} tại ô đang đứng`;
+  const q = agent.q[position], top = Math.max(...q), tied = q.every(v => v === top);
+  $("qValues").innerHTML = actions.map((a, i) => `<tr class="${q[i] === top && !tied ? "qmax" : ""}"><td>${DIR[a].name}</td><td>${format(q[i], 3)}${q[i] === top && !tied ? " (cao nhất)" : ""}</td></tr>`).join("");
+}
+function targetOf(state, dir) {
+  const {columns, cells} = mode(), rows = cells.length / columns, [dr, dc] = DIR[dir].delta;
+  const r = Math.min(rows - 1, Math.max(0, Math.floor(state / columns) + dr));
+  const c = Math.min(columns - 1, Math.max(0, state % columns + dc));
+  return r * columns + c;
+}
+
+async function newGame() {
+  const mine = ++epoch;
+  const data = await api("reset", {mode: modeKey});
+  if (mine !== epoch) return;
+  position = data.state; finished = false; game = {steps: 0, reward: 0, falls: 0};
+  document.querySelectorAll(".crash").forEach(c => c.classList.remove("crash"));
+  drawPosition();
+  say(player === "human" ? "Tới lượt bạn" : "Sẵn sàng", player === "human" ? "Dùng phím mũi tên hoặc các nút bên dưới để đi." : "Bấm Tự chơi để xem, hoặc Đi 1 bước.");
+}
+async function step(action) {
+  if (moving) return;
+  moving = true;
+  const mine = epoch;
+  try {
+    if (finished) { await newGame(); if (player === "human") return; }
+    const current = epoch;
+    const move = await api("step", {player, action, epsilon: +$("playEps").value});
+    if (current !== epoch) return;
+    showMove(move);
+  } finally { moving = false; }
+}
+function showMove(move) {
+  const dir = mode().actions[move.action], target = targetOf(move.before, dir);
+  position = move.state; finished = move.finished;
+  game.steps++; game.reward += move.reward; game.falls += move.fell;
+  document.querySelectorAll(".crash").forEach(c => c.classList.remove("crash"));
+  if (move.fell) $("board").children[modeKey === "cliff" ? target : position].classList.add("crash");
+  drawPosition();
+  const slipped = modeKey !== "cliff" && target !== move.state;
+  const text = `Bước ${game.steps}/${mode().max_steps}, điểm ${format(game.reward, 0)}. Chọn đi ${DIR[dir].name}${slipped ? ", nhưng bị trượt" : ""}.`;
+  if (move.won) say("Tới đích!", text, "good");
+  else if (move.finished && move.fell) say("Rơi xuống hố, hết ván", text, "bad");
+  else if (move.finished) say("Hết số bước cho phép, tính là thua", text, "bad");
+  else if (move.fell) say("Rơi vực, −100 điểm và về ô đầu", text, "bad");
+  else say(slipped ? "Bị trượt" : "Đang chơi", text);
+  if (move.finished) addScore(player, {episodes: 1, win_rate: +move.won, falls: game.falls, mean_reward: game.reward, mean_steps: game.steps});
+}
+function stopAuto() { playing = false; clearTimeout(timer); $("auto").textContent = "Tự chơi"; }
+async function autoLoop() {
+  if (!playing) return;
+  await step(null);
+  if (playing) timer = setTimeout(guard(autoLoop), finished ? 900 : 1000 / $("speed").value);
+}
+
+// ---------- Bảng kết quả ----------
+function addScore(who, r) {
+  const table = scores[modeKey] ??= {}, old = table[who] ?? {episodes: 0, win_rate: 0, falls: 0, mean_reward: 0, mean_steps: 0};
+  const n = old.episodes + r.episodes, merged = {episodes: n};
+  for (const k of ["win_rate", "falls", "mean_reward", "mean_steps"]) merged[k] = (old[k] * old.episodes + r[k] * r.episodes) / n;
+  table[who] = merged; drawScores();
+}
+function drawScores() {
+  const table = scores[modeKey] ?? {};
+  $("scores").innerHTML = Object.entries(PLAYERS).map(([key, name]) => {
+    const s = table[key];
+    return `<tr><td>${name}</td>` + (s ? `<td>${s.episodes.toLocaleString("vi-VN")}</td><td>${format(s.win_rate * 100, 1)}%</td><td>${format(s.falls)}</td><td>${format(s.mean_reward)}</td><td>${format(s.mean_steps, 1)}</td>` : "<td>0</td>" + "<td>–</td>".repeat(4)) + "</tr>";
+  }).join("");
+}
+
+// ---------- Train ----------
+function fillParams(params) { for (const k in FIELDS) $("p_" + k).value = +params[k].toPrecision(8); updateHint(); }
+function readParams() { return Object.fromEntries(Object.keys(FIELDS).map(k => [k, $("p_" + k).valueAsNumber])); }
+function updateHint() {
+  const p = readParams(), a = agent.params;
+  const changed = Object.keys(FIELDS).some(k => Math.abs(p[k] - a[k]) > 1e-9 || Number.isNaN(p[k]));
+  const source = {best: "Đang dùng bản tốt nhất của lab.", trained: "Đang dùng bản bạn vừa train.", stopped: "Đang dùng bản train dở vì bạn đã dừng."}[agent.source];
+  let floor = "";
+  if (p.epsilon_decay < 1 && p.epsilon_decay > 0 && p.epsilon_min > 0 && p.epsilon_start > p.epsilon_min) {
+    const n = Math.ceil(Math.log(p.epsilon_min / p.epsilon_start) / Math.log(p.epsilon_decay));
+    floor = ` ε xuống mức nhỏ nhất sau khoảng ${n.toLocaleString("vi-VN")} episode.`;
+  }
+  $("hint").textContent = (changed ? "Thông số đã đổi, bấm Train để áp dụng." : source) + floor;
+}
+async function loadAgent(path = "agent") {
+  const key = modeKey, algo = algorithm, data = await api(path, {mode: key, algorithm: algo});
+  if (key !== modeKey || algo !== algorithm) return;
+  agent = data;
+  $("trainTitle").textContent = `Thông số train ${algorithm}`;
+  $("best").textContent = `Đặt ${algorithm} về tốt nhất`;
+  fillParams(agent.params);
+}
+function setTraining(on) {
+  training = on;
+  $("fields").disabled = $("train").disabled = $("best").disabled = on;
+  $("stop").hidden = !on; $("stop").disabled = false; $("progressBox").hidden = !on;
+}
+async function pollTraining() {
+  const job = await api("train_status");
+  if (job.curve) drawChart(job.curve, job.total);
+  if (job.status === "running") {
+    $("progress").value = job.done / job.total;
+    $("progressText").textContent = `Đang train ${trainTarget.algorithm} trên ${modes[trainTarget.mode].label}: ${job.done.toLocaleString("vi-VN")} / ${job.total.toLocaleString("vi-VN")} episode`;
+    setTimeout(watchTraining, 300);
+    return;
+  }
+  setTraining(false);
+  if (job.status === "error") throw new Error("Train bị lỗi: " + job.error);
+  // Q-table đã đổi nên kết quả cũ của thuật toán này không còn đúng.
+  delete scores[trainTarget.mode]?.[trainTarget.algorithm];
+  if (trainTarget.mode === modeKey) drawScores();
+  if (trainTarget.mode === modeKey && trainTarget.algorithm === algorithm) {
+    await loadAgent(); drawBoard();
+    say(job.status === "done" ? "Train xong" : "Đã dừng train", "Bấm Tự chơi để xem, hoặc Chơi nhanh nhiều ván để đo tỉ lệ thắng.");
+  }
+}
+const watchTraining = async () => { try { await pollTraining(); } catch (e) { setTraining(false); say("Có lỗi", e.message, "bad"); } };
+
+function drawChart(points, total) {
+  $("chartBox").hidden = points.length < 2;
+  if (points.length < 2) return;
+  const cliff = trainTarget.mode === "cliff", low = cliff ? -150 : 0, high = cliff ? 0 : 1;
+  $("chartTitle").textContent = (cliff ? "Điểm mỗi ván" : "Tỉ lệ thắng") + ` khi train ${trainTarget.algorithm}, ${modes[trainTarget.mode].label}`;
+  const W = 326, H = 170, L = 38, R = 8, T = 8, B = 24;
+  const x = e => L + e / total * (W - L - R), y = v => T + (high - Math.min(high, Math.max(low, v))) / (high - low) * (H - T - B);
+  const label = v => cliff ? format(v, 0) : Math.round(v * 100) + "%";
+  const grid = [0, .5, 1].map(f => { const v = low + f * (high - low); return `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${label(v)}</text>`; }).join("");
+  $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Đường học, điểm cuối ${label(points.at(-1)[1])}">${grid}
+    <text x="${L}" y="${H - 6}">0</text><text x="${W - R}" y="${H - 6}" text-anchor="end">${total.toLocaleString("vi-VN")} episode</text>
+    <polyline fill="none" stroke="var(--heat)" stroke-width="2" stroke-linejoin="round" points="${points.map(p => x(p[0]) + "," + y(p[1])).join(" ")}"/>
+    <g id="cross" visibility="hidden"><line y1="${T}" y2="${H - B}" stroke="var(--ink-2)"/><circle r="4" fill="var(--heat)" stroke="var(--surface)" stroke-width="2"/></g></svg><div class="tip" hidden></div>`;
+  const svg = $("chart").firstChild, tip = $("chart").lastChild, cross = $("cross");
+  svg.onpointermove = e => {
+    const box = svg.getBoundingClientRect(), px = (e.clientX - box.left) / box.width * W;
+    const p = points.reduce((a, b) => Math.abs(x(b[0]) - px) < Math.abs(x(a[0]) - px) ? b : a);
+    cross.setAttribute("visibility", "visible");
+    cross.firstChild.setAttribute("x1", x(p[0])); cross.firstChild.setAttribute("x2", x(p[0]));
+    cross.lastChild.setAttribute("cx", x(p[0])); cross.lastChild.setAttribute("cy", y(p[1]));
+    tip.hidden = false; tip.textContent = `Episode ${p[0].toLocaleString("vi-VN")}: ${cliff ? format(p[1], 1) : format(p[1] * 100, 1) + "%"}`;
+    tip.style.left = Math.min(x(p[0]) / W * box.width, box.width - tip.offsetWidth) + "px";
+  };
+  svg.onpointerleave = () => { cross.setAttribute("visibility", "hidden"); tip.hidden = true; };
+}
+
+// ---------- Chọn bản đồ, người chơi ----------
+async function refresh() {
+  stopAuto(); ++epoch;
+  if (player in {"Q-learning": 1, SARSA: 1}) algorithm = player;
+  for (const b of $("modes").querySelectorAll("button")) b.setAttribute("aria-pressed", b.value === modeKey);
+  for (const b of $("players").querySelectorAll("button")) b.setAttribute("aria-pressed", b.value === player);
+  const human = player === "human";
+  $("pad").hidden = !human; $("auto").hidden = $("one").hidden = $("speedBox").hidden = $("evaluate").hidden = human;
+  $("epsBox").hidden = human || player === "random";
+  $("modeNote").textContent = `${mode().note} Tối đa ${mode().max_steps} bước mỗi ván.`;
+  position = mode().cells.indexOf("S");
+  await loadAgent(); drawBoard(); drawScores(); await newGame();
+}
+function addButtons(box, items, pick) {
+  for (const [value, label] of items) {
+    const b = document.createElement("button"); b.value = value; b.textContent = label;
+    b.onclick = guard(async () => { pick(value); await refresh(); });
+    box.append(b);
+  }
+}
+
+$("auto").onclick = guard(async () => { if (playing) return stopAuto(); playing = true; $("auto").textContent = "Tạm dừng"; await autoLoop(); });
+$("one").onclick = guard(async () => { stopAuto(); await step(null); });
+$("fresh").onclick = guard(async () => { stopAuto(); await newGame(); });
+$("clear").onclick = () => { delete scores[modeKey]; drawScores(); };
+$("showQ").onchange = drawBoard;
+$("playEps").oninput = () => {
+  $("playEpsOut").textContent = (+$("playEps").value).toFixed(2);
+  if (scores[modeKey]?.[player]) { delete scores[modeKey][player]; drawScores(); }
+};
+$("evaluate").onclick = guard(async () => {
+  stopAuto(); $("evaluate").disabled = true; $("evaluate").textContent = "Đang chơi…";
+  const key = modeKey, who = player, eps = $("playEps").value, table = agent;
+  try {
+    const r = await api("evaluate", {mode: key, player: who, epsilon: +eps});
+    if (key === modeKey && eps === $("playEps").value && (who === "random" || table === agent)) addScore(who, r);
+  } finally { $("evaluate").disabled = false; $("evaluate").textContent = "Chơi nhanh nhiều ván"; }
+});
+$("form").onsubmit = guard(async e => {
+  e.preventDefault();
+  await api("train", {mode: modeKey, algorithm, params: readParams()});
+  trainTarget = {mode: modeKey, algorithm};
+  $("chartBox").hidden = true; $("progress").value = 0; $("progressText").textContent = "Đang bắt đầu…";
+  setTraining(true); watchTraining();
+});
+$("stop").onclick = guard(async () => { $("stop").disabled = true; await api("train_stop"); });
+$("best").onclick = guard(async () => {
+  stopAuto();
+  await loadAgent("best");
+  $("playEps").value = 0; $("playEpsOut").textContent = "0.00";
+  $("chartBox").hidden = true;
+  delete scores[modeKey]?.[algorithm];
+  drawBoard(); drawScores(); await newGame();
+  say("Đã về bản tốt nhất", `${algorithm} dùng lại thông số và Q-table tốt nhất của lab, ε khi chơi = 0.`, "good");
+});
+document.addEventListener("keydown", e => {
+  const dir = {ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down"}[e.key];
+  if (!dir || player !== "human" || e.target.matches("input") || e.metaKey || e.ctrlKey || e.altKey) return;
+  e.preventDefault(); guard(step)(mode().actions.indexOf(dir));
+});
+
+guard(async () => {
+  ({modes, limits} = await api("modes"));
+  addButtons($("modes"), Object.entries(modes).map(([k, m]) => [k, m.label]), v => modeKey = v);
+  addButtons($("players"), Object.entries(PLAYERS), v => player = v);
+  for (const dir in DIR) {
+    const b = document.createElement("button"); b.dataset.dir = dir; b.innerHTML = arrow(dir); b.setAttribute("aria-label", "Đi " + DIR[dir].name);
+    b.onclick = () => guard(step)(mode().actions.indexOf(dir)); $("pad").append(b);
+  }
+  for (const [k, text] of Object.entries(FIELDS)) {
+    const label = document.createElement("label"), input = document.createElement("input");
+    label.textContent = text;
+    Object.assign(input, {type: "number", id: "p_" + k, min: limits[k][0], max: limits[k][1], required: true, step: ["episodes", "seed"].includes(k) ? 1 : "any"});
+    input.oninput = updateHint; label.append(input); $("inputs").append(label);
+  }
+  await refresh();
+})();
+</script>
+</body>
+</html>

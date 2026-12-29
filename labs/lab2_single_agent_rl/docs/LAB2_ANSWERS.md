@@ -6,7 +6,7 @@
 - **Detailed Plan**: Mục 0 Cách đọc kết quả; Mục 1 Bài 1 (Q-learning); Mục 2 Bài 2 (SARSA, so sánh, epsilon decay, an toàn); Mục 3 Trả lời câu hỏi phần C; Mục 4 Hạn chế.
 - **References**: [Đề Lab 2](../../../docs/assignments/Lab2.pdf), [README Lab 2](../README.md), [q_learning.py](../src/q_learning.py), [sarsa.py](../src/sarsa.py), [summary.json](../experiments/lab2_td_control/results/summary.json), Gymnasium `FrozenLake-v1` / `CliffWalking-v0`, Sutton & Barto (2018) §6.4–6.5.
 - **Created**: 2026-12-20T20:50:00+07:00
-- **Last Updated**: 2026-12-20T20:50:00+07:00
+- **Last Updated**: 2026-12-29T11:45:00+07:00
 
 [STATUS: COMPLETED]
 
@@ -17,7 +17,7 @@
 > **5W1H — Kết quả Lab 2**
 > - **What**: Q-learning và SARSA dạng bảng trên `FrozenLake-v1` (4x4 và 8x8, `is_slippery` False/True) và `CliffWalking-v0`.
 > - **Why**: Kiểm tra agent có học được đường đi tối ưu, Q-table có hội tụ, và khác biệt giữa off-policy và on-policy.
-> - **When**: Chạy ngày 2026-12-20, thư mục chạy `runs/20261220_202827_lab2_seeds5`, seeds 0–4.
+> - **When**: Chạy ngày 2026-12-20, thư mục chạy `runs/20261220_202827_lab2_seeds5`, seeds 0–4. Riêng EXP 5 (8x8) chạy lại ngày 2026-12-29, thư mục `runs/20261229_113211_lab2_seeds5_8x8`.
 > - **Where**: CPU (macOS, Python 3.9, gymnasium 1.1.1, numpy 2.0.2). Hình ở [experiments/lab2_td_control/plots/](../experiments/lab2_td_control/plots/), số liệu ở [summary.json](../experiments/lab2_td_control/results/summary.json).
 > - **Who**: Nhóm Lab 2, cho giảng viên và các thành viên trong nhóm.
 > - **How**: Siêu tham số FrozenLake 4x4: `episodes=20000, α=0.1, γ=0.99, ε: 1.0 → 0.01, decay=0.9995/episode`. Mỗi con số là trung bình ± độ lệch chuẩn qua 5 seed.
@@ -216,7 +216,16 @@ Ba lỗi đầu đều có unit test riêng trong [test_td_agents.py](../tests/t
 
 ## Mục 4 · Mở rộng và hạn chế
 
-- **FrozenLake 8x8** (EXP 5, [exp5_frozenlake_8x8.png](../experiments/lab2_td_control/plots/exp5_frozenlake_8x8.png), 100 000 episode, decay 0.99995, giới hạn 200 bước): Q-learning đạt **0.838 ± 0.067**, SARSA đạt **0.820 ± 0.039**. Bản đồ lớn hơn (64 trạng thái) nên cần nhiều episode hơn ~5 lần. Q-learning có chính sách greedy tốt sớm hơn (~10 000 episode) so với SARSA (~40 000 episode).
+- **FrozenLake 8x8** (EXP 5, [exp5_frozenlake_8x8.png](../experiments/lab2_td_control/plots/exp5_frozenlake_8x8.png), 100 000 episode, giới hạn 200 bước, 5 seed): Q-learning đạt **0.891 ± 0.002**, SARSA đạt **0.886 ± 0.008**. So với bản chạy đầu tiên, chỉ đổi hai siêu tham số:
+
+  | Cấu hình 8x8 | Q-learning | SARSA | Thắng tối đa của chính sách tối ưu theo γ |
+  |---|---|---|---|
+  | Cũ: γ = 0.99, α = 0.1 cố định | 0.838 ± 0.067 | 0.820 ± 0.039 | 0.863 |
+  | Mới: γ = 0.995, α giảm 0.1 → 0.005 | **0.891 ± 0.002** | **0.886 ± 0.008** | 0.894 |
+
+  - **γ = 0.995**: đường đi trên 8x8 dài (~100 bước), nên γ = 0.99 ưu tiên đi nhanh hơn là đi chắc. Cột cuối tính chính xác từ mô hình môi trường, trong giới hạn 200 bước.
+  - **α giảm dần**: Q bớt dao động theo mẫu ngẫu nhiên ở cuối quá trình train, nên không còn seed nào bị tụt (trước đây có seed chỉ đạt 0.705).
+  - Siêu tham số được chọn trên các seed riêng (100–106), không dùng seed báo cáo 0–4 làm tập dò.
 - **Q-table chưa hội tụ tuyệt đối** khi α cố định trong môi trường ngẫu nhiên (Mục 1). Đây là đặc tính của cách cài đặt, không phải lỗi.
 - **CliffWalking với α = 0.5** cho thấy SARSA có thể ra chính sách greedy bị lặp khi Q còn dao động (1/5 seed). Mình giữ nguyên kết quả này để minh họa Câu 5, không chỉnh siêu tham số để làm đẹp số liệu.
 - Kết luận dựa trên 5 seed. Những chênh lệch nhỏ hơn độ lệch chuẩn (ví dụ 0.751 so với 0.752 ở Mục 2.1) không nên coi là khác biệt thật.
