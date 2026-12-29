@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Objectives; §2 Environments & Dependencies; §3 Exercises; §4 Analysis Questions; §5 Folder Structure & Lab Layout; §6 Implementation & Reproduction.
 - **References**: [Assignment](../../docs/assignments/Lab1.pdf), [requirements](docs/REQUIREMENT.md), [Q&A](docs/QUESTIONS.md), [definition](../../docs/DEFINE.md), [design](../../docs/DESIGN.md), [audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md), [reporting rules](../../agents/rules/RESULTS_REPORTING.md).
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-29T13:50:33+07:00
+- **Last Updated**: 2026-12-29T17:06:00+07:00
 
 ---
 
@@ -89,16 +89,15 @@ labs/lab1_rl_foundations/
 │   ├── test_core.py                       # Kiểm thử nhánh src/ mới
 │   └── test_{foundations,demo_configs,phase2_audit,phase3_dp,pipeline}.py
 ├── docs/                                  # Toàn bộ báo cáo, slide, Q&A & infographic
-│   ├── FINAL_REPORT.md                    # Báo cáo tổng hợp Markdown
-│   ├── FINAL_REPORT_SLIDE.html            # Slide thuyết trình 14 trang (tự chứa Base64)
-│   ├── PHASE{1,2,3}_REPORT.md             # Báo cáo chi tiết từng Phase
-│   ├── REQUIREMENT.md, INPUT_OUTPUT.md    # Đề bài, phân công & bản đồ Input -> Output
-│   ├── SCRIPT_DATA_FLOW.md                # Sổ soi luồng biến (Debugger Watch) cho 7 file src/
-│   ├── LAB1_KNOWLEDGE.md, QUESTIONS.md, RL_QA_NOTES.md, ANALYSIS_ANSWERS.md
+│   ├── presentation/                      # Bộ trình chiếu (FINAL_REPORT_SLIDE.html, SLIDE_CONTENT.md, VIDEO_MASTER_PROMPT.md)
+│   ├── reports/                           # Báo cáo tổng hợp (FINAL_REPORT.md, ANALYSIS_ANSWERS.md)
+│   ├── phases/                            # Đặc tả & báo cáo từng Phase (01_LAB1_FOUNDATIONS.md, PHASE{1,2,3}_REPORT.md)
 │   ├── infographic/                       # 5 bộ infographic (DP_FLOW, SAMPLE_OUTPUT, MDP_result, DP_OUTPUT, SCRIPT_DATA_FLOW)
 │   ├── questions/                         # Ngân hàng câu hỏi vấn đáp 3 Phase (PHASE{1,2,3}_QUESTIONS.md)
-│   ├── phases/                            # Đặc tả thiết kế (01_LAB1_FOUNDATIONS.md)
-│   └── progress/                          # Trạng thái nghiệm thu (LAB1_STATUS.md)
+│   ├── progress/                          # Trạng thái nghiệm thu (LAB1_STATUS.md)
+│   ├── REQUIREMENT.md, INPUT_OUTPUT.md    # Đề bài, phân công & bản đồ Input -> Output
+│   ├── SCRIPT_DATA_FLOW.md                # Sổ soi luồng biến (Debugger Watch) cho 7 file src/
+│   └── LAB1_KNOWLEDGE.md, QUESTIONS.md, RL_QA_NOTES.md
 └── experiments/                           # Kết quả, biểu đồ & video theo từng thí nghiệm (runs/, checkpoints/, *.npz bị .gitignore)
     ├── lab1_core/                         # Output của src/main.py (plots/ + results/summary.json)
     ├── random_baseline/                   # Phase 1: plots/, results/, media/ (5 video HUD)
@@ -109,7 +108,7 @@ labs/lab1_rl_foundations/
 ```
 
 - **[Core code & Script Structure](src/README.md)** (đọc phần này trước: cấu trúc script, đồ thị phụ thuộc & bản đồ công thức → code), [Data-Flow Trace](docs/SCRIPT_DATA_FLOW.md), [legacy code](legacy/) (pipeline cũ, tái lập số liệu báo cáo), [tests](tests/), [walkthrough notebook (bản hoàn chỉnh chuẩn)](notebooks/01_lab1_foundations_walkthrough.ipynb), [basic concepts notebook (bản cơ bản học hiểu)](notebooks/02_lab1_basic_concepts.ipynb), [Phase 1–3 CSR config](configs/config_lab1_csr.yaml), [Phase 3 study config](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
-- Reports: [Requirements](docs/REQUIREMENT.md), [Minimum knowledge guide](docs/LAB1_KNOWLEDGE.md), [RL/MDP Q&A notes](docs/RL_QA_NOTES.md), [3-Phase oral Q&A bank](docs/questions/README.md), [Pipeline infographic & script](docs/infographic/DP_FLOW/CONTENT.md), [Phase 1 report](docs/PHASE1_REPORT.md), [Phase 2 report](docs/PHASE2_REPORT.md), [Phase 3 CSR DP report](docs/PHASE3_REPORT.md), [Q&A](docs/QUESTIONS.md), [Final report (Markdown)](docs/FINAL_REPORT.md), [Presentation slide deck](docs/FINAL_REPORT_SLIDE.html), [Input/Output & artifact map](docs/INPUT_OUTPUT.md), [Phase 3 3-seed study answers](docs/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md), and [formal Phase 1–2 audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
+- Reports & Presentation: [Requirements](docs/REQUIREMENT.md), [Minimum knowledge guide](docs/LAB1_KNOWLEDGE.md), [RL/MDP Q&A notes](docs/RL_QA_NOTES.md), [3-Phase oral Q&A bank](docs/questions/README.md), [Pipeline infographic & script](docs/infographic/DP_FLOW/CONTENT.md), [Phase 1 report](docs/phases/PHASE1_REPORT.md), [Phase 2 report](docs/phases/PHASE2_REPORT.md), [Phase 3 CSR DP report](docs/phases/PHASE3_REPORT.md), [Q&A](docs/QUESTIONS.md), [Final report (Markdown)](docs/reports/FINAL_REPORT.md), [Presentation slide deck](docs/presentation/FINAL_REPORT_SLIDE.html), [Slide script (14 slides)](docs/presentation/SLIDE_CONTENT.md), [Video master prompt](docs/presentation/VIDEO_MASTER_PROMPT.md), [Input/Output & artifact map](docs/INPUT_OUTPUT.md), [Phase 3 3-seed study answers](docs/reports/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md), and [formal Phase 1–2 audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
 - Result indices: [Phase 1 results & demo media index](experiments/random_baseline/results/README.md), [Phase 2 model audit results index](experiments/phase2_model_audit/results/README.md), [Phase 3 CSR DP results index](experiments/phase3_dp/results/README.md), and [Phase 3 study results index](experiments/lab1_foundations/results/README.md).
 
 ---

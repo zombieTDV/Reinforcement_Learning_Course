@@ -4,7 +4,7 @@
 - **Purpose**: Lưu giữ ảnh [img.png](img.png) cùng lời thuyết trình ngắn (~15 giây) và bảng đối chiếu cấu trúc 11 cột thô → 4 cột rời rạc.
 - **Overview Pipeline**: `1. RAW SAMPLES · 500K (500,000 × 11)` → `encode (10 bins)` → `2. DISCRETE · (s, a, r, s') (500,000 × 4, done=True → 10000 · TERM)`.
 - **Detailed Plan**: Ảnh Infographic · §1 Lời thuyết trình ngắn (~15 giây) · §2 So sánh bảng thô vs bảng rời rạc.
-- **References**: [img.png](img.png), [FINAL_REPORT_SLIDE.html](../../FINAL_REPORT_SLIDE.html), [SCRIPT_DATA_FLOW.md](../../SCRIPT_DATA_FLOW.md), [empirical_model.py](../../../src/empirical_model.py), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [img.png](img.png), [FINAL_REPORT_SLIDE.html](../../presentation/FINAL_REPORT_SLIDE.html), [SCRIPT_DATA_FLOW.md](../../SCRIPT_DATA_FLOW.md), [empirical_model.py](../../../src/empirical_model.py), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-27T22:39:00+07:00
 - **Last Updated**: 2026-12-27T22:39:00+07:00
 

@@ -234,8 +234,8 @@ def test_demo_media_html_and_notebook_integrity() -> None:
         assert p3_video.is_file()
         assert p3_video.stat().st_size > 100_000
 
-    for html_name in ("FINAL_REPORT_SLIDE.html",):
-        html_path = LAB_ROOT / "docs" / html_name
+    for html_rel in ("presentation/FINAL_REPORT_SLIDE.html",):
+        html_path = LAB_ROOT / "docs" / html_rel
         assert html_path.is_file()
         html_text = html_path.read_text(encoding="utf-8")
         assert "$" not in html_text
@@ -245,14 +245,14 @@ def test_demo_media_html_and_notebook_integrity() -> None:
             assert f"experiments/phase3_dp/media/{mp4_name}" in html_text
         assert "10,001" in html_text and "CSR" in html_text
 
-    final_md = (LAB_ROOT / "docs" / "FINAL_REPORT.md").read_text(encoding="utf-8")
+    final_md = (LAB_ROOT / "docs" / "reports" / "FINAL_REPORT.md").read_text(encoding="utf-8")
     for mp4_name in expected_videos:
         assert mp4_name in final_md
-    assert "infographic/DP_FLOW/mdp_dp_pipeline.png" in final_md
-    assert "infographic/MDP_result/img.png" in final_md
-    assert "infographic/DP_OUTPUT/img.png" in final_md
+    assert "../infographic/DP_FLOW/mdp_dp_pipeline.png" in final_md
+    assert "../infographic/MDP_result/img.png" in final_md
+    assert "../infographic/DP_OUTPUT/img.png" in final_md
     for mp4_name in p3_videos:
-        assert f"../experiments/phase3_dp/media/{mp4_name}" in final_md
+        assert f"../../experiments/phase3_dp/media/{mp4_name}" in final_md
 
     nb_path = LAB_ROOT / "notebooks" / "01_lab1_foundations_walkthrough.ipynb"
     assert nb_path.is_file()
@@ -286,19 +286,25 @@ def test_lab1_reports_links_and_phase3_metric_parity() -> None:
     md_files = [
         LAB_ROOT / "README.md",
         LAB_ROOT / "src" / "README.md",
-        LAB_ROOT / "docs" / "PHASE1_REPORT.md",
-        LAB_ROOT / "docs" / "PHASE2_REPORT.md",
-        LAB_ROOT / "docs" / "PHASE3_REPORT.md",
+        LAB_ROOT / "docs" / "phases" / "PHASE1_REPORT.md",
+        LAB_ROOT / "docs" / "phases" / "PHASE2_REPORT.md",
+        LAB_ROOT / "docs" / "phases" / "PHASE3_REPORT.md",
         LAB_ROOT / "docs" / "QUESTIONS.md",
-        LAB_ROOT / "docs" / "FINAL_REPORT.md",
+        LAB_ROOT / "docs" / "reports" / "FINAL_REPORT.md",
+        LAB_ROOT / "docs" / "reports" / "ANALYSIS_ANSWERS.md",
+        LAB_ROOT / "docs" / "presentation" / "SLIDE_CONTENT.md",
         LAB_ROOT / "docs" / "INPUT_OUTPUT.md",
         LAB_ROOT / "docs" / "LAB1_KNOWLEDGE.md",
         LAB_ROOT / "docs" / "RL_QA_NOTES.md",
+        LAB_ROOT / "docs" / "SCRIPT_DATA_FLOW.md",
         LAB_ROOT / "docs" / "questions" / "README.md",
         LAB_ROOT / "docs" / "questions" / "PHASE1_QUESTIONS.md",
         LAB_ROOT / "docs" / "questions" / "PHASE2_QUESTIONS.md",
         LAB_ROOT / "docs" / "questions" / "PHASE3_QUESTIONS.md",
         LAB_ROOT / "docs" / "infographic" / "DP_FLOW" / "CONTENT.md",
+        LAB_ROOT / "docs" / "infographic" / "MDP_result" / "CONTENT.md",
+        LAB_ROOT / "docs" / "infographic" / "DP_OUTPUT" / "CONTENT.md",
+        LAB_ROOT / "docs" / "infographic" / "SAMPLE_OUTPUT" / "CONTENT.md",
         LAB_ROOT / "docs" / "progress" / "LAB1_STATUS.md",
         LAB_ROOT / "experiments" / "random_baseline" / "results" / "README.md",
         LAB_ROOT / "experiments" / "phase2_model_audit" / "results" / "README.md",
@@ -321,7 +327,7 @@ def test_lab1_reports_links_and_phase3_metric_parity() -> None:
     assert not broken, "Broken relative Markdown links:\n" + "\n".join(broken)
 
     # Verify key measured numbers in PHASE3_REPORT.md match metrics.json
-    p3_text = (LAB_ROOT / "docs" / "PHASE3_REPORT.md").read_text(encoding="utf-8")
+    p3_text = (LAB_ROOT / "docs" / "phases" / "PHASE3_REPORT.md").read_text(encoding="utf-8")
     m10 = json.loads((LAB_ROOT / "experiments/phase3_dp/results/nb_10/metrics.json").read_text(encoding="utf-8"))
     m14 = json.loads((LAB_ROOT / "experiments/phase3_dp/results/nb_14/metrics.json").read_text(encoding="utf-8"))
 

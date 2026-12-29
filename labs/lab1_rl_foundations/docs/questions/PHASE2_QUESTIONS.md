@@ -2,9 +2,9 @@
 
 - **Motivation/Background**: Tổng hợp bộ câu hỏi ngắn gọn theo góc nhìn sinh viên cho Phase 2 (Mục 4.1–4.3: mô hình hóa MDP, rời rạc hóa trạng thái thành bins, ước lượng Model-Based MDP từ samples) để nắm chắc tư duy RL thay vì thuộc lòng code.
 - **Purpose**: Xây dựng 8–10 câu hỏi–đáp ngắn gọn (70% nền tảng RL/MDP, 30% suy luận số liệu & trade-off báo cáo Phase 2), có đọc soát và highlight đánh giá các câu dễ bị giảng viên hỏi nhất.
-- **Overview Pipeline**: Đọc [PHASE2_REPORT.md](../PHASE2_REPORT.md) & [FINAL_REPORT.md](../FINAL_REPORT.md) → tự viết câu hỏi/trả lời theo quy ước [questions/README.md](README.md) → đọc lại, chấm `Rate` và highlight Top 3 câu dễ bị cô hỏi nhất.
+- **Overview Pipeline**: Đọc [PHASE2_REPORT.md](../phases/PHASE2_REPORT.md) & [FINAL_REPORT.md](../reports/FINAL_REPORT.md) → tự viết câu hỏi/trả lời theo quy ước [questions/README.md](README.md) → đọc lại, chấm `Rate` và highlight Top 3 câu dễ bị cô hỏi nhất.
 - **Detailed Plan**: Ràng buộc mục tiêu Phase 2 · Top câu hỏi ưu tiên (`★★★`) · Phần 1 (70% Nền tảng MDP & Rời rạc hóa) · Phần 2 (30% Hiểu sâu số liệu & trade-off Phase 2) · Checklist tự kiểm.
-- **References**: [questions/README.md](README.md), [REQUIREMENT.md](../REQUIREMENT.md), [PHASE2_REPORT.md](../PHASE2_REPORT.md), [FINAL_REPORT.md](../FINAL_REPORT.md), [LAB1_KNOWLEDGE.md](../LAB1_KNOWLEDGE.md), [RL_QA_NOTES.md](../RL_QA_NOTES.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [questions/README.md](README.md), [REQUIREMENT.md](../REQUIREMENT.md), [PHASE2_REPORT.md](../phases/PHASE2_REPORT.md), [FINAL_REPORT.md](../reports/FINAL_REPORT.md), [LAB1_KNOWLEDGE.md](../LAB1_KNOWLEDGE.md), [RL_QA_NOTES.md](../RL_QA_NOTES.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T14:22:00+07:00
 - **Last Updated**: 2026-12-21T14:30:16+07:00
 

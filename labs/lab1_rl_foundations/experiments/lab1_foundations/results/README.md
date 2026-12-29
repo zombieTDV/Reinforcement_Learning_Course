@@ -4,7 +4,7 @@
 - **Purpose**: Chỉ tới số liệu, biểu đồ, cấu hình và các lần chạy dùng trong báo cáo.
 - **Overview Pipeline**: Đọc [config_lab1.yaml](../../../configs/config_lab1.yaml) → chạy từng cấu hình → lưu nhật ký → gộp theo seed → xuất bảng và hình.
 - **Detailed Plan**: Giao thức, hiện vật, cách tái lập.
-- **References**: [Báo cáo Lab 1](../../../docs/ANALYSIS_ANSWERS.md), [báo cáo Phase 2](../../../docs/PHASE2_REPORT.md), [cấu hình thống nhất](../../../configs/config_lab1.yaml), [trình chạy nghiên cứu](../../../legacy/run_study.py).
+- **References**: [Báo cáo Lab 1](../../../docs/reports/ANALYSIS_ANSWERS.md), [báo cáo Phase 2](../../../docs/phases/PHASE2_REPORT.md), [cấu hình thống nhất](../../../configs/config_lab1.yaml), [trình chạy nghiên cứu](../../../legacy/run_study.py).
 - **Created**: 2026-12-10T23:31:00+07:00
 - **Last Updated**: 2026-12-15T08:33:00+07:00
 

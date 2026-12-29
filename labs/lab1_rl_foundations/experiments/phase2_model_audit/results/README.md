@@ -4,7 +4,7 @@
 - **Purpose**: Lập chỉ mục 5W1H cho các artifact kết quả của Phase 2 theo [RESULTS_REPORTING.md](../../../../../agents/rules/RESULTS_REPORTING.md).
 - **Overview Pipeline**: Chạy [run_phase2_audit.py](../../../legacy/run_phase2_audit.py) (`--sampling uniform --seed 42`) → sinh `500,000` transitions thô (gitignored `.npz` + tracked `.meta.json`/`.sha256`) → ước lượng CSR $\hat{P}, \hat{R}$ cho 6 mức `NB` × 5 mức `N` → xuất CSV, JSON và 2 biểu đồ PNG.
 - **Detailed Plan**: Giao thức 5W1H, bảng chỉ mục hiện vật được track và gitignored, lệnh tái lập.
-- **References**: [PHASE2_REPORT.md](../../../docs/PHASE2_REPORT.md), [model_audit.py](../../../legacy/model_audit.py), [audit_plots.py](../../../legacy/audit_plots.py), [run_phase2_audit.py](../../../legacy/run_phase2_audit.py), [.gitignore](../../../../../.gitignore), [RESULTS_REPORTING.md](../../../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [PHASE2_REPORT.md](../../../docs/phases/PHASE2_REPORT.md), [model_audit.py](../../../legacy/model_audit.py), [audit_plots.py](../../../legacy/audit_plots.py), [run_phase2_audit.py](../../../legacy/run_phase2_audit.py), [.gitignore](../../../../../.gitignore), [RESULTS_REPORTING.md](../../../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-15T23:20:00+07:00
 - **Last Updated**: 2026-12-15T23:20:00+07:00
 
@@ -26,7 +26,7 @@
 
 | Hiện vật | Mô tả 5W1H (What / How / Why) |
 | :--- | :--- |
-| [summary.csv](summary.csv) | **What**: 6 dòng kết quả tổng hợp (`NB ∈ {4, 6, 8, 10, 14, 18}`) tại `N = 500,000` gồm cả Q1 (Coverage, SE) và Q2 (Model vs Real, KS, Wasserstein-1, `unseen_stop_pct`). **How**: Xuất tự động bởi [run_phase2_audit.py](../../../legacy/run_phase2_audit.py). **Why**: Nguồn trực tiếp cho bảng 5W1H trong [PHASE2_REPORT.md](../../../docs/PHASE2_REPORT.md). |
+| [summary.csv](summary.csv) | **What**: 6 dòng kết quả tổng hợp (`NB ∈ {4, 6, 8, 10, 14, 18}`) tại `N = 500,000` gồm cả Q1 (Coverage, SE) và Q2 (Model vs Real, KS, Wasserstein-1, `unseen_stop_pct`). **How**: Xuất tự động bởi [run_phase2_audit.py](../../../legacy/run_phase2_audit.py). **Why**: Nguồn trực tiếp cho bảng 5W1H trong [PHASE2_REPORT.md](../../../docs/phases/PHASE2_REPORT.md). |
 | [coverage_grid.csv](coverage_grid.csv) | **What**: 30 dòng lưới đầy đủ `6 NB × 5 N` (`10k, 50k, 100k, 250k, 500k`). **How**: Cắt tiền tố từ cùng tập 500k mẫu. **Why**: Đầu vào kiểm chứng đường cong hội tụ Poisson $1 - e^{-\lambda}$ cho Q1. |
 | [cartpole_500k.meta.json](cartpole_500k.meta.json) & [cartpole_500k.sha256](cartpole_500k.sha256) | **What**: Metadata lấy mẫu, thống kê kiểm định (`r == 1.0`, `0%` out-of-bounds, `7.72%` terminated) và checksum SHA-256 của tập dữ liệu nhị phân. **How**: Sinh bởi `save_raw_dataset` trong [model_audit.py](../../../legacy/model_audit.py). **Why**: Đảm bảo tái lập và phát hiện giả mạo dữ liệu khi nạp lại. |
 | [nb_4/metrics.json](nb_4/metrics.json), [nb_6/metrics.json](nb_6/metrics.json), [nb_8/metrics.json](nb_8/metrics.json), [nb_10/metrics.json](nb_10/metrics.json), [nb_14/metrics.json](nb_14/metrics.json), [nb_18/metrics.json](nb_18/metrics.json) | **What**: Báo cáo JSON chi tiết từng độ phân giải `NB` (bao gồm `term_stops`, `unseen_stops`, `max_step_stops`, `r_hat_min/mean/max`). **How**: Lưu bởi `save_nb_audit_artifacts`. **Why**: Tách riêng chỉ số kiểm định cho từng lưới rời rạc. |

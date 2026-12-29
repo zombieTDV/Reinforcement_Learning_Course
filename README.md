@@ -121,7 +121,7 @@ Populate as each lab milestone completes per [agents/rules/RESULTS_REPORTING.md]
 
 | Lab Track | Environment | Algorithm / Baseline | Key Metric | Artifact Path |
 | :--- | :--- | :--- | :---: | :--- |
-| Lab 1 | `CartPole-v1` / `MountainCar-v0` | Random vs. VI / PI | [CartPole return, convergence, and model fit](labs/lab1_rl_foundations/docs/ANALYSIS_ANSWERS.md) | [Study results](labs/lab1_rl_foundations/experiments/lab1_foundations/results/README.md) |
+| Lab 1 | `CartPole-v1` / `MountainCar-v0` | Random vs. VI / PI | [CartPole return, convergence, and model fit](labs/lab1_rl_foundations/docs/reports/ANALYSIS_ANSWERS.md) | [Study results](labs/lab1_rl_foundations/experiments/lab1_foundations/results/README.md) |
 | Lab 2 | `FrozenLake-v1` (`is_slippery=True`) | Q-Learning vs. SARSA | `TBD` | `labs/lab2_single_agent_rl/experiments/` |
 | Lab 3 | `CartPole-v1` | TD(0) / n-step / Q-Net | `TBD` | `labs/lab3_value_based_rl/experiments/` |
 | Lab 4 | `CartPole-v1` / `LunarLander-v3` | DQN + Ablations | `TBD` | `labs/lab4_dqn/experiments/` |

@@ -4,7 +4,7 @@
 - **Purpose**: Tài liệu hóa cấu trúc 7 script lõi trong `src/` (cây file, quan hệ import, API chính) và ánh xạ trực tiếp 1–1 từ công thức MDP/DP sang code.
 - **Overview Pipeline**: MDP → rời rạc hóa → mẫu → $\hat P, \hat R$ → $V, Q$ → $\pi^*$ → chơi thật.
 - **Detailed Plan**: §1 Cấu trúc Script & Quan hệ phụ thuộc; §2 Mạch công thức → code; §3 Cách chạy; §4 Kết quả; §5 Quan hệ với `legacy/`.
-- **References**: [REQUIREMENT.md](../docs/REQUIREMENT.md), [SCRIPT_DATA_FLOW.md](../docs/SCRIPT_DATA_FLOW.md), [FINAL_REPORT_SLIDE.html](../docs/FINAL_REPORT_SLIDE.html), [test_core.py](../tests/test_core.py).
+- **References**: [REQUIREMENT.md](../docs/REQUIREMENT.md), [SCRIPT_DATA_FLOW.md](../docs/SCRIPT_DATA_FLOW.md), [FINAL_REPORT_SLIDE.html](../docs/presentation/FINAL_REPORT_SLIDE.html), [test_core.py](../tests/test_core.py).
 - **Created**: 2026-12-23T00:00:00+07:00
 - **Last Updated**: 2026-12-29T13:50:33+07:00
 

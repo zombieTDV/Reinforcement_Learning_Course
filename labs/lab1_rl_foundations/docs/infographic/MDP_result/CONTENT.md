@@ -1,12 +1,12 @@
-![img_1.png](img_1.png)# Infographic Cấu trúc Mô hình MDP (`P` 3D · `R` 2D · `CSR`) (`CONTENT.md`)
+# Infographic Cấu trúc Mô hình MDP (`P` 3D · `R` 2D · `CSR`) (`CONTENT.md`)
 
 - **Motivation/Background**: Khi xây xong mô hình MDP từ `500,000` mẫu (`NB = 10` → `10,001` trạng thái), người đọc rất dễ nhầm giữa số trạng thái (`10,000`) với kích thước bảng xác suất chuyển (`10,001²`) và chưa hình dung rõ vì sao lưu dạng thưa **CSR** tiết kiệm hàng trăm MB RAM.
 - **Purpose**: Cung cấp ảnh trực quan [img.png](img.png) minh họa hình thù khối 3D `P(s'|s,a)`, bảng 2D `R(s,a)` và bộ nhớ nén **CSR**, kèm lời thuyết trình ngắn (~15 giây) và bảng shape chuẩn.
 - **Overview Pipeline**: `P(s'|s,a) · 3D (|A| × 10,001²)` + `R(s,a) · 2D (10,001 × |A|)` → `MEMORY (CSR: 99.93% ZERO · < 1 MB vs 800 MB)`.
 - **Detailed Plan**: Ảnh Infographic · §1 Lời thuyết trình ngắn (~15 giây) · §2 Bảng kích thước theo số hành động `|A|` · §3 Giải thích nhanh về CSR.
-- **References**: [img.png](img.png), [FINAL_REPORT.md](../../FINAL_REPORT.md), [FINAL_REPORT_SLIDE.html](../../FINAL_REPORT_SLIDE.html), [SCRIPT_DATA_FLOW.md](../../SCRIPT_DATA_FLOW.md), [mdp.py](../../../src/mdp.py), [empirical_model.py](../../../src/empirical_model.py), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [img.png](img.png), [FINAL_REPORT.md](../../reports/FINAL_REPORT.md), [FINAL_REPORT_SLIDE.html](../../presentation/FINAL_REPORT_SLIDE.html), [SCRIPT_DATA_FLOW.md](../../SCRIPT_DATA_FLOW.md), [mdp.py](../../../src/mdp.py), [empirical_model.py](../../../src/empirical_model.py), [MD_CONVENTION.md](../../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-27T22:18:00+07:00
-- **Last Updated**: 2026-12-27T22:18:00+07:00
+- **Last Updated**: 2026-12-29T16:19:33+07:00
 
 `[STATUS: ACTIVE]`
 
