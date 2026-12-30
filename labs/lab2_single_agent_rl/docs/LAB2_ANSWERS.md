@@ -40,6 +40,10 @@ Code: [q_learning.py](../src/q_learning.py). Hình: [exp1_q_learning.png](../exp
 
 ![EXP 1](../exp/lab2_td_control/plots/exp1_q_learning.png)
 
+Q-table của Q-learning trên FrozenLake 4×4 không trơn (cách chọn hành động `a* = argmax_a Q(s, a)`):
+
+![Q-table Q-learning 4x4 không trơn](../exp/lab2_td_control/plots/q_table_q_learning_4x4_dry.jpg)
+
 Đối chiếu với 3 yêu cầu "Kết quả cần đạt được" của đề:
 
 | Yêu cầu của đề | Bằng chứng |
@@ -61,6 +65,10 @@ Code: [sarsa.py](../src/sarsa.py). Cấu trúc giống hệt [q_learning.py](../
 ### 2.1 Learning curve của Q-learning và SARSA trên cùng biểu đồ, với `is_slippery` False và True
 
 ![EXP 2](../exp/lab2_td_control/plots/exp2_qlearning_vs_sarsa.png)
+
+So sánh Q-table của SARSA trên FrozenLake 4×4 không trơn (chọn `a* = argmax_a Q(s, a)`):
+
+![Q-table SARSA 4x4 không trơn](../exp/lab2_td_control/plots/q_table_sarsa_4x4_dry.jpg)
 
 | FrozenLake 4x4 | Thuật toán | greedy win | train win (1k) | falls/run | len | \|V−V\*\| |
 |---|---|---|---|---|---|---|

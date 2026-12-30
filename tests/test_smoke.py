@@ -71,8 +71,6 @@ def test_multi_track_labs_layout():
             "docs/progress",
             "docs/exp",
             "docs/bugs",
-            "docs/exp/example/results",
-            "docs/exp/example/plots",
         ):
             assert (lab_dir / sub).is_dir(), f"missing lab dir: {lab}/{sub}"
 
