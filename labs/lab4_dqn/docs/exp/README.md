@@ -1,4 +1,4 @@
-# lab4_dqn — Unified Experiment Hub (`docs/exp/`)
+﻿# lab4_dqn — Unified Experiment Hub (`docs/exp/`)
 
 - **Motivation/Background**: Colocates every experiment report, plot, and lightweight result inside a single self-contained folder under `labs/lab4_dqn/docs/exp/<exp_name>/`.
 - **Purpose**: Provide a single index of all experiments in `lab4_dqn`.
@@ -14,4 +14,3 @@
 
 | Experiment | Summary | Status |
 | :--- | :--- | :--- |
-| [example/](example/) | Reference folder skeleton for unified experiment tracking | Template |

@@ -1,4 +1,4 @@
-# lab1_rl_foundations — Unified Experiment Hub (`docs/exp/`)
+﻿# lab1_rl_foundations — Unified Experiment Hub (`docs/exp/`)
 
 - **Motivation/Background**: Colocates every experiment report, plot, and lightweight result inside a single self-contained folder under `labs/lab1_rl_foundations/docs/exp/<exp_name>/`.
 - **Purpose**: Provide a single index of all experiments in `lab1_rl_foundations`.
@@ -19,4 +19,3 @@
 | [random_baseline/](random_baseline/) | Phase 1 random baseline rewards, HUD demos & videos | Completed |
 | [phase2_model_audit/](phase2_model_audit/) | Phase 2 empirical MDP audit (coverage, transition distributions) | Completed |
 | [phase3_dp/](phase3_dp/) | Phase 3 Value Iteration & Policy Iteration benchmarks + videos | Completed |
-| [example/](example/) | Reference folder skeleton for unified experiment tracking | Template |

@@ -1,4 +1,4 @@
-# lab2_single_agent_rl — Unified Experiment Hub (`docs/exp/`)
+﻿# lab2_single_agent_rl — Unified Experiment Hub (`docs/exp/`)
 
 - **Motivation/Background**: Colocates every experiment report, plot, and lightweight result inside a single self-contained folder under `labs/lab2_single_agent_rl/docs/exp/<exp_name>/`.
 - **Purpose**: Provide a single index of all experiments in `lab2_single_agent_rl`.
@@ -14,4 +14,3 @@
 
 | Experiment | Summary | Status |
 | :--- | :--- | :--- |
-| [example/](example/) | Reference folder skeleton for unified experiment tracking | Template |
