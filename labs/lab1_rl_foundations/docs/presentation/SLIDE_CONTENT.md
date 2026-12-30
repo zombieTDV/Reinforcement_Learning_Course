@@ -112,7 +112,7 @@
 
 - **Cách đánh giá đúng cho DP:** DP giải offline nên không có reward learning curve — ta cố định `π*` rồi chấm phân phối **`100` ván CartPole thật** + soi heatmap.
 - **3 tiêu chí vượt trội:** Điểm TB **`329.2 ± 114.1`** (**gấp `14.8×`** Random `22.3`, ván tệ nhất `157` vẫn thắng ván tốt nhất Random `113`), hội tụ `0.905s`, **`0/100` ván đổ gậy** (`17%` chạm `500/500`).
-- **Insight từ Heatmap & 3 Video Demo:** DP học tốt việc giữ gậy (nghiêng bên nào đẩy bên đó), ván dừng sớm chỉ do xe trôi chạm biên `±2.4`; mở [win_at_500step.mp4](../../experiments/phase3_dp/media/win_at_500step.mp4) hoặc [over_500step_no_truncate.mp4](../../experiments/phase3_dp/media/over_500step_no_truncate.mp4) (`2,061` bước không đổ gậy).
+- **Insight từ Heatmap & 3 Video Demo:** DP học tốt việc giữ gậy (nghiêng bên nào đẩy bên đó), ván dừng sớm chỉ do xe trôi chạm biên `±2.4`; mở [win_at_500step.mp4](../exp/phase3_dp/media/win_at_500step.mp4) hoặc [over_500step_no_truncate.mp4](../exp/phase3_dp/media/over_500step_no_truncate.mp4) (`2,061` bước không đổ gậy).
 
 ---
 

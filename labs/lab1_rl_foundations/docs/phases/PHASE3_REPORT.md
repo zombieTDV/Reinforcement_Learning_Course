@@ -2,9 +2,9 @@
 
 - **Motivation/Background**: Phase 2 đã dựng và kiểm định mô hình MDP thực nghiệm $(\hat{P}, \hat{R})$ dạng ma trận thưa CSR từ `500,000` mẫu đồng đều cho `CartPole-v1` (tuyệt đối không chạy DP/VI). Bước tiếp theo là áp dụng trực tiếp các thuật toán Dynamic Programming dạng bảng lên đúng mô hình CSR đó (read-only) để tìm chính sách tối ưu $\pi^*$, đo tốc độ hội tụ, chi phí tài nguyên thật (gồm cả Peak RSS của C/SuperLU), và kiểm chứng hiệu năng trên `CartPole-v1` thật so với Random Agent.
 - **Purpose**: Trình bày đầy đủ Mục 4.4 (Value Iteration, Policy Iteration lặp `PI-iter` và giải hệ trực tiếp `PI-spsolve`), Mục 4.5 (so sánh $\pi_{\text{DP}}$ với Random Agent trên `CartPole-v1` thật) và Mục 5 (5 câu hỏi phân tích bản chất DP) trên hai độ phân giải `NB ∈ {10, 14}` ($\gamma = 0.99, \varepsilon = 10^{-6}, \varepsilon_{\text{eval}} = 10^{-7}, \text{seed} = 42$) mà không chỉnh sửa bất kỳ file/artifact nào của Phase 1 & Phase 2.
-- **Overview Pipeline**: Cổng kiểm chứng Step 0 Toy MDP 2-state → nạp read-only Phase 2 `nb_{10,14}` CSR qua [phase3_dp_core.py](../../legacy/phase3_dp_core.py) → chạy `VI`, `PI-iter`, `PI-spsolve` qua `3` subprocess độc lập/phương pháp trong [run_phase3_dp.py](../../legacy/run_phase3_dp.py) → đánh giá `100` episodes thật vs `10,000` episodes Random → xuất CSV/JSON/PNG và `dp_solution.npz` vào [experiments/phase3_dp/](../../experiments/phase3_dp/results/README.md).
+- **Overview Pipeline**: Cổng kiểm chứng Step 0 Toy MDP 2-state → nạp read-only Phase 2 `nb_{10,14}` CSR qua [phase3_dp_core.py](../../legacy/phase3_dp_core.py) → chạy `VI`, `PI-iter`, `PI-spsolve` qua `3` subprocess độc lập/phương pháp trong [run_phase3_dp.py](../../legacy/run_phase3_dp.py) → đánh giá `100` episodes thật vs `10,000` episodes Random → xuất CSV/JSON/PNG và `dp_solution.npz` vào [docs/exp/phase3_dp/](../exp/phase3_dp/results/README.md).
 - **Detailed Plan**: §1 Mục tiêu; §2 Input / Output / Artifact; §3 Step 0 Toy MDP 2 State; §4 Nạp Model Phase 2; §5 Value Iteration & Ví dụ State `5595`; §6 Policy Iteration & Kiểm tra chéo; §7 So sánh 5W1H & Trả lời Q1, Q2; §8 Đánh giá trên môi trường thật (Mục 4.5); §9 So sánh `NB = 10` vs `NB = 14`; §10 Mục 5 — 5 câu phân tích bản chất; §11 Giới hạn & Bảng tự kiểm; §12 Tái lập.
-- **References**: [Lab1.pdf](../../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](../REQUIREMENT.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [QUESTIONS.md](../QUESTIONS.md), [FINAL_REPORT.md](../reports/FINAL_REPORT.md), [phase3_dp_core.py](../../legacy/phase3_dp_core.py), [phase3_dp_plots.py](../../legacy/phase3_dp_plots.py), [run_phase3_dp.py](../../legacy/run_phase3_dp.py), [test_phase3_dp.py](../../tests/test_phase3_dp.py), [phase3_dp/results/README.md](../../experiments/phase3_dp/results/README.md), [RESULTS_REPORTING.md](../../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [Lab1.pdf](../../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](../REQUIREMENT.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [PHASE2_REPORT.md](PHASE2_REPORT.md), [QUESTIONS.md](../QUESTIONS.md), [FINAL_REPORT.md](../reports/FINAL_REPORT.md), [phase3_dp_core.py](../../legacy/phase3_dp_core.py), [phase3_dp_plots.py](../../legacy/phase3_dp_plots.py), [run_phase3_dp.py](../../legacy/run_phase3_dp.py), [test_phase3_dp.py](../../tests/test_phase3_dp.py), [phase3_dp/results/README.md](../exp/phase3_dp/results/README.md), [RESULTS_REPORTING.md](../../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T10:50:00+07:00
 - **Last Updated**: 2026-12-21T10:50:00+07:00
 
@@ -46,13 +46,13 @@
 
 | Nhóm | Đường dẫn | Vai trò |
 | :--- | :--- | :--- |
-| **Input (Read-only Phase 2)** | [`experiments/phase2_model_audit/results/nb_10/`](../../experiments/phase2_model_audit/results/nb_10/metrics.json), [`nb_14/`](../../experiments/phase2_model_audit/results/nb_14/metrics.json) | `counts_a0.npz`, `counts_a1.npz`, `n_sa.npz`, `metrics.json` (hàng = $s$, cột = $s'$, `TERM = NB⁴`) |
+| **Input (Read-only Phase 2)** | [`docs/exp/phase2_model_audit/results/nb_10/`](../exp/phase2_model_audit/results/nb_10/metrics.json), [`nb_14/`](../exp/phase2_model_audit/results/nb_14/metrics.json) | `counts_a0.npz`, `counts_a1.npz`, `n_sa.npz`, `metrics.json` (hàng = $s$, cột = $s'$, `TERM = NB⁴`) |
 | **Core tái sử dụng** | [`legacy/model_audit.py`](../../legacy/model_audit.py) | `StateDiscretizer` & `CARTPOLE_AUDIT_BOUNDS` giải mã 4D `(x, ẋ, θ, θ̇)` đúng thứ tự Phase 2 (không viết lại) |
 | **Code Phase 3** | [`legacy/phase3_dp_core.py`](../../legacy/phase3_dp_core.py), [`legacy/phase3_dp_plots.py`](../../legacy/phase3_dp_plots.py), [`legacy/run_phase3_dp.py`](../../legacy/run_phase3_dp.py) | Bộ giải VI / PI-iter / PI-spsolve, subprocess đo Peak RSS, `RunLogger`, 4 biểu đồ + histogram chẩn đoán |
 | **Unit Tests** | [`tests/test_phase3_dp.py`](../../tests/test_phase3_dp.py) | Kiểm chứng tổng hàng $P = 1$, `TERM` self-loop, Toy MDP, cross-check, liên kết & artifact Phase 3 |
-| **Output `NB = 10`** | [`experiments/phase3_dp/results/nb_10/metrics.json`](../../experiments/phase3_dp/results/nb_10/metrics.json), [`plots/nb_10/`](../../experiments/phase3_dp/plots/nb_10/convergence.png) | `convergence.csv`, `metrics.json`, `eval_vs_random.csv`, `dp_solution.npz` (gitignored), 4 ảnh PNG + `visited_nsa_hist.png` |
-| **Output `NB = 14`** | [`experiments/phase3_dp/results/nb_14/metrics.json`](../../experiments/phase3_dp/results/nb_14/metrics.json), [`plots/nb_14/`](../../experiments/phase3_dp/plots/nb_14/convergence.png) | Bộ artifact & 5 ảnh PNG tương tự cho `NB = 14` |
-| **Tổng hợp & Toy** | [`toy_mdp_summary.json`](../../experiments/phase3_dp/results/toy_mdp_summary.json), [`summary.json`](../../experiments/phase3_dp/results/summary.json), [`results/README.md`](../../experiments/phase3_dp/results/README.md) | Bảng trace Step 0 Toy MDP, chỉ mục 5W1H và siêu dữ liệu môi trường chạy |
+| **Output `NB = 10`** | [`docs/exp/phase3_dp/results/nb_10/metrics.json`](../exp/phase3_dp/results/nb_10/metrics.json), [`plots/nb_10/`](../exp/phase3_dp/plots/nb_10/convergence.png) | `convergence.csv`, `metrics.json`, `eval_vs_random.csv`, `dp_solution.npz` (gitignored), 4 ảnh PNG + `visited_nsa_hist.png` |
+| **Output `NB = 14`** | [`docs/exp/phase3_dp/results/nb_14/metrics.json`](../exp/phase3_dp/results/nb_14/metrics.json), [`plots/nb_14/`](../exp/phase3_dp/plots/nb_14/convergence.png) | Bộ artifact & 5 ảnh PNG tương tự cho `NB = 14` |
+| **Tổng hợp & Toy** | [`toy_mdp_summary.json`](../exp/phase3_dp/results/toy_mdp_summary.json), [`summary.json`](../exp/phase3_dp/results/summary.json), [`results/README.md`](../exp/phase3_dp/results/README.md) | Bảng trace Step 0 Toy MDP, chỉ mục 5W1H và siêu dữ liệu môi trường chạy |
 
 ---
 
@@ -167,7 +167,7 @@ State `5595` ứng với bộ 4 bin `(5, 5, 9, 5)` — tức xe gần tâm ($x \
 > - **What**: Số vòng ngoài, tổng sweep tích lũy, thời gian chạy wall-clock (`mean ± std`, `3` runs độc lập), Peak RSS RAM (`+Δ` bộ giải, đo cả native C/SuperLU), chi phí/vòng ngoài và chi phí/sweep.
 > - **Why**: Trả lời định lượng Mục 4.4 — Q1 (phương pháp nào hội tụ nhanh hơn) và Q2 (phương pháp nào tốn tài nguyên hơn).
 > - **When**: Đo ngày `2026-12-15` trên mô hình CSR Phase 2 (`SHA-256 ba5e0a7e...`, `γ = 0.99`, `ε = 1e-6`, `ε_eval = 1e-7`), đồng bộ vào repo học phần ngày `2026-12-21T10:50:00+07:00`.
-> - **Where**: [nb_10/metrics.json](../../experiments/phase3_dp/results/nb_10/metrics.json), [nb_14/metrics.json](../../experiments/phase3_dp/results/nb_14/metrics.json), [convergence.png](../../experiments/phase3_dp/plots/nb_10/convergence.png), [resources.png](../../experiments/phase3_dp/plots/nb_10/resources.png); CPU Windows (`Python 3.13.14`, `scipy==1.18.0`, `psutil==7.2.2`).
+> - **Where**: [nb_10/metrics.json](../exp/phase3_dp/results/nb_10/metrics.json), [nb_14/metrics.json](../exp/phase3_dp/results/nb_14/metrics.json), [convergence.png](../exp/phase3_dp/plots/nb_10/convergence.png), [resources.png](../exp/phase3_dp/plots/nb_10/resources.png); CPU Windows (`Python 3.13.14`, `scipy==1.18.0`, `psutil==7.2.2`).
 > - **Who**: Huy (nhóm Lab 1) — phục vụ báo cáo Phase 3 và đánh giá học phần.
 > - **How**: Mỗi phương pháp chạy `3` lần trong `3` subprocess Python cô lập bằng [run_phase3_dp.py](../../legacy/run_phase3_dp.py), đo wall-clock qua `time.perf_counter()` và Peak RSS qua `psutil.Process().memory_info().peak_wset` (tránh điểm mù của `tracemalloc` với bộ nhớ C/SuperLU).
 
@@ -183,9 +183,9 @@ State `5595` ứng với bộ 4 bin `(5, 5, 9, 5)` — tức xe gần tâm ($x \
 
 *(Đối chiếu nhanh trên **`NB = 14`**, `S = 38,416`: `VI` mất **`4.240 ± 0.442s`**, `132.9 MB (+6.2 MB)`; `PI-iter` mất `6.310 ± 0.066s`, `140.4 MB (+13.1 MB)`; còn `PI-spsolve` vọt lên **`120.201 ± 11.126s`**, **`516.5 MB (+389.0 MB)`** — xem chi tiết ở Mục 9.)*
 
-![Q1: Tốc độ hội tụ max|ΔV| theo tổng sweep tích lũy (NB = 10)](../../experiments/phase3_dp/plots/nb_10/convergence.png)
+![Q1: Tốc độ hội tụ max|ΔV| theo tổng sweep tích lũy (NB = 10)](../exp/phase3_dp/plots/nb_10/convergence.png)
 
-![Q2: So sánh thời gian chạy và Peak RSS RAM theo phương pháp (NB = 10)](../../experiments/phase3_dp/plots/nb_10/resources.png)
+![Q2: So sánh thời gian chạy và Peak RSS RAM theo phương pháp (NB = 10)](../exp/phase3_dp/plots/nb_10/resources.png)
 
 ### Trả lời Q1: Phương pháp nào hội tụ nhanh hơn?
 - **Theo số vòng ngoài (outer iterations):** **`PI`** (`PI-iter` và `PI-spsolve`) áp đảo hoàn toàn — chỉ cần **`8` vòng** ở `NB = 10` (`11` vòng ở `NB = 14`), ít hơn `VI` hơn **`120×`** (`969` vòng ở `NB = 10`, `1,376` vòng ở `NB = 14`).
@@ -205,7 +205,7 @@ State `5595` ứng với bộ 4 bin `(5, 5, 9, 5)` — tức xe gần tâm ($x \
 > - **What**: Return `mean ± std`, `min / median / max`, tỉ lệ đạt trần `500` bước, tốc độ hội tụ, độ ổn định (`CV = std/mean`), phân loại nguyên nhân dừng (`đổ gậy` vs `trôi |x| ≥ 2.4`), và mật độ mẫu Phase 2 `n(s,a)` tại các ô ghé qua.
 > - **Why**: Kiểm chứng Mục 4.5 — chứng minh giá trị thực tế của chính sách học bằng DP trên mô hình xấp xỉ so với Random Agent.
 > - **When**: Đo trên `100` episodes thật (`seed = 42..141`) đối chiếu với `10,000` episodes Random (`seed = 42..10041`).
-> - **Where**: [nb_10/eval_vs_random.csv](../../experiments/phase3_dp/results/nb_10/eval_vs_random.csv), [nb_14/eval_vs_random.csv](../../experiments/phase3_dp/results/nb_14/eval_vs_random.csv) và các biểu đồ `eval_vs_random.png`, `heatmap_V_pi.png`, `visited_nsa_hist.png` trong `../experiments/phase3_dp/plots/`.
+> - **Where**: [nb_10/eval_vs_random.csv](../exp/phase3_dp/results/nb_10/eval_vs_random.csv), [nb_14/eval_vs_random.csv](../exp/phase3_dp/results/nb_14/eval_vs_random.csv) và các biểu đồ `eval_vs_random.png`, `heatmap_V_pi.png`, `visited_nsa_hist.png` trong `exp/phase3_dp/plots/`.
 > - **Who**: Huy (nhóm Lab 1) — phục vụ báo cáo Phase 3 và đối chiếu học phần.
 > - **How**: `evaluate_dp_policy_real` clip observation vào `CARTPOLE_AUDIT_BOUNDS`, mã hóa bằng `StateDiscretizer` và tra bảng `pi_vi[s_id]` trên `gym.make("CartPole-v1")`.
 
@@ -222,11 +222,11 @@ State `5595` ứng với bộ 4 bin `(5, 5, 9, 5)` — tức xe gần tâm ($x \
 | **3. Độ ổn định (`CV = std/mean`) & Nguyên nhân dừng** | `CV = 53.6%` (đổ gậy ngẫu nhiên sau ~22 bước) | `CV = 34.7%` · **`0` ván đổ gậy**, `83/83` ván dừng sớm do trôi `|x| ≥ 2.4` | `CV = 36.8%` · **`0` ván đổ gậy**, `82/82` ván dừng sớm do trôi `|x| ≥ 2.4` |
 | Mật độ mẫu Phase 2 trên đường đi thật `n(s,a)` | — | `mean = 25.6`, `min = 10`, `unseen = 0.00%` | `mean = 6.2`, `min = 1`, `p10 = 2`, `unseen = 0.00%` |
 
-![Mục 4.5: Boxplot độ dài episode trên CartPole-v1 thật — DP (NB = 10) vs Random](../../experiments/phase3_dp/plots/nb_10/eval_vs_random.png)
+![Mục 4.5: Boxplot độ dài episode trên CartPole-v1 thật — DP (NB = 10) vs Random](../exp/phase3_dp/plots/nb_10/eval_vs_random.png)
 
-![Lát cắt V*(s) và ranh giới hành động π*(s) trên mặt phẳng θ × θ̇ (NB = 10)](../../experiments/phase3_dp/plots/nb_10/heatmap_V_pi.png)
+![Lát cắt V*(s) và ranh giới hành động π*(s) trên mặt phẳng θ × θ̇ (NB = 10)](../exp/phase3_dp/plots/nb_10/heatmap_V_pi.png)
 
-![Chẩn đoán mật độ mẫu Phase 2 n(s,a) tại các state mà π_DP đi qua (NB = 10)](../../experiments/phase3_dp/plots/nb_10/visited_nsa_hist.png)
+![Chẩn đoán mật độ mẫu Phase 2 n(s,a) tại các state mà π_DP đi qua (NB = 10)](../exp/phase3_dp/plots/nb_10/visited_nsa_hist.png)
 
 **Câu trả lời & Phân tích lỗi (Error Analysis):**
 1. **Chính sách DP vượt trội Random Agent (~`14.8×`):** Ván tệ nhất của DP (`min = 157` ở `NB = 10`) vẫn cao hơn cả ván may mắn nhất trong `10,000` ván của Random (`max = 113`). Trên `heatmap_V_pi.png` (lát cắt `θ × θ̇` tại `x_bin = 5, v_bin = 5`), ranh giới trắng phân tách `L` / `R` tạo thành dải chéo rõ nét theo quy luật giữ thăng bằng $\theta + c\,\dot{\theta} = 0$, và hai góc chết $(\theta < 0, \dot{\theta} < 0)$ / $(\theta > 0, \dot{\theta} > 0)$ có $V^*$ thấp sẫm màu đúng vật lý.
@@ -247,15 +247,15 @@ State `5595` ứng với bộ 4 bin `(5, 5, 9, 5)` — tức xe gần tâm ($x \
 | **`10`** | `10,000` / `134,006` | **`100.00%`** / `0` | `969` / **`0.905s`** / `126.1 MB` | `8` / `4,676` / **`1.015s`** / `129.4 MB` | `8` / **`10.10s`** / `227.3 MB` | `82.91` (`0.00%`) | **`329.2 ± 114.1`**, `157`, `17%` | `25.6` (`min 10`) |
 | **`14`** | `38,416` / `297,154` | `99.86%` / `110` (`0.143%`) | `1,376` / `4.240s` (`4.7×`) / `132.9 MB` | `11` / `9,774` / `6.310s` (`6.2×`) / `140.4 MB` | `11` / **`120.20s` (`11.9×`)** / **`516.5 MB`** | **`100.00` (`21.98%`)** | `325.3 ± 119.6`, `138`, `18%` | **`6.2` (`min 1`)** |
 
-![Q1: Tốc độ hội tụ max|ΔV| theo tổng sweep tích lũy (NB = 14)](../../experiments/phase3_dp/plots/nb_14/convergence.png)
+![Q1: Tốc độ hội tụ max|ΔV| theo tổng sweep tích lũy (NB = 14)](../exp/phase3_dp/plots/nb_14/convergence.png)
 
-![Q2: So sánh thời gian chạy và Peak RSS RAM theo phương pháp (NB = 14)](../../experiments/phase3_dp/plots/nb_14/resources.png)
+![Q2: So sánh thời gian chạy và Peak RSS RAM theo phương pháp (NB = 14)](../exp/phase3_dp/plots/nb_14/resources.png)
 
-![Mục 4.5: Boxplot độ dài episode trên CartPole-v1 thật — DP (NB = 14) vs Random](../../experiments/phase3_dp/plots/nb_14/eval_vs_random.png)
+![Mục 4.5: Boxplot độ dài episode trên CartPole-v1 thật — DP (NB = 14) vs Random](../exp/phase3_dp/plots/nb_14/eval_vs_random.png)
 
-![Lát cắt V*(s) và ranh giới hành động π*(s) trên mặt phẳng θ × θ̇ (NB = 14)](../../experiments/phase3_dp/plots/nb_14/heatmap_V_pi.png)
+![Lát cắt V*(s) và ranh giới hành động π*(s) trên mặt phẳng θ × θ̇ (NB = 14)](../exp/phase3_dp/plots/nb_14/heatmap_V_pi.png)
 
-![Chẩn đoán mật độ mẫu Phase 2 n(s,a) tại các state mà π_DP đi qua (NB = 14)](../../experiments/phase3_dp/plots/nb_14/visited_nsa_hist.png)
+![Chẩn đoán mật độ mẫu Phase 2 n(s,a) tại các state mà π_DP đi qua (NB = 14)](../exp/phase3_dp/plots/nb_14/visited_nsa_hist.png)
 
 **Câu trả lời (Trade-off & Nguyên nhân `21.98%` state chạm `V ≈ 100` ở `NB = 14`):**
 - **Tại sao `NB = 14` có tới `8,444 / 38,416` state (`21.98%`) đạt $V^* \ge 99$ (đỉnh $V_{\max} \approx 100 = \frac{1}{1 - 0.99}$), nhìn thấy dải vàng bệt trên `nb_14/heatmap_V_pi.png`?** Do **aliasing kết hợp mật độ mẫu thưa** (`λ = 6.51`, `visited mean n(s,a) = 6.2`, `10%` bước thật rơi vào ô chỉ có $\le 2$ mẫu Phase 2): trong tập con các ô ở vùng giữa, không có mẫu nào quan sát được chuyển ra `TERM`, tạo thành **các vòng lặp kín (closed communicating classes)** trong $\hat{P}$. Mô hình ảo tưởng rằng đứng trong vùng đó sẽ sống mãi mãi ($V = 100$), làm **phẳng mất gradient giá trị theo $x$** và gây ra các vết răng cưa/đảo nhiễu trên ranh giới $\pi^*$ (thấy rõ ô `L` cô lập tại $\theta \approx +9.5^\circ$ trên heatmap `NB = 14`).

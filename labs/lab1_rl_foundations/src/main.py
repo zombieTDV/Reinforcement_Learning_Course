@@ -30,7 +30,7 @@ from labs.lab1_rl_foundations.src.mdp import MDP
 
 LAB_ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = LAB_ROOT / "configs" / "config_lab1_csr.yaml"
-OUTPUT_ROOT = LAB_ROOT / "experiments" / "lab1_core"
+OUTPUT_ROOT = LAB_ROOT / "docs" / "exp" / "lab1_core"
 
 
 def show(title: str, *formulas: str) -> None:

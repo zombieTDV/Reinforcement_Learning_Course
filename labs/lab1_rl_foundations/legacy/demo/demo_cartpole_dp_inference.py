@@ -1,7 +1,7 @@
 """Demo Pygame HUD inference các policy DP đã giải được trên CartPole-v1 (mặc định NB = 10 bins).
 
 Đọc trực tiếp bảng chiến lược tối ưu đã lưu tại:
-    labs/lab1_rl_foundations/experiments/phase3_dp/results/nb_10/dp_solution.npz
+    labs/lab1_rl_foundations/docs/exp/phase3_dp/results/nb_10/dp_solution.npz
 
 Hỗ trợ chạy & chuyển nhanh trực tiếp bằng phím số (1/2/3/4):
   1. vi         : Value Iteration (pi_vi, V_vi)
@@ -80,12 +80,12 @@ class LoadedPolicies:
 
 def default_solution_path(nb: int = DEFAULT_BINS) -> Path:
     """Đường dẫn mặc định tới file dp_solution.npz của Phase 3 CSR DP."""
-    return LAB_ROOT / "experiments" / "phase3_dp" / "results" / f"nb_{nb}" / "dp_solution.npz"
+    return LAB_ROOT / "docs" / "exp" / "phase3_dp" / "results" / f"nb_{nb}" / "dp_solution.npz"
 
 
 def default_nsa_path(nb: int = DEFAULT_BINS) -> Path:
     """Đường dẫn tùy chọn tới bảng số mẫu n_sa.npz của Phase 2."""
-    return LAB_ROOT / "experiments" / "phase2_model_audit" / "results" / f"nb_{nb}" / "n_sa.npz"
+    return LAB_ROOT / "docs" / "exp" / "phase2_model_audit" / "results" / f"nb_{nb}" / "n_sa.npz"
 
 
 def load_policies(

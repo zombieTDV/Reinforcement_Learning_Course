@@ -4,7 +4,7 @@
 
 - Khung trình chiếu, font và KaTeX nằm trong deck.py, template.html, fonts/, katex/.
 - Code trên slide được trích từ src/ lúc build, nên luôn khớp với code thật.
-- Dữ liệu hình lấy từ data.json (tạo bằng make_data.py) và experiments/.
+- Dữ liệu hình lấy từ data.json (tạo bằng make_data.py) và docs/exp/.
 - Nội dung từng slide nằm trong slides_content.py.
 """
 
@@ -20,8 +20,8 @@ HERE = Path(__file__).resolve().parent
 OUTPUT = HERE.parent / "LAB1_SLIDE.html"
 
 DATA = json.loads((HERE / "data.json").read_text(encoding="utf-8"))
-BENCH = json.loads((LAB / "experiments/phase3_dp/results/summary.json").read_text(encoding="utf-8"))["results"]
-with (LAB / "experiments/phase2_model_audit/results/summary.csv").open(encoding="utf-8") as _file:
+BENCH = json.loads((LAB / "docs/exp/phase3_dp/results/summary.json").read_text(encoding="utf-8"))["results"]
+with (LAB / "docs/exp/phase2_model_audit/results/summary.csv").open(encoding="utf-8") as _file:
     AUDIT = {int(row["nb"]): row for row in csv.DictReader(_file)}
 
 

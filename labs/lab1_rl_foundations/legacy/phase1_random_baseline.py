@@ -21,7 +21,7 @@ from labs.lab1_rl_foundations.legacy.config import CSR_CONFIG_PATH, load_csr_con
 from labs.lab1_rl_foundations.legacy.env_inspection import ENVIRONMENTS, inspect_environment
 from src.utils.run_logger import RunLogger, write_json, write_text
 
-DEFAULT_OUTPUT_ROOT = Path(__file__).resolve().parents[1] / "experiments" / "random_baseline"
+DEFAULT_OUTPUT_ROOT = Path(__file__).resolve().parents[1] / "docs" / "exp" / "random_baseline"
 
 
 class RandomAgent:

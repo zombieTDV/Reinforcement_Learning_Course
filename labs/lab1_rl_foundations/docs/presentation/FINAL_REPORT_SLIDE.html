@@ -927,11 +927,11 @@ env.close()</code></pre>
       <div class="qa-card" style="margin: 10px 0 12px;">
         <div class="qa-q">Video demo trực quan (HUD)</div>
         <div class="qa-a">
-          <strong>CartPole-v1 (terminated / no truncate):</strong> Demo: <a href="../../experiments/random_baseline/media/cart_poly_no_truncate.mp4"><code>../../experiments/random_baseline/media/cart_poly_no_truncate.mp4</code></a><br>
-          <strong>CartPole-v1 (truncate tại 500 bước):</strong> Demo: <a href="../../experiments/random_baseline/media/cart_poly_truncate.mp4"><code>../../experiments/random_baseline/media/cart_poly_truncate.mp4</code></a><br>
-          <strong>CartPole-v1 (HUD cấu hình 3 chế độ default / relaxed / no_truncate):</strong> Demo: <a href="../../experiments/random_baseline/media/cartpole_config_terminate.mp4"><code>../../experiments/random_baseline/media/cartpole_config_terminate.mp4</code></a><br>
-          <strong>MountainCar-v0 (truncate &amp; no truncate):</strong> Demo: <a href="../../experiments/random_baseline/media/mountain_car_truncate.mp4"><code>../../experiments/random_baseline/media/mountain_car_truncate.mp4</code></a> <em>(riêng MountainCar: <code>no truncate = truncate</code> vì dễ nhìn)</em><br>
-          <strong>MountainCar-v0 (HUD cấu hình 3 chế độ default / relaxed / no_truncate):</strong> Demo: <a href="../../experiments/random_baseline/media/mountain_car_config_terminate.mp4"><code>../../experiments/random_baseline/media/mountain_car_config_terminate.mp4</code></a>
+          <strong>CartPole-v1 (terminated / no truncate):</strong> Demo: <a href="../exp/random_baseline/media/cart_poly_no_truncate.mp4"><code>../exp/random_baseline/media/cart_poly_no_truncate.mp4</code></a><br>
+          <strong>CartPole-v1 (truncate tại 500 bước):</strong> Demo: <a href="../exp/random_baseline/media/cart_poly_truncate.mp4"><code>../exp/random_baseline/media/cart_poly_truncate.mp4</code></a><br>
+          <strong>CartPole-v1 (HUD cấu hình 3 chế độ default / relaxed / no_truncate):</strong> Demo: <a href="../exp/random_baseline/media/cartpole_config_terminate.mp4"><code>../exp/random_baseline/media/cartpole_config_terminate.mp4</code></a><br>
+          <strong>MountainCar-v0 (truncate &amp; no truncate):</strong> Demo: <a href="../exp/random_baseline/media/mountain_car_truncate.mp4"><code>../exp/random_baseline/media/mountain_car_truncate.mp4</code></a> <em>(riêng MountainCar: <code>no truncate = truncate</code> vì dễ nhìn)</em><br>
+          <strong>MountainCar-v0 (HUD cấu hình 3 chế độ default / relaxed / no_truncate):</strong> Demo: <a href="../exp/random_baseline/media/mountain_car_config_terminate.mp4"><code>../exp/random_baseline/media/mountain_car_config_terminate.mp4</code></a>
         </div>
       </div>
       <div class="qa-grid">
@@ -1095,7 +1095,7 @@ env.close()</code></pre>
             <tr><td>5 mốc kiểm thử Q1</td><td><code>10k, 50k, 100k, 250k, 500k</code></td><td>Cắt tăng dần từ tập 500k mẫu để vẽ đường độ phủ</td></tr>
             <tr><td><code>bins</code></td><td><code>4, 6, 8, 10, 14, 18</code></td><td>6 độ mịn lưới đánh giá song song</td></tr>
             <tr><td><code>bounds</code> (4 chiều)</td><td><code>x: ±2.4</code>, <code>v: ±3.0</code>, <code>θ: ±12°</code>, <code>ω: ±3.0</code></td><td>Biên cắt trước khi chia bin</td></tr>
-            <tr><td>Nơi lưu Samples &amp; MDP</td><td><code>results/cartpole_500k.npz</code> &amp; <code>nb_&lt;NB&gt;/{counts_a0,counts_a1,n_sa}.npz</code></td><td>Lưu cục bộ (~15.1 MB, <code>.gitignore</code>); metadata tracked tại <a href="../../experiments/phase2_model_audit/results/cartpole_500k.meta.json"><code>cartpole_500k.meta.json</code></a></td></tr>
+            <tr><td>Nơi lưu Samples &amp; MDP</td><td><code>results/cartpole_500k.npz</code> &amp; <code>nb_&lt;NB&gt;/{counts_a0,counts_a1,n_sa}.npz</code></td><td>Lưu cục bộ (~15.1 MB, <code>.gitignore</code>); metadata tracked tại <a href="../exp/phase2_model_audit/results/cartpole_500k.meta.json"><code>cartpole_500k.meta.json</code></a></td></tr>
           </tbody>
         </table>
       </div>
@@ -1358,13 +1358,13 @@ env.close()</code></pre>
         <div class="qa-q">Video demo Inference trực tiếp trên CartPole-v1 (NB = 10 bins · HUD tra bảng O(1))</div>
         <div class="qa-a">
           <strong>Random vs VI vs PI-iter vs PI-spsolve</strong> (<a href="../../legacy/demo/demo_cartpole_dp_inference.py" style="color:var(--primary); font-weight:600;"><code>legacy/demo/demo_cartpole_dp_inference.py</code></a>):
-          Demo: <a href="../../experiments/phase3_dp/media/inference_3_algorithms.mp4"><code>../../experiments/phase3_dp/media/inference_3_algorithms.mp4</code></a>
+          Demo: <a href="../exp/phase3_dp/media/inference_3_algorithms.mp4"><code>../exp/phase3_dp/media/inference_3_algorithms.mp4</code></a>
           <em>(cả 3 phương pháp DP cho quỹ đạo y hệt nhau, giữ gậy đứng vững và vượt xa Random Agent)</em><br>
           <strong>DP thắng chạm trần 500 bước (<code>truncated</code>)</strong>:
-          Demo: <a href="../../experiments/phase3_dp/media/win_at_500step.mp4"><code>../../experiments/phase3_dp/media/win_at_500step.mp4</code></a>
+          Demo: <a href="../exp/phase3_dp/media/win_at_500step.mp4"><code>../exp/phase3_dp/media/win_at_500step.mp4</code></a>
           <em>(chiến lược NB = 10 giữ gậy đứng trọn vẹn 500/500 bước)</em><br>
           <strong>DP vượt mốc 500 bước (<code>--no-truncate</code>, <code>seed = 110</code>)</strong>:
-          Demo: <a href="../../experiments/phase3_dp/media/over_500step_no_truncate.mp4"><code>../../experiments/phase3_dp/media/over_500step_no_truncate.mp4</code></a>
+          Demo: <a href="../exp/phase3_dp/media/over_500step_no_truncate.mp4"><code>../exp/phase3_dp/media/over_500step_no_truncate.mp4</code></a>
           <em>(bỏ giới hạn 500 bước — sống tới 2,061 bước trước khi xe trôi vượt biên |x| &gt; 2.40, gậy vẫn đứng)</em>
         </div>
       </div>

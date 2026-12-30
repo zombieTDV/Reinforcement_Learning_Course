@@ -9,7 +9,7 @@ import yaml
 LAB_ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = LAB_ROOT / "configs" / "config_lab1.yaml"
 CSR_CONFIG_PATH = LAB_ROOT / "configs" / "config_lab1_csr.yaml"
-DEFAULT_ROOT = LAB_ROOT / "experiments" / "lab1_foundations"
+DEFAULT_ROOT = LAB_ROOT / "docs" / "exp" / "lab1_foundations"
 
 DEFAULT_SEEDS: tuple[int, ...] = (42, 10_042, 20_042)
 DEFAULT_BIN_SWEEP: tuple[int, ...] = (6, 8, 10, 12, 14, 18)

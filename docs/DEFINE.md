@@ -44,7 +44,7 @@
 - **Evaluators / Audience:** Course instructor (PhD Nguyễn Thị Khánh Tiên) and lab graders.
 - **Required Deliverables:**
   - Modular, self-contained runnable Python scripts per lab (`labs/lab*/src/`).
-  - Reproducible learning curves, loss curves, and comparison plots (`labs/lab*/experiments/<exp>/plots/`).
+  - Reproducible learning curves, loss curves, and comparison plots (`labs/lab*/docs/exp/<exp>/plots/`).
   - 5W1H metrics and written answers to all lab theory/analysis questions.
   - Per-contributor AI usage logs (`docs/AI-Human-logs/<member>.md`).
 
@@ -55,7 +55,7 @@
 | Direction | Name | Format / Schema | Source / Destination | Example |
 | :--- | :--- | :--- | :--- | :--- |
 | **Input** | Gymnasium Env Observations & Lab Configs | Env state arrays (`Box` / `Discrete`), YAML configs | `gymnasium.make(...)`, `labs/lab*/configs/*.yaml` | `CartPole-v1` (4D float), `FrozenLake-v1` (int 0..15) |
-| **Output** | Trained Policies, Checkpoints, Logs, Plots, Metrics | `.pt` checkpoints, `.jsonl` episode histories, `.json` 5W1H summaries, `.png` plots | `labs/lab*/experiments/<exp>/` | Mean eval reward, win rate curves, loss plots |
+| **Output** | Trained Policies, Checkpoints, Logs, Plots, Metrics | `.pt` checkpoints, `.jsonl` episode histories, `.json` 5W1H summaries, `.png` plots | `labs/lab*/docs/exp/<exp>/` | Mean eval reward, win rate curves, loss plots |
 
 ---
 
@@ -80,7 +80,7 @@
 - **Engineering Rules:**
   - Modular, self-contained code per lab (`labs/lab*/src/`); no cross-lab imports or monolithic tangling.
   - Script-only training loops with deterministic seeding and saved configs/logs; notebooks (`notebooks/`) are strictly for analysis & plotting.
-  - Reproducible experiment isolation under `labs/<lab>/experiments/<experiment>/`.
+  - Reproducible experiment isolation under `labs/<lab>/docs/exp/<experiment>/`.
 
 ---
 

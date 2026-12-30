@@ -4,7 +4,7 @@
 - **Purpose**: Trình bày đầy đủ kết quả Mục 1–3 của đề Lab 1 (cài đặt thư viện, khảo sát hai môi trường, thực nghiệm Random Agent 200 episodes/môi trường với `seed=42`, `window=20` và trả lời toàn bộ câu hỏi phân tích).
 - **Overview Pipeline**: Cài đặt `gymnasium` / `numpy` / `matplotlib` → khảo sát metadata môi trường qua [env_inspection.py](../../legacy/env_inspection.py) → chạy Random Agent 200 episodes qua [phase1_random_baseline.py](../../legacy/phase1_random_baseline.py) → xuất JSON tổng hợp và hai biểu đồ đường học.
 - **Detailed Plan**: §1 Chuẩn bị thư viện & cấu hình thực nghiệm; §2 Khảo sát môi trường (Mục 2 & trả lời 5 câu hỏi); §3 Random Agent 200 episodes (Mục 3, khối 5W1H, biểu đồ & trả lời 4 câu hỏi); §4 Kiểm tra hoàn thành Phase 1 & lệnh tái lập.
-- **References**: [Lab1.pdf](../../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](../REQUIREMENT.md), [phase1_random_baseline.py](../../legacy/phase1_random_baseline.py), [env_inspection.py](../../legacy/env_inspection.py), [demo_cartpole_hud.py](../../legacy/demo_cartpole_hud.py), [demo_mountaincar_hud.py](../../legacy/demo_mountaincar_hud.py), [demo_cartpole_hud_config_terminate.py](../../legacy/demo/demo_cartpole_hud_config_terminate.py), [demo_mountain_car_hud_config_terminate.py](../../legacy/demo/demo_mountain_car_hud_config_terminate.py), [phase1_summary.json](../../experiments/random_baseline/results/phase1_summary.json), [RESULTS_REPORTING.md](../../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [Lab1.pdf](../../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](../REQUIREMENT.md), [phase1_random_baseline.py](../../legacy/phase1_random_baseline.py), [env_inspection.py](../../legacy/env_inspection.py), [demo_cartpole_hud.py](../../legacy/demo_cartpole_hud.py), [demo_mountaincar_hud.py](../../legacy/demo_mountaincar_hud.py), [demo_cartpole_hud_config_terminate.py](../../legacy/demo/demo_cartpole_hud_config_terminate.py), [demo_mountain_car_hud_config_terminate.py](../../legacy/demo/demo_mountain_car_hud_config_terminate.py), [phase1_summary.json](../exp/random_baseline/results/phase1_summary.json), [RESULTS_REPORTING.md](../../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-11T15:39:00+07:00
 - **Last Updated**: 2026-12-21T13:28:00+07:00
 
@@ -23,7 +23,7 @@
 
 ## 1. Mục 1 · Chuẩn bị thư viện & Cấu hình thực nghiệm
 
-Thực nghiệm Phase 1 được chạy trên CPU Windows với môi trường Python và các thư viện đã kiểm chứng trực tiếp trong [phase1_summary.json](../../experiments/random_baseline/results/phase1_summary.json):
+Thực nghiệm Phase 1 được chạy trên CPU Windows với môi trường Python và các thư viện đã kiểm chứng trực tiếp trong [phase1_summary.json](../exp/random_baseline/results/phase1_summary.json):
 
 | Thành phần | Giá trị thực đo | Vai trò |
 | :--- | :--- | :--- |
@@ -45,7 +45,7 @@ python -m labs.lab1_rl_foundations.legacy.phase1_random_baseline --env both --ep
 
 ## 2. Mục 2 · Khảo sát môi trường
 
-Metadata của hai môi trường được trích xuất trực tiếp từ Gymnasium bằng [env_inspection.py](../../legacy/env_inspection.py) và lưu trong [phase1_summary.json](../../experiments/random_baseline/results/phase1_summary.json):
+Metadata của hai môi trường được trích xuất trực tiếp từ Gymnasium bằng [env_inspection.py](../../legacy/env_inspection.py) và lưu trong [phase1_summary.json](../exp/random_baseline/results/phase1_summary.json):
 
 | Thuộc tính | `CartPole-v1` | `MountainCar-v0` |
 | :--- | :--- | :--- |
@@ -61,15 +61,15 @@ Metadata của hai môi trường được trích xuất trực tiếp từ Gymn
 
 Hai script chạy trực quan kèm HUD hiển thị trạng thái, hành động, reward theo thời gian thực (`30 FPS`): [demo_cartpole_hud.py](../../legacy/demo_cartpole_hud.py) và [demo_mountaincar_hud.py](../../legacy/demo_mountaincar_hud.py); cùng hai bản mở rộng cấu hình trực tiếp 3 chế độ (`default` / `relaxed` / `no_truncate`) và `N_EPISODES`: [demo_cartpole_hud_config_terminate.py](../../legacy/demo/demo_cartpole_hud_config_terminate.py) và [demo_mountain_car_hud_config_terminate.py](../../legacy/demo/demo_mountain_car_hud_config_terminate.py).
 
-![CartPole-v1 Live State HUD Demo](../../experiments/random_baseline/plots/cartpole_hud_demo.png)
+![CartPole-v1 Live State HUD Demo](../exp/random_baseline/plots/cartpole_hud_demo.png)
 
-![MountainCar-v0 Live State HUD Demo](../../experiments/random_baseline/plots/mountaincar_hud_demo.png)
+![MountainCar-v0 Live State HUD Demo](../exp/random_baseline/plots/mountaincar_hud_demo.png)
 
-- **CartPole-v1 (terminated / không truncate):** Demo: [`../experiments/random_baseline/media/cart_poly_no_truncate.mp4`](../../experiments/random_baseline/media/cart_poly_no_truncate.mp4)
-- **CartPole-v1 (truncate tại 500 bước):** Demo: [`../experiments/random_baseline/media/cart_poly_truncate.mp4`](../../experiments/random_baseline/media/cart_poly_truncate.mp4)
-- **CartPole-v1 (HUD cấu hình 3 chế độ `default` / `relaxed` / `no_truncate`):** Demo: [`../experiments/random_baseline/media/cartpole_config_terminate.mp4`](../../experiments/random_baseline/media/cartpole_config_terminate.mp4)
-- **MountainCar-v0 (truncate & no truncate):** Demo: [`../experiments/random_baseline/media/mountain_car_truncate.mp4`](../../experiments/random_baseline/media/mountain_car_truncate.mp4) *(riêng MountainCar: `no truncate = truncate` vì dễ nhìn)*
-- **MountainCar-v0 (HUD cấu hình 3 chế độ `default` / `relaxed` / `no_truncate`):** Demo: [`../experiments/random_baseline/media/mountain_car_config_terminate.mp4`](../../experiments/random_baseline/media/mountain_car_config_terminate.mp4)
+- **CartPole-v1 (terminated / không truncate):** Demo: [`exp/random_baseline/media/cart_poly_no_truncate.mp4`](../exp/random_baseline/media/cart_poly_no_truncate.mp4)
+- **CartPole-v1 (truncate tại 500 bước):** Demo: [`exp/random_baseline/media/cart_poly_truncate.mp4`](../exp/random_baseline/media/cart_poly_truncate.mp4)
+- **CartPole-v1 (HUD cấu hình 3 chế độ `default` / `relaxed` / `no_truncate`):** Demo: [`exp/random_baseline/media/cartpole_config_terminate.mp4`](../exp/random_baseline/media/cartpole_config_terminate.mp4)
+- **MountainCar-v0 (truncate & no truncate):** Demo: [`exp/random_baseline/media/mountain_car_truncate.mp4`](../exp/random_baseline/media/mountain_car_truncate.mp4) *(riêng MountainCar: `no truncate = truncate` vì dễ nhìn)*
+- **MountainCar-v0 (HUD cấu hình 3 chế độ `default` / `relaxed` / `no_truncate`):** Demo: [`exp/random_baseline/media/mountain_car_config_terminate.mp4`](../exp/random_baseline/media/mountain_car_config_terminate.mp4)
 
 ### Trả lời 5 câu hỏi khảo sát môi trường (Mục 2)
 
@@ -95,7 +95,7 @@ Hai script chạy trực quan kèm HUD hiển thị trạng thái, hành động
 > - **What**: Tổng reward mỗi episode (`mean_reward`, `std_reward`, `median`, `min`, `max`), đối chiếu nửa đầu (`1..100`) vs nửa sau (`101..200`), tỉ lệ đạt mục tiêu và phân rã `terminated` / `truncated`.
 > - **Why**: Thiết lập mốc chuẩn hành vi hoàn toàn ngẫu nhiên trên cả hai môi trường và kiểm chứng câu hỏi liệu Random Agent có học hoặc hội tụ theo thời gian hay không.
 > - **When**: Đo ngày `2026-12-15T23:13:05+07:00`, chạy `200` episodes mỗi môi trường với `seed = 42` (`reset_seed = 42..241`, `action_space.seed(42)`).
-> - **Where**: Số liệu chuẩn tại [phase1_summary.json](../../experiments/random_baseline/results/phase1_summary.json), chỉ mục kết quả tại [results/README.md](../../experiments/random_baseline/results/README.md), biểu đồ tại [cartpole-v1_rewards.png](../../experiments/random_baseline/plots/cartpole-v1_rewards.png) và [mountaincar-v0_rewards.png](../../experiments/random_baseline/plots/mountaincar-v0_rewards.png); chạy trên CPU Windows.
+> - **Where**: Số liệu chuẩn tại [phase1_summary.json](../exp/random_baseline/results/phase1_summary.json), chỉ mục kết quả tại [results/README.md](../exp/random_baseline/results/README.md), biểu đồ tại [cartpole-v1_rewards.png](../exp/random_baseline/plots/cartpole-v1_rewards.png) và [mountaincar-v0_rewards.png](../exp/random_baseline/plots/mountaincar-v0_rewards.png); chạy trên CPU Windows.
 > - **Who**: Nhóm Lab 1 — phục vụ báo cáo Phase 1 và đối chiếu đánh giá học phần.
 > - **How**: `RandomAgent.select_action(obs)` gọi `env.action_space.sample()` độc lập với `obs`, không cập nhật tham số hay bảng giá trị; vẽ đường reward từng episode, moving average `window = 20`, cumulative mean và đường overall mean.
 
@@ -117,9 +117,9 @@ Hai script chạy trực quan kèm HUD hiển thị trạng thái, hành động
 
 ### Biểu đồ đường học (Learning Curves)
 
-![CartPole-v1 Random Agent Learning Curve](../../experiments/random_baseline/plots/cartpole-v1_rewards.png)
+![CartPole-v1 Random Agent Learning Curve](../exp/random_baseline/plots/cartpole-v1_rewards.png)
 
-![MountainCar-v0 Random Agent Learning Curve](../../experiments/random_baseline/plots/mountaincar-v0_rewards.png)
+![MountainCar-v0 Random Agent Learning Curve](../exp/random_baseline/plots/mountaincar-v0_rewards.png)
 
 ### Trả lời 4 câu hỏi phân tích (Mục 3)
 
@@ -140,10 +140,10 @@ Hai script chạy trực quan kèm HUD hiển thị trạng thái, hành động
 
 | Tiêu chí | Trạng thái | Bằng chứng xác minh |
 | :--- | :---: | :--- |
-| Cài đặt & ghi nhận đúng phiên bản thư viện | **PASS** | `gymnasium==1.4.0`, `numpy==2.5.1`, `matplotlib==3.11.0` trong [phase1_summary.json](../../experiments/random_baseline/results/phase1_summary.json) |
+| Cài đặt & ghi nhận đúng phiên bản thư viện | **PASS** | `gymnasium==1.4.0`, `numpy==2.5.1`, `matplotlib==3.11.0` trong [phase1_summary.json](../exp/random_baseline/results/phase1_summary.json) |
 | Khảo sát đủ 2 môi trường & trả lời 5 câu hỏi Mục 2 | **PASS** | §2 phía trên, sinh tự động từ [env_inspection.py](../../legacy/env_inspection.py) |
-| Chạy Random Agent ≥ 100 episodes (thực tế `200` ep, `seed=42`) | **PASS** | [phase1_random_baseline.py](../../legacy/phase1_random_baseline.py) & [phase1_summary.json](../../experiments/random_baseline/results/phase1_summary.json) |
-| Vẽ & lưu biểu đồ learning curve cho cả 2 môi trường | **PASS** | [cartpole-v1_rewards.png](../../experiments/random_baseline/plots/cartpole-v1_rewards.png), [mountaincar-v0_rewards.png](../../experiments/random_baseline/plots/mountaincar-v0_rewards.png) |
+| Chạy Random Agent ≥ 100 episodes (thực tế `200` ep, `seed=42`) | **PASS** | [phase1_random_baseline.py](../../legacy/phase1_random_baseline.py) & [phase1_summary.json](../exp/random_baseline/results/phase1_summary.json) |
+| Vẽ & lưu biểu đồ learning curve cho cả 2 môi trường | **PASS** | [cartpole-v1_rewards.png](../exp/random_baseline/plots/cartpole-v1_rewards.png), [mountaincar-v0_rewards.png](../exp/random_baseline/plots/mountaincar-v0_rewards.png) |
 | Kiểm chứng tự động bằng unit test | **PASS** | `test_phase1_random_baseline_smoke_and_summary` & `test_phase1_and_phase2_published_artifacts_integrity` trong [test_phase2_audit.py](../../tests/test_phase2_audit.py) |
 
 **Tái lập nhanh:**

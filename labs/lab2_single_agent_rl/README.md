@@ -59,5 +59,5 @@
 - Tests: `labs/lab2_single_agent_rl/tests/`
 - Configs: `labs/lab2_single_agent_rl/configs/`
 - Notebooks (analysis/plots only): `labs/lab2_single_agent_rl/notebooks/`
-- Docs: `labs/lab2_single_agent_rl/docs/` (`phases/`, `progress/`, `experiments/`, `bugs/`)
-- Experiment outputs: `labs/lab2_single_agent_rl/experiments/<experiment>/` (`runs/`, `results/`, `plots/`, `checkpoints/`)
+- Docs: `labs/lab2_single_agent_rl/docs/` (`phases/`, `progress/`, `docs/exp/`, `bugs/`)
+- Experiment outputs: `labs/lab2_single_agent_rl/docs/exp/<experiment>/` (`runs/`, `results/`, `plots/`, `checkpoints/`)

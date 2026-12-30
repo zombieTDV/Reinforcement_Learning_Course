@@ -270,7 +270,7 @@ def test_phase1_random_baseline_smoke_and_summary(tmp_path: Path) -> None:
 
 def test_phase1_and_phase2_published_artifacts_integrity() -> None:
     # Phase 1 published artifacts
-    p1_root = LAB_ROOT / "experiments" / "random_baseline"
+    p1_root = LAB_ROOT / "docs" / "exp" / "random_baseline"
     p1_summary_path = p1_root / "results" / "phase1_summary.json"
     assert p1_summary_path.is_file()
     p1_summary = json.loads(p1_summary_path.read_text(encoding="utf-8"))
@@ -282,7 +282,7 @@ def test_phase1_and_phase2_published_artifacts_integrity() -> None:
         assert (p1_root / "plots" / plot_name).read_bytes().startswith(PNG_MAGIC)
 
     # Phase 2 published artifacts
-    p2_root = LAB_ROOT / "experiments" / "phase2_model_audit"
+    p2_root = LAB_ROOT / "docs" / "exp" / "phase2_model_audit"
     summary_csv = p2_root / "results" / "summary.csv"
     grid_csv = p2_root / "results" / "coverage_grid.csv"
     meta_json = p2_root / "results" / "cartpole_500k.meta.json"

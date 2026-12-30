@@ -4,7 +4,7 @@
 - **Purpose**: Trình bày đầy đủ Mục 4.1–4.3 của đề Lab 1: (1) mô hình hóa MDP, (2) rời rạc hóa trạng thái kèm bảng chỉ số trạng thái `0 .. NB⁴ - 1` + `TERM`, và (3) ước lượng & kiểm định mô hình Model-Based MDP từ `500,000` mẫu trên 6 độ phân giải `NB ∈ {4, 6, 8, 10, 14, 18}` (tuyệt đối KHÔNG chạy DP/VI trong Phase 2).
 - **Overview Pipeline**: Sinh `500,000` transitions liên tục (`uniform`, `seed=42`, kiểm tra toàn vẹn SHA-256) → rời rạc hóa bằng [StateDiscretizer](../../legacy/model_audit.py#L49-L130) thành lưới `NB⁴ + 1` → ước lượng ma trận thưa CSR $\hat{P}, \hat{R}$ qua [model_audit.py](../../legacy/model_audit.py) → kiểm định Coverage vs $\lambda$ (Q1) và rollout thuần trong $\hat{P}$ so với môi trường thật (Q2) qua [run_phase2_audit.py](../../legacy/run_phase2_audit.py).
 - **Detailed Plan**: §1 Mục 4.1 Mô hình hóa MDP & Mục 4.2 Rời rạc hóa + Bảng chỉ số trạng thái; §2 Cấu hình thực nghiệm & Kiểm tra dữ liệu thô; §3 Mục 4.3 Khái niệm Sample & Công thức ước lượng $(\hat{P}, \hat{R})$; §4 Artifacts & Ví dụ tra cứu CSR thực tế (`NB=10`); §5 Bảng 5W1H tổng hợp 6 mức `NB`; §6 Trả lời Q1 (Coverage vs $\lambda$) & Q2 (Độ chính xác mô hình) + Chọn lưới; §7 Hạn chế & Phạm vi; §8 Lệnh tái lập; Phụ lục A (5W1H Metrics) & Phụ lục B (Thuật ngữ).
-- **References**: [Lab1.pdf](../../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](../REQUIREMENT.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [model_audit.py](../../legacy/model_audit.py), [audit_plots.py](../../legacy/audit_plots.py), [run_phase2_audit.py](../../legacy/run_phase2_audit.py), [summary.csv](../../experiments/phase2_model_audit/results/summary.csv), [coverage_grid.csv](../../experiments/phase2_model_audit/results/coverage_grid.csv), [RESULTS_REPORTING.md](../../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md).
+- **References**: [Lab1.pdf](../../../../docs/assignments/Lab1.pdf), [REQUIREMENT.md](../REQUIREMENT.md), [PHASE1_REPORT.md](PHASE1_REPORT.md), [model_audit.py](../../legacy/model_audit.py), [audit_plots.py](../../legacy/audit_plots.py), [run_phase2_audit.py](../../legacy/run_phase2_audit.py), [summary.csv](../exp/phase2_model_audit/results/summary.csv), [coverage_grid.csv](../exp/phase2_model_audit/results/coverage_grid.csv), [RESULTS_REPORTING.md](../../../../agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-13T21:43:10+07:00
 - **Last Updated**: 2026-12-21T10:50:00+07:00
 
@@ -95,15 +95,15 @@ Toàn bộ 6 độ phân giải `NB ∈ {4, 6, 8, 10, 14, 18}` và 5 mốc ngân
 
 | Tham số / Kiểm định | Giá trị thực đo (`cartpole_500k.meta.json`) | Nguồn xác minh |
 | :--- | :--- | :--- |
-| Môi trường & chiến lược lấy mẫu | `CartPole-v1`, `sampling = uniform`, `seed = 42` | [cartpole_500k.meta.json](../../experiments/phase2_model_audit/results/cartpole_500k.meta.json) |
-| Tổng số transitions `N` | `500,000` (5 mốc prefix: `10k, 50k, 100k, 250k, 500k`) | [coverage_grid.csv](../../experiments/phase2_model_audit/results/coverage_grid.csv) |
+| Môi trường & chiến lược lấy mẫu | `CartPole-v1`, `sampling = uniform`, `seed = 42` | [cartpole_500k.meta.json](../exp/phase2_model_audit/results/cartpole_500k.meta.json) |
+| Tổng số transitions `N` | `500,000` (5 mốc prefix: `10k, 50k, 100k, 250k, 500k`) | [coverage_grid.csv](../exp/phase2_model_audit/results/coverage_grid.csv) |
 | Kiểm định reward `r == 1.0` | **100.00%** (`r_min = r_mean = r_max = 1.0`) | `validate_raw_dataset` trong [model_audit.py](../../legacy/model_audit.py#L362-L409) |
-| Kiểm định `NaN` / `Inf` | **0** giá trị bất thường | [cartpole_500k.meta.json](../../experiments/phase2_model_audit/results/cartpole_500k.meta.json) |
-| Tỉ lệ `out_of_bounds` (4 chiều) | `0.0%` trên cả `x, x_dot, theta, theta_dot` | [cartpole_500k.meta.json](../../experiments/phase2_model_audit/results/cartpole_500k.meta.json) |
-| Tỉ lệ `action == 0` | `49.95%` (cân bằng đều giữa `0` và `1`) | [cartpole_500k.meta.json](../../experiments/phase2_model_audit/results/cartpole_500k.meta.json) |
-| Tỉ lệ chuyển sang `terminated` | `38,599 / 500,000` (**`7.72%`**) | [cartpole_500k.meta.json](../../experiments/phase2_model_audit/results/cartpole_500k.meta.json) |
-| Dung lượng nén & SHA-256 | `15,128,323` bytes (`~14.4 MB`, gitignored); SHA-256: `ba5e0a7e938df3cfd22f578a713f1637d0847ba76521d5b0e89ebc09b8790fa9` | [cartpole_500k.sha256](../../experiments/phase2_model_audit/results/cartpole_500k.sha256) |
-| Baseline thật cho Q2 | `10,000` episodes Random trên `CartPole-v1` (`seed=42..10041`): **`22.26 ± 11.92`** (`SE = 0.12`, `median = 19.0`, `min = 8`, `max = 113`) | [nb_10/metrics.json](../../experiments/phase2_model_audit/results/nb_10/metrics.json) |
+| Kiểm định `NaN` / `Inf` | **0** giá trị bất thường | [cartpole_500k.meta.json](../exp/phase2_model_audit/results/cartpole_500k.meta.json) |
+| Tỉ lệ `out_of_bounds` (4 chiều) | `0.0%` trên cả `x, x_dot, theta, theta_dot` | [cartpole_500k.meta.json](../exp/phase2_model_audit/results/cartpole_500k.meta.json) |
+| Tỉ lệ `action == 0` | `49.95%` (cân bằng đều giữa `0` và `1`) | [cartpole_500k.meta.json](../exp/phase2_model_audit/results/cartpole_500k.meta.json) |
+| Tỉ lệ chuyển sang `terminated` | `38,599 / 500,000` (**`7.72%`**) | [cartpole_500k.meta.json](../exp/phase2_model_audit/results/cartpole_500k.meta.json) |
+| Dung lượng nén & SHA-256 | `15,128,323` bytes (`~14.4 MB`, gitignored); SHA-256: `ba5e0a7e938df3cfd22f578a713f1637d0847ba76521d5b0e89ebc09b8790fa9` | [cartpole_500k.sha256](../exp/phase2_model_audit/results/cartpole_500k.sha256) |
+| Baseline thật cho Q2 | `10,000` episodes Random trên `CartPole-v1` (`seed=42..10041`): **`22.26 ± 11.92`** (`SE = 0.12`, `median = 19.0`, `min = 8`, `max = 113`) | [nb_10/metrics.json](../exp/phase2_model_audit/results/nb_10/metrics.json) |
 
 ---
 
@@ -135,15 +135,15 @@ $$\hat{P}(s' \mid s, a) = \frac{\text{count}(s, a, s')}{\text{count}(s, a)}, \qq
 
 ## 4. Hiện vật sinh ra & Ví dụ tra cứu thực tế trên lưới `NB = 10`
 
-### 4.1. Danh mục hiện vật tại `experiments/phase2_model_audit/`
+### 4.1. Danh mục hiện vật tại `docs/exp/phase2_model_audit/`
 
 | Hiện vật | Theo dõi Git? | Vai trò |
 | :--- | :---: | :--- |
-| [summary.csv](../../experiments/phase2_model_audit/results/summary.csv) | Có | Bảng tổng hợp 6 mức `NB` tại `N = 500,000` (Coverage, SE, Q2 rollout, KS, Wasserstein-1) |
-| [coverage_grid.csv](../../experiments/phase2_model_audit/results/coverage_grid.csv) | Có | Lưới đầy đủ 30 điểm `(NB × N)` cho Q1 |
-| [cartpole_500k.meta.json](../../experiments/phase2_model_audit/results/cartpole_500k.meta.json) & [cartpole_500k.sha256](../../experiments/phase2_model_audit/results/cartpole_500k.sha256) | Có | Metadata, sanity check và checksum SHA-256 của tập dữ liệu thô |
-| `nb_{4,6,8,10,14,18}/metrics.json` (ví dụ [nb_10/metrics.json](../../experiments/phase2_model_audit/results/nb_10/metrics.json)) | Có | Metric chi tiết từng lưới `NB` |
-| [q1_coverage_vs_lambda.png](../../experiments/phase2_model_audit/plots/q1_coverage_vs_lambda.png) & [q2_model_vs_real_dist.png](../../experiments/phase2_model_audit/plots/q2_model_vs_real_dist.png) | Có | Hai biểu đồ phân tích Q1 và Q2 |
+| [summary.csv](../exp/phase2_model_audit/results/summary.csv) | Có | Bảng tổng hợp 6 mức `NB` tại `N = 500,000` (Coverage, SE, Q2 rollout, KS, Wasserstein-1) |
+| [coverage_grid.csv](../exp/phase2_model_audit/results/coverage_grid.csv) | Có | Lưới đầy đủ 30 điểm `(NB × N)` cho Q1 |
+| [cartpole_500k.meta.json](../exp/phase2_model_audit/results/cartpole_500k.meta.json) & [cartpole_500k.sha256](../exp/phase2_model_audit/results/cartpole_500k.sha256) | Có | Metadata, sanity check và checksum SHA-256 của tập dữ liệu thô |
+| `nb_{4,6,8,10,14,18}/metrics.json` (ví dụ [nb_10/metrics.json](../exp/phase2_model_audit/results/nb_10/metrics.json)) | Có | Metric chi tiết từng lưới `NB` |
+| [q1_coverage_vs_lambda.png](../exp/phase2_model_audit/plots/q1_coverage_vs_lambda.png) & [q2_model_vs_real_dist.png](../exp/phase2_model_audit/plots/q2_model_vs_real_dist.png) | Có | Hai biểu đồ phân tích Q1 và Q2 |
 | `cartpole_500k.npz`, `nb_*/{counts_a0,counts_a1,n_sa}.npz` | Gitignored (`.gitignore`) | Dữ liệu nhị phân tái sinh cục bộ trong ~22 giây bằng CLI |
 
 ### 4.2. Ví dụ tra cứu trực tiếp từ ma trận CSR thực tế (`NB = 10`, `N = 500,000`)
@@ -163,7 +163,7 @@ Bảng dưới đây trích trực tiếp từ `nb_10/counts_a0.npz` và `nb_10/
 from scipy import sparse
 
 C0 = sparse.load_npz(
-    "labs/lab1_rl_foundations/experiments/phase2_model_audit/results/nb_10/counts_a0.npz"
+    "labs/lab1_rl_foundations/docs/exp/phase2_model_audit/results/nb_10/counts_a0.npz"
 )
 row = C0.getrow(5595)
 total = int(row.sum())
@@ -178,7 +178,7 @@ print({int(s2): (int(c), round(c / total, 4)) for s2, c in zip(row.indices, row.
 > - **What**: Độ phủ cặp $(s, a)$ (`Coverage %`, lý thuyết Poisson $1 - e^{-\lambda}$), số mẫu tối thiểu `n_min`, sai số chuẩn xác suất chuyển (`SE_mean`, `SE_worst`), $\hat{R}$, và phân phối độ dài `10,000` episodes Random chạy thuần trong $\hat{P}$ so với `10,000` episodes thật (Mean ± Std, Wasserstein-1, KS, `unseen_stop %`).
 > - **Why**: Trả lời định lượng hai câu hỏi trọng tâm của Mục 4.2 & 4.3: (1) tăng số bins ảnh hưởng ra sao và cần bao nhiêu mẫu để ước lượng tốt (Q1), (2) mô hình $\hat{P}$ ước lượng có chính xác so với động lực học thật không (Q2).
 > - **When**: Đo ngày `2026-12-15T23:13:27+07:00`, `seed = 42` trên tập `cartpole_500k.npz` (SHA-256 `ba5e0a7e...`).
-> - **Where**: [summary.csv](../../experiments/phase2_model_audit/results/summary.csv), [coverage_grid.csv](../../experiments/phase2_model_audit/results/coverage_grid.csv), [results/README.md](../../experiments/phase2_model_audit/results/README.md), [q1_coverage_vs_lambda.png](../../experiments/phase2_model_audit/plots/q1_coverage_vs_lambda.png), [q2_model_vs_real_dist.png](../../experiments/phase2_model_audit/plots/q2_model_vs_real_dist.png); chạy trên CPU Windows.
+> - **Where**: [summary.csv](../exp/phase2_model_audit/results/summary.csv), [coverage_grid.csv](../exp/phase2_model_audit/results/coverage_grid.csv), [results/README.md](../exp/phase2_model_audit/results/README.md), [q1_coverage_vs_lambda.png](../exp/phase2_model_audit/plots/q1_coverage_vs_lambda.png), [q2_model_vs_real_dist.png](../exp/phase2_model_audit/plots/q2_model_vs_real_dist.png); chạy trên CPU Windows.
 > - **Who**: Nhóm Lab 1 — phục vụ báo cáo Phase 2 và đánh giá học phần.
 > - **How**: `build_empirical_model_audit` ước lượng CSR $\hat{P}, \hat{R}$ trên cùng 500k mẫu; `simulate_random_episodes_in_model` chạy 10k episodes thuần trong $\hat{P}$ (khởi tạo `U[-0.05, 0.05]^4`, dừng khi gặp `TERM`, `unseen` hoặc `500` bước) và so với `10,000` episodes thật (`22.26 ± 11.92`, `SE = 0.12`, `median = 19.0`).
 
@@ -206,9 +206,9 @@ print({int(s2): (int(c), round(c / total, 4)) for s2, c in zip(row.indices, row.
 
 ### 6.2. Mục 4.3 (Q1) — Cần bao nhiêu samples để ước lượng tốt?
 
-![Q1 Coverage vs Lambda](../../experiments/phase2_model_audit/plots/q1_coverage_vs_lambda.png)
+![Q1 Coverage vs Lambda](../exp/phase2_model_audit/plots/q1_coverage_vs_lambda.png)
 
-Biểu đồ [q1_coverage_vs_lambda.png](../../experiments/phase2_model_audit/plots/q1_coverage_vs_lambda.png) chiếu toàn bộ **30 điểm thực nghiệm** (`6` mức `NB` × `5` mức `N` trong [coverage_grid.csv](../../experiments/phase2_model_audit/results/coverage_grid.csv)) theo tham số vô thứ nguyên $\lambda = \frac{N}{2 N_B^4}$ (số mẫu kỳ vọng trên mỗi cặp $(s, a)$). Cả 30 điểm **hội tụ tuyệt đối lên đúng đường cong lý thuyết Poisson** $1 - e^{-\lambda}$:
+Biểu đồ [q1_coverage_vs_lambda.png](../exp/phase2_model_audit/plots/q1_coverage_vs_lambda.png) chiếu toàn bộ **30 điểm thực nghiệm** (`6` mức `NB` × `5` mức `N` trong [coverage_grid.csv](../exp/phase2_model_audit/results/coverage_grid.csv)) theo tham số vô thứ nguyên $\lambda = \frac{N}{2 N_B^4}$ (số mẫu kỳ vọng trên mỗi cặp $(s, a)$). Cả 30 điểm **hội tụ tuyệt đối lên đúng đường cong lý thuyết Poisson** $1 - e^{-\lambda}$:
 
 | Mốc mật độ mẫu $\lambda$ | Độ phủ lý thuyết $1 - e^{-\lambda}$ | Sai số chuẩn trung bình `SE_mean` $= \frac{0.5}{\sqrt{\lambda}}$ | Ngân sách $N$ cần thiết cho $N_B = 10$ ($20{,}000$ cặp) | Ý nghĩa thực tế |
 | :---: | ---: | ---: | ---: | :--- |
@@ -223,7 +223,7 @@ Biểu đồ [q1_coverage_vs_lambda.png](../../experiments/phase2_model_audit/pl
 
 ### 6.3. Mục 4.3 (Q2) — Model ước lượng có chính xác không?
 
-![Q2 Model vs Real Episode Length Distribution](../../experiments/phase2_model_audit/plots/q2_model_vs_real_dist.png)
+![Q2 Model vs Real Episode Length Distribution](../exp/phase2_model_audit/plots/q2_model_vs_real_dist.png)
 
 Để kiểm định độ chính xác của mô hình $\hat{P}$ một cách trung thực (không dùng DP/VI), ta mô phỏng `10,000` episodes Random Policy **chạy thuần bên trong ma trận $\hat{P}$** và so sánh phân phối độ dài episode với `10,000` episodes trên môi trường `CartPole-v1` thật (`22.26 ± 11.92`, `median = 19.0`):
 

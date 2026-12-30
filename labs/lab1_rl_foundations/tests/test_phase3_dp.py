@@ -102,7 +102,7 @@ def test_synthetic_phase2_to_phase3_model_invariants_and_unvisited(tmp_path: Pat
 
 def test_phase2_local_models_invariants_when_present() -> None:
     """When local Phase 2 .npz counts exist, verify NB=10 and NB=14 DP invariants and 4D reshape parity."""
-    p2_res = LAB_ROOT / "experiments" / "phase2_model_audit" / "results"
+    p2_res = LAB_ROOT / "docs" / "exp" / "phase2_model_audit" / "results"
     if not (p2_res / "nb_10" / "counts_a0.npz").is_file():
         pytest.skip("Local gitignored Phase 2 .npz files not generated in this environment.")
 
@@ -129,7 +129,7 @@ def test_phase2_local_models_invariants_when_present() -> None:
 
 
 def test_phase3_published_artifacts_and_completion_criteria() -> None:
-    p3_root = LAB_ROOT / "experiments" / "phase3_dp"
+    p3_root = LAB_ROOT / "docs" / "exp" / "phase3_dp"
     p3_res = p3_root / "results"
     p3_plots = p3_root / "plots"
 
@@ -190,7 +190,7 @@ def test_hud_demos_import_cleanly_headless() -> None:
 
 
 def test_demo_media_html_and_notebook_integrity() -> None:
-    rb_root = LAB_ROOT / "experiments" / "random_baseline"
+    rb_root = LAB_ROOT / "docs" / "exp" / "random_baseline"
     for png_name in ("cartpole_hud_demo.png", "mountaincar_hud_demo.png"):
         p = rb_root / "plots" / png_name
         assert p.is_file()
@@ -230,7 +230,7 @@ def test_demo_media_html_and_notebook_integrity() -> None:
         "over_500step_no_truncate.mp4",
     )
     for mp4_name in p3_videos:
-        p3_video = LAB_ROOT / "experiments" / "phase3_dp" / "media" / mp4_name
+        p3_video = LAB_ROOT / "docs" / "exp" / "phase3_dp" / "media" / mp4_name
         assert p3_video.is_file()
         assert p3_video.stat().st_size > 100_000
 
@@ -242,7 +242,7 @@ def test_demo_media_html_and_notebook_integrity() -> None:
         for mp4_name in expected_videos:
             assert mp4_name in html_text
         for mp4_name in p3_videos:
-            assert f"experiments/phase3_dp/media/{mp4_name}" in html_text
+            assert f"../exp/phase3_dp/media/{mp4_name}" in html_text
         assert "10,001" in html_text and "CSR" in html_text
 
     final_md = (LAB_ROOT / "docs" / "reports" / "FINAL_REPORT.md").read_text(encoding="utf-8")
@@ -252,7 +252,7 @@ def test_demo_media_html_and_notebook_integrity() -> None:
     assert "../infographic/MDP_result/img.png" in final_md
     assert "../infographic/DP_OUTPUT/img.png" in final_md
     for mp4_name in p3_videos:
-        assert f"../../experiments/phase3_dp/media/{mp4_name}" in final_md
+        assert f"../exp/phase3_dp/media/{mp4_name}" in final_md
 
     nb_path = LAB_ROOT / "notebooks" / "01_lab1_foundations_walkthrough.ipynb"
     assert nb_path.is_file()
@@ -263,7 +263,7 @@ def test_demo_media_html_and_notebook_integrity() -> None:
     assert "../docs/infographic/MDP_result/img.png" in nb_raw
     assert "../docs/infographic/DP_OUTPUT/img.png" in nb_raw
     for mp4_name in p3_videos:
-        assert f"../experiments/phase3_dp/media/{mp4_name}" in nb_raw
+        assert f"../docs/exp/phase3_dp/media/{mp4_name}" in nb_raw
     nb = json.loads(nb_raw)
     assert len(nb["cells"]) >= 8
     first_cell_text = "".join(nb["cells"][0]["source"])
@@ -306,9 +306,9 @@ def test_lab1_reports_links_and_phase3_metric_parity() -> None:
         LAB_ROOT / "docs" / "infographic" / "DP_OUTPUT" / "CONTENT.md",
         LAB_ROOT / "docs" / "infographic" / "SAMPLE_OUTPUT" / "CONTENT.md",
         LAB_ROOT / "docs" / "progress" / "LAB1_STATUS.md",
-        LAB_ROOT / "experiments" / "random_baseline" / "results" / "README.md",
-        LAB_ROOT / "experiments" / "phase2_model_audit" / "results" / "README.md",
-        LAB_ROOT / "experiments" / "phase3_dp" / "results" / "README.md",
+        LAB_ROOT / "docs" / "exp" / "random_baseline" / "results" / "README.md",
+        LAB_ROOT / "docs" / "exp" / "phase2_model_audit" / "results" / "README.md",
+        LAB_ROOT / "docs" / "exp" / "phase3_dp" / "results" / "README.md",
     ]
     link_pattern = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
     broken: list[str] = []
@@ -328,8 +328,8 @@ def test_lab1_reports_links_and_phase3_metric_parity() -> None:
 
     # Verify key measured numbers in PHASE3_REPORT.md match metrics.json
     p3_text = (LAB_ROOT / "docs" / "phases" / "PHASE3_REPORT.md").read_text(encoding="utf-8")
-    m10 = json.loads((LAB_ROOT / "experiments/phase3_dp/results/nb_10/metrics.json").read_text(encoding="utf-8"))
-    m14 = json.loads((LAB_ROOT / "experiments/phase3_dp/results/nb_14/metrics.json").read_text(encoding="utf-8"))
+    m10 = json.loads((LAB_ROOT / "docs/exp/phase3_dp/results/nb_10/metrics.json").read_text(encoding="utf-8"))
+    m14 = json.loads((LAB_ROOT / "docs/exp/phase3_dp/results/nb_14/metrics.json").read_text(encoding="utf-8"))
 
     expected_snippets = [
         f"{m10['real_eval']['dp_vi']['mean_return']:.2f}",
@@ -361,13 +361,13 @@ def test_csr_yaml_config_matches_final_report_artifacts_and_cli() -> None:
 
     cfg = load_csr_config(CSR_CONFIG_PATH)
     p1_summary = json.loads(
-        (LAB_ROOT / "experiments/random_baseline/results/phase1_summary.json").read_text(encoding="utf-8")
+        (LAB_ROOT / "docs/exp/random_baseline/results/phase1_summary.json").read_text(encoding="utf-8")
     )
     p2_meta = json.loads(
-        (LAB_ROOT / "experiments/phase2_model_audit/results/cartpole_500k.meta.json").read_text(encoding="utf-8")
+        (LAB_ROOT / "docs/exp/phase2_model_audit/results/cartpole_500k.meta.json").read_text(encoding="utf-8")
     )
     p3_m10 = json.loads(
-        (LAB_ROOT / "experiments/phase3_dp/results/nb_10/metrics.json").read_text(encoding="utf-8")
+        (LAB_ROOT / "docs/exp/phase3_dp/results/nb_10/metrics.json").read_text(encoding="utf-8")
     )
 
     # Parity with published artifacts (FINAL_REPORT_SLIDE.html)

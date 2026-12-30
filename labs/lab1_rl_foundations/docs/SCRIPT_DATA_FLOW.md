@@ -4,7 +4,7 @@
 - **Purpose**: Cung cấp ảnh chụp kiểu cửa sổ **Debugger Watch** xuyên suốt toàn bộ 7 file trong `labs/lab1_rl_foundations/src/` trên đúng 1 lần chạy cố định (`bins = 10`, `samples = 500,000`, `seed = 42`, bám theo trạng thái ví dụ `s = 5595`).
 - **Overview Pipeline**: `config_lab1_csr.yaml` → `describe_environment` / `RandomAgent` → `StateDiscretizer` → `TransitionSampler` (`Transitions`) → `EmpiricalModel` (`MDP`) → `ValueIteration` / `PolicyIteration` (`Solution`) → `PolicyAgent` / `play_episodes` → `plots` & `summary.json`.
 - **Detailed Plan**: §0 Mạch dữ liệu tổng · §1 `agents.py` (Phase 1 Random) · §2 `discretizer.py` · §3 `empirical_model.py` · §4 `mdp.py` · §5 `dynamic_programming.py` · §6 `agents.py` (Phase 3 Eval) & `plots.py` · §7 `main.py` (`Lab1Pipeline`).
-- **References**: [src/README.md](../src/README.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [main.py](../src/main.py), [discretizer.py](../src/discretizer.py), [empirical_model.py](../src/empirical_model.py), [mdp.py](../src/mdp.py), [dynamic_programming.py](../src/dynamic_programming.py), [agents.py](../src/agents.py), [plots.py](../src/plots.py), [summary.json](../experiments/lab1_core/results/summary.json), [test_core.py](../tests/test_core.py), [SCRIPT_DATA_FLOW Infographic](infographic/SCRIPT_DATA_FLOW/CONTENT.md).
+- **References**: [src/README.md](../src/README.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [main.py](../src/main.py), [discretizer.py](../src/discretizer.py), [empirical_model.py](../src/empirical_model.py), [mdp.py](../src/mdp.py), [dynamic_programming.py](../src/dynamic_programming.py), [agents.py](../src/agents.py), [plots.py](../src/plots.py), [summary.json](exp/lab1_core/results/summary.json), [test_core.py](../tests/test_core.py), [SCRIPT_DATA_FLOW Infographic](infographic/SCRIPT_DATA_FLOW/CONTENT.md).
 - **Created**: 2026-12-23T16:35:00+07:00
 - **Last Updated**: 2026-12-23T17:13:00+07:00
 
@@ -337,7 +337,7 @@ VARS (bên trong evaluate):
   }
 
   # 3) Vẽ boxplot so sánh 4 phân bố (main.py:150)
-  plots.plot_comparison(returns, "experiments/lab1_core/plots/dp_vs_random.png")
+  plots.plot_comparison(returns, "exp/lab1_core/plots/dp_vs_random.png")
 
 OUT (trả về dict gán vào summary["evaluation"] ở main.py:68):
   {
@@ -353,13 +353,13 @@ OUT (trả về dict gán vào summary["evaluation"] ở main.py:68):
 
 ```python
 plot_learning_curve(returns=(200,), title, path, window=20)
-  -> lưu experiments/lab1_core/plots/{cartpole-v1,mountaincar-v0}_random.png
+  -> lưu exp/lab1_core/plots/{cartpole-v1,mountaincar-v0}_random.png
 
 plot_convergence(solutions={"VI": Sol, "PI (lặp)": Sol, "PI (giải hệ)": Sol}, path)
-  -> vẽ trục y log của solution.deltas -> lưu experiments/lab1_core/plots/dp_convergence.png
+  -> vẽ trục y log của solution.deltas -> lưu exp/lab1_core/plots/dp_convergence.png
 
 plot_comparison(returns={"Random": (100,), "VI": (100,), "PI (lặp)": (100,), "PI (giải hệ)": (100,)}, path)
-  -> vẽ boxplot so sánh -> lưu experiments/lab1_core/plots/dp_vs_random.png
+  -> vẽ boxplot so sánh -> lưu exp/lab1_core/plots/dp_vs_random.png
 ```
 
 ---
@@ -374,5 +374,5 @@ Lab1Pipeline(config, bins=10, samples=500_000, output=OUTPUT_ROOT).run()
   2. build_mdp()          -> mdp (MDP), model_summary: {n_states: 10001, coverage: 1.0, min_N_sa: 9}
   3. solve(mdp)           -> solutions: {"VI", "PI (lặp)", "PI (giải hệ)"}, dp_summary
   4. evaluate(solutions)  -> {"Random": 25.22, "VI": 329.22, "PI (lặp)": 329.22, "PI (giải hệ)": 329.22}
-  5. Ghi JSON             -> experiments/lab1_core/results/summary.json
+  5. Ghi JSON             -> exp/lab1_core/results/summary.json
 ```

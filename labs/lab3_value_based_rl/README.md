@@ -59,5 +59,5 @@
 - Tests: `labs/lab3_value_based_rl/tests/`
 - Configs: `labs/lab3_value_based_rl/configs/`
 - Notebooks (analysis/plots only): `labs/lab3_value_based_rl/notebooks/`
-- Docs: `labs/lab3_value_based_rl/docs/` (`phases/`, `progress/`, `experiments/`, `bugs/`)
-- Experiment outputs: `labs/lab3_value_based_rl/experiments/<experiment>/` (`runs/`, `results/`, `plots/`, `checkpoints/`)
+- Docs: `labs/lab3_value_based_rl/docs/` (`phases/`, `progress/`, `docs/exp/`, `bugs/`)
+- Experiment outputs: `labs/lab3_value_based_rl/docs/exp/<experiment>/` (`runs/`, `results/`, `plots/`, `checkpoints/`)

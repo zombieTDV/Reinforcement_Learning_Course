@@ -98,7 +98,7 @@ labs/lab1_rl_foundations/
 │   ├── REQUIREMENT.md, INPUT_OUTPUT.md    # Đề bài, phân công & bản đồ Input -> Output
 │   ├── SCRIPT_DATA_FLOW.md                # Sổ soi luồng biến (Debugger Watch) cho 7 file src/
 │   └── LAB1_KNOWLEDGE.md, QUESTIONS.md, RL_QA_NOTES.md
-└── experiments/                           # Kết quả, biểu đồ & video theo từng thí nghiệm (runs/, checkpoints/, *.npz bị .gitignore)
+└── docs/exp/                           # Kết quả, biểu đồ & video theo từng thí nghiệm (runs/, checkpoints/, *.npz bị .gitignore)
     ├── lab1_core/                         # Output của src/main.py (plots/ + results/summary.json)
     ├── random_baseline/                   # Phase 1: plots/, results/, media/ (5 video HUD)
     ├── phase2_model_audit/                # Phase 2: 6 mức bins nb_{4..18}, summary.csv, 2 biểu đồ Q1/Q2
@@ -109,7 +109,7 @@ labs/lab1_rl_foundations/
 
 - **[Core code & Script Structure](src/README.md)** (đọc phần này trước: cấu trúc script, đồ thị phụ thuộc & bản đồ công thức → code), [Data-Flow Trace](docs/SCRIPT_DATA_FLOW.md), [legacy code](legacy/) (pipeline cũ, tái lập số liệu báo cáo), [tests](tests/), [walkthrough notebook (bản hoàn chỉnh chuẩn)](notebooks/01_lab1_foundations_walkthrough.ipynb), [basic concepts notebook (bản cơ bản học hiểu)](notebooks/02_lab1_basic_concepts.ipynb), [Phase 1–3 CSR config](configs/config_lab1_csr.yaml), [Phase 3 study config](configs/config_lab1.yaml) and [design](docs/phases/01_LAB1_FOUNDATIONS.md).
 - Reports & Presentation: [Requirements](docs/REQUIREMENT.md), [Minimum knowledge guide](docs/LAB1_KNOWLEDGE.md), [RL/MDP Q&A notes](docs/RL_QA_NOTES.md), [3-Phase oral Q&A bank](docs/questions/README.md), [Pipeline infographic & script](docs/infographic/DP_FLOW/CONTENT.md), [Phase 1 report](docs/phases/PHASE1_REPORT.md), [Phase 2 report](docs/phases/PHASE2_REPORT.md), [Phase 3 CSR DP report](docs/phases/PHASE3_REPORT.md), [Q&A](docs/QUESTIONS.md), [Final report (Markdown)](docs/reports/FINAL_REPORT.md), [Presentation slide deck](docs/presentation/FINAL_REPORT_SLIDE.html), [Assignment-order slide deck](docs/LAB1_SLIDE.html) ([PDF](docs/LAB1_SLIDE.pdf); edit `docs/slides/slides_content.py`, rebuild with `python -m labs.lab1_rl_foundations.docs.slides.build_slides`), [Slide script (14 slides)](docs/presentation/SLIDE_CONTENT.md), [Video master prompt](docs/presentation/VIDEO_MASTER_PROMPT.md), [Input/Output & artifact map](docs/INPUT_OUTPUT.md), [Phase 3 3-seed study answers](docs/reports/ANALYSIS_ANSWERS.md), [status](docs/progress/LAB1_STATUS.md), and [formal Phase 1–2 audit report](../../docs/shared/AUDIT_LAB1_PHASE1_PHASE2.md).
-- Result indices: [Phase 1 results & demo media index](experiments/random_baseline/results/README.md), [Phase 2 model audit results index](experiments/phase2_model_audit/results/README.md), [Phase 3 CSR DP results index](experiments/phase3_dp/results/README.md), and [Phase 3 study results index](experiments/lab1_foundations/results/README.md).
+- Result indices: [Phase 1 results & demo media index](docs/exp/random_baseline/results/README.md), [Phase 2 model audit results index](docs/exp/phase2_model_audit/results/README.md), [Phase 3 CSR DP results index](docs/exp/phase3_dp/results/README.md), and [Phase 3 study results index](docs/exp/lab1_foundations/results/README.md).
 
 ---
 
@@ -149,7 +149,7 @@ python -m labs.lab1_rl_foundations.legacy.run_study
 python -m pytest tests labs/lab1_rl_foundations/tests -m "not gpu" -v
 ```
 
-- [phase1_random_baseline.py](legacy/phase1_random_baseline.py) publishes `experiments/random_baseline/results/phase1_summary.json` and two learning curve PNGs in `experiments/random_baseline/plots/` (alongside HUD demo screenshots and 5 MP4 demo videos in `experiments/random_baseline/media/`).
-- [run_phase2_audit.py](legacy/run_phase2_audit.py) generates the gitignored `cartpole_500k.npz` + per-NB CSR `.npz` matrices and publishes tracked `summary.csv`, `coverage_grid.csv`, `.meta.json`, `.sha256`, `nb_*/metrics.json`, and 2 PNG plots under `experiments/phase2_model_audit/`.
-- [run_phase3_dp.py](legacy/run_phase3_dp.py) reads read-only Phase 2 CSR matrices (`NB ∈ {10, 14}`), benchmarks `VI`, `PI-iter`, and `PI-spsolve` in isolated subprocesses with native OS Peak RSS (`psutil`), and publishes tracked JSON/CSV/PNG artifacts (plus gitignored `dp_solution.npz`) under `experiments/phase3_dp/`.
+- [phase1_random_baseline.py](legacy/phase1_random_baseline.py) publishes `docs/exp/random_baseline/results/phase1_summary.json` and two learning curve PNGs in `docs/exp/random_baseline/plots/` (alongside HUD demo screenshots and 5 MP4 demo videos in `docs/exp/random_baseline/media/`).
+- [run_phase2_audit.py](legacy/run_phase2_audit.py) generates the gitignored `cartpole_500k.npz` + per-NB CSR `.npz` matrices and publishes tracked `summary.csv`, `coverage_grid.csv`, `.meta.json`, `.sha256`, `nb_*/metrics.json`, and 2 PNG plots under `docs/exp/phase2_model_audit/`.
+- [run_phase3_dp.py](legacy/run_phase3_dp.py) reads read-only Phase 2 CSR matrices (`NB ∈ {10, 14}`), benchmarks `VI`, `PI-iter`, and `PI-spsolve` in isolated subprocesses with native OS Peak RSS (`psutil`), and publishes tracked JSON/CSV/PNG artifacts (plus gitignored `dp_solution.npz`) under `docs/exp/phase3_dp/`.
 - [run_lab1.py](legacy/run_lab1.py) and [run_study.py](legacy/run_study.py) execute the Phase 3 3-seed DP study (`--resume` supported via portable PyTorch checkpoints).

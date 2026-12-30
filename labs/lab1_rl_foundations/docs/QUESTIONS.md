@@ -4,7 +4,7 @@
 - **Purpose**: Tổng hợp ngắn gọn, dễ hiểu 12 câu hỏi & câu trả lời cốt lõi gắn chặt với số liệu thực nghiệm Lab 1 (Mục 1–5) để hỗ trợ ôn tập và phản biện.
 - **Overview Pipeline**: Rút ra trực tiếp từ kết quả kiểm chứng Phase 1 ([PHASE1_REPORT.md](phases/PHASE1_REPORT.md)), Phase 2 ([PHASE2_REPORT.md](phases/PHASE2_REPORT.md)) và Phase 3 ([PHASE3_REPORT.md](phases/PHASE3_REPORT.md)).
 - **Detailed Plan**: Phần A (Q1–Q5: thắc mắc thực hành cốt lõi trong Lab 1); Phần B (Q6–Q12: câu hỏi phản biện giảng viên thường hỏi về kết quả Lab 1).
-- **References**: [REQUIREMENT.md](REQUIREMENT.md), [FINAL_REPORT.md](reports/FINAL_REPORT.md), [PHASE1_REPORT.md](phases/PHASE1_REPORT.md), [PHASE2_REPORT.md](phases/PHASE2_REPORT.md), [PHASE3_REPORT.md](phases/PHASE3_REPORT.md), [model_audit.py](../legacy/model_audit.py), [convergence.png](../experiments/phase3_dp/plots/nb_10/convergence.png), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [REQUIREMENT.md](REQUIREMENT.md), [FINAL_REPORT.md](reports/FINAL_REPORT.md), [PHASE1_REPORT.md](phases/PHASE1_REPORT.md), [PHASE2_REPORT.md](phases/PHASE2_REPORT.md), [PHASE3_REPORT.md](phases/PHASE3_REPORT.md), [model_audit.py](../legacy/model_audit.py), [convergence.png](exp/phase3_dp/plots/nb_10/convergence.png), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T10:50:00+07:00
 - **Last Updated**: 2026-12-21T10:50:00+07:00
 
@@ -36,7 +36,7 @@
 
 ### Q3. 3 thuật toán DP (`VI`, `PI-iter`, `PI-spsolve`) có "learning curve" không?
 - **Không có learning curve theo episode** giống Random Agent hay Q-learning/DQN, vì DP là **lập kế hoạch offline (planning)**: nó chỉ đọc bảng `(P̂, R̂)` đã thu ở Phase 2 chứ **không chơi thêm ván nào trên môi trường thật** trong lúc giải.
-- Thay vào đó, DP có **đường hội tụ (Convergence Curve)** ([`convergence.png`](../experiments/phase3_dp/plots/nb_10/convergence.png)): trục ngang là **số sweep / vòng lặp**, trục dọc là **độ thay đổi lớn nhất `max|ΔV|`** (hoặc giá trị `V_mean` tăng dần qua từng vòng).
+- Thay vào đó, DP có **đường hội tụ (Convergence Curve)** ([`convergence.png`](exp/phase3_dp/plots/nb_10/convergence.png)): trục ngang là **số sweep / vòng lặp**, trục dọc là **độ thay đổi lớn nhất `max|ΔV|`** (hoặc giá trị `V_mean` tăng dần qua từng vòng).
 
 ### Q4. Sau khi Phase 2 tạo ra `P̂` và `R̂`, 3 thuật toán DP ở Phase 3 chạy "sweep" như thế nào và dừng khi nào?
 - **1 sweep** = 1 lượt duyệt qua toàn bộ `S` ô (`10,000` ô ở 10 bins) để cập nhật lại bảng `V[s]` một lần.

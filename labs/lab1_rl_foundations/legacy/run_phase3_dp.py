@@ -3,7 +3,7 @@
 Reads read-only Phase 2 empirical MDP artifacts (NB in {10, 14}), validates the Step 0 2-state Toy MDP gate,
 benchmarks VI, PI-iter, and PI-spsolve across isolated subprocesses for wall-clock time and native OS Peak RSS,
 evaluates the DP policy on real CartPole-v1 vs Random, and writes tracked CSV/JSON/PNG artifacts plus
-gitignored compressed dp_solution.npz arrays under experiments/phase3_dp/.
+gitignored compressed dp_solution.npz arrays under docs/exp/phase3_dp/.
 
 Usage:
     python -m labs.lab1_rl_foundations.legacy.run_phase3_dp
@@ -58,8 +58,8 @@ from src.utils.run_logger import RunLogger, write_json
 
 LAB_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = LAB_ROOT.parents[1]
-DEFAULT_PHASE2_RESULTS = LAB_ROOT / "experiments" / "phase2_model_audit" / "results"
-DEFAULT_OUTPUT_ROOT = LAB_ROOT / "experiments" / "phase3_dp"
+DEFAULT_PHASE2_RESULTS = LAB_ROOT / "docs" / "exp" / "phase2_model_audit" / "results"
+DEFAULT_OUTPUT_ROOT = LAB_ROOT / "docs" / "exp" / "phase3_dp"
 WORKER_JSON_PREFIX = "WORKER_JSON:"
 
 

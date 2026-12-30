@@ -37,7 +37,7 @@ from src.utils.run_logger import RunLogger, write_json, write_text
 
 LAB_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = LAB_ROOT.parents[1]
-DEFAULT_EXPERIMENT_ROOT = LAB_ROOT / "experiments" / "phase2_model_audit"
+DEFAULT_EXPERIMENT_ROOT = LAB_ROOT / "docs" / "exp" / "phase2_model_audit"
 DEFAULT_BINS_GRID: tuple[int, ...] = (4, 6, 8, 10, 14, 18)
 DEFAULT_N_GRID: tuple[int, ...] = (10_000, 50_000, 100_000, 250_000, 500_000)
 

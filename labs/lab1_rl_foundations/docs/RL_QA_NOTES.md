@@ -4,7 +4,7 @@
 - **Purpose**: Lưu gọn 8 câu hỏi–đáp cốt lõi bằng văn giải thích tự nhiên, ngắn gọn, dễ nhớ, gắn đúng đường dẫn mã nguồn, cấu hình và biểu đồ trong repository kèm mục lưu ý dễ nhầm khi vấn đáp.
 - **Overview Pipeline**: Trích xuất các câu hỏi thực tế trong quá trình học Lab 1 → diễn đạt gọn theo ngôn ngữ con người → liên kết chéo sang mã nguồn, bảng và biểu đồ thực nghiệm → đúc kết bảng lưu ý nhanh trước buổi vấn đáp.
 - **Detailed Plan**: Q1 (`terminated` vs `truncated`); Q2 ($P(s' \mid s, a)$ — What/Why/When/Which); Q3 (Transition tất định hay ngẫu nhiên); Q4 ("Model" ở Mục 4.3); Q5 (Tại sao phải kiểm định Model trước DP); Q6 (Mục 4.4–4.5: PI gồm PE + PI, 2 cách giải PE, `vòng ngoài` vs `sweep`, log scale, đọc nhanh bảng & 5 biểu đồ 4.4–4.5); Q7 (Ngưỡng dừng `eps` trong DP & rủi ro khi quá nhỏ / Model Exploitation); Q8 (Làm sao tối ưu cả vị trí `x` và vận tốc `v` của xe); Lưu ý nhanh dễ nhầm khi vấn đáp.
-- **References**: [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [QUESTIONS.md](QUESTIONS.md), [PHASE2_REPORT.md](phases/PHASE2_REPORT.md), [PHASE3_REPORT.md](phases/PHASE3_REPORT.md), [FINAL_REPORT.md](reports/FINAL_REPORT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [model_audit.py](../legacy/model_audit.py), [run_phase2_audit.py](../legacy/run_phase2_audit.py), [phase3_dp_core.py](../legacy/phase3_dp_core.py), [demo_cartpole_dp_inference.py](../legacy/demo/demo_cartpole_dp_inference.py), [nb_10/metrics.json](../experiments/phase3_dp/results/nb_10/metrics.json), [nb_10/convergence.png](../experiments/phase3_dp/plots/nb_10/convergence.png), [nb_10/resources.png](../experiments/phase3_dp/plots/nb_10/resources.png), [nb_14/resources.png](../experiments/phase3_dp/plots/nb_14/resources.png), [nb_10/eval_vs_random.png](../experiments/phase3_dp/plots/nb_10/eval_vs_random.png), [nb_10/heatmap_V_pi.png](../experiments/phase3_dp/plots/nb_10/heatmap_V_pi.png), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
+- **References**: [LAB1_KNOWLEDGE.md](LAB1_KNOWLEDGE.md), [QUESTIONS.md](QUESTIONS.md), [PHASE2_REPORT.md](phases/PHASE2_REPORT.md), [PHASE3_REPORT.md](phases/PHASE3_REPORT.md), [FINAL_REPORT.md](reports/FINAL_REPORT.md), [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml), [model_audit.py](../legacy/model_audit.py), [run_phase2_audit.py](../legacy/run_phase2_audit.py), [phase3_dp_core.py](../legacy/phase3_dp_core.py), [demo_cartpole_dp_inference.py](../legacy/demo/demo_cartpole_dp_inference.py), [nb_10/metrics.json](exp/phase3_dp/results/nb_10/metrics.json), [nb_10/convergence.png](exp/phase3_dp/plots/nb_10/convergence.png), [nb_10/resources.png](exp/phase3_dp/plots/nb_10/resources.png), [nb_14/resources.png](exp/phase3_dp/plots/nb_14/resources.png), [nb_10/eval_vs_random.png](exp/phase3_dp/plots/nb_10/eval_vs_random.png), [nb_10/heatmap_V_pi.png](exp/phase3_dp/plots/nb_10/heatmap_V_pi.png), [MD_CONVENTION.md](../../../agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-21T14:07:00+07:00
 - **Last Updated**: 2026-12-21T17:06:35+07:00
 
@@ -54,7 +54,7 @@ Cần tách rõ **2 tầng**:
 
 1. **Game `CartPole-v1` gốc (trạng thái liên tục): `Deterministic` (Tất định).** Cùng một vector 4 số thực $(x, \dot{x}, \theta, \dot{\theta})$ và cùng một nút bấm $a$, công thức vật lý luôn ra duy nhất 1 trạng thái kế tiếp *(chỉ bước `reset()` khởi tạo vị trí ban đầu mới ngẫu nhiên)*.
 2. **MDP đã chia bin trong Lab 1 ($\hat{P}$): `Non-deterministic` (Ngẫu nhiên / Stochastic).** Vì nhiều điểm liên tục khác nhau bị gộp chung vào 1 ô bin (*aliasing*), nên cùng 1 ô `(s, a)` có thể nhảy sang nhiều ô đích khác nhau.
-   - **Bằng chứng thực tế ở `NB = 10`** ([nb_10/metrics.json](../experiments/phase3_dp/results/nb_10/metrics.json)): `20,000` cặp `(s, a)` nhưng ma trận $\hat{P}$ có tới **`134,006` phần tử khác 0** (trung bình mỗi cặp rẽ ra `~6.7` đích khác nhau; riêng state `5595`, `a = 0` rẽ sang 5 đích gồm cả `TERM`).
+   - **Bằng chứng thực tế ở `NB = 10`** ([nb_10/metrics.json](exp/phase3_dp/results/nb_10/metrics.json)): `20,000` cặp `(s, a)` nhưng ma trận $\hat{P}$ có tới **`134,006` phần tử khác 0** (trung bình mỗi cặp rẽ ra `~6.7` đích khác nhau; riêng state `5595`, `a = 0` rẽ sang 5 đích gồm cả `TERM`).
 
 ---
 
@@ -102,23 +102,23 @@ Cần tách rõ **2 tầng**:
     - `PI-spsolve` không quét lặp mà gọi bộ giải hệ tuyến tính **`8` lần** (`14 bins`: **`11` lần**).
 
 ### 3. Cách đọc nhanh 3 biểu đồ ở Mục 4.4 ([FINAL_REPORT.md §4.4](reports/FINAL_REPORT.md#44-áp-dụng-dynamic-programming-value-iteration-vs-policy-iteration))
-1. **Biểu đồ 1 — Tốc độ hội tụ ([nb_10/convergence.png](../experiments/phase3_dp/plots/nb_10/convergence.png)):**
+1. **Biểu đồ 1 — Tốc độ hội tụ ([nb_10/convergence.png](exp/phase3_dp/plots/nb_10/convergence.png)):**
    - **Trục Y dùng `log scale` (`10¹ → 10⁻⁷`, mỗi nấc chia 10 lần):** Vì sai số giảm chênh `300 triệu lần` (nếu vẽ thang thường sẽ dính bệt xuống đáy `0`), đồng thời biến tốc độ co lũy thừa `0.99^k` của VI thành **đường thẳng tắp**.
    - **Đường xanh dương (VI):** Giảm thẳng đều từ `10⁰` xuống chạm vạch đỏ đứt $\varepsilon = 10^{-6}$ sau đúng **`969` sweeps**.
    - **Đường cam hình răng cưa (`PI-iter`):** Đếm đúng **`8` chấm tròn cam** = `8` vòng ngoài đổi chiến lược; mỗi lần đổi $\pi$, nhiều ô đổi nút bấm làm `ΔV` bật lên rồi quét tụt xuống vạch tím $\varepsilon_{\text{eval}} = 10^{-7}$ → tổng **`4,676` sweeps**. Số ô đổi nút bấm giảm dần `6,699 → 3,036 → 1,468 → 499 → 103 → 18 → 2 → 0`; tới hết vòng 8 **`n_changed = 0`** (không ô nào đổi nữa = đạt $\pi^*$ tối ưu) nên dừng hẳn, không nhảy lên lần 9.
    - **Đường xanh lá thẳng đứng sát trục 0 (`PI-spsolve`):** Chỉ cần đúng **`8` lần giải hệ** nên nằm gọn ngay đầu trục hoành — ít vòng nhất nhưng mỗi vòng cực nặng.
-2. **Biểu đồ 2 — Tài nguyên ở `10 bins` ([nb_10/resources.png](../experiments/phase3_dp/plots/nb_10/resources.png)):**
+2. **Biểu đồ 2 — Tài nguyên ở `10 bins` ([nb_10/resources.png](exp/phase3_dp/plots/nb_10/resources.png)):**
    - **Thời gian:** `VI (0.905s)` và `PI-iter (1.015s)` thấp ngang nhau (~1 giây), còn `PI-spsolve (10.099s)` vọt cao gấp **`11.2×`** VI.
    - **RAM đỉnh:** `VI (126.1 MB, +0.2 MB)` và `PI-iter (129.4 MB, +3.7 MB)` gần như không tốn thêm RAM, trong khi `PI-spsolve (227.3 MB, +101.6 MB)` ngốn thêm hơn `100 MB` do phân rã ma trận thưa bị phình dày (*LU fill-in*).
-3. **Biểu đồ 3 — Tài nguyên ở `14 bins` ([nb_14/resources.png](../experiments/phase3_dp/plots/nb_14/resources.png)):**
+3. **Biểu đồ 3 — Tài nguyên ở `14 bins` ([nb_14/resources.png](exp/phase3_dp/plots/nb_14/resources.png)):**
    - Khi số ô tăng gấp `3.84×` (`10k → 38.4k`), `VI (4.240s, +6.2 MB)` và `PI-iter (6.310s, +13.1 MB)` vẫn tăng êm và siêu nhẹ; ngược lại **`PI-spsolve` vọt lên `120.201s` (chậm hơn VI `28.3×`) và ngốn tới `516.5 MB` (`+389.0 MB`)** — chứng minh trực quan vì sao giải trực tiếp nhanh chóng bế tắc khi bài toán lớn.
 
 ### 4. Cách đọc nhanh 2 biểu đồ đánh giá ở Mục 4.5 ([FINAL_REPORT.md §4.5](reports/FINAL_REPORT.md#45-đánh-giá--so-sánh-policy-dp-vs-random-agent-chơi-trên-cartpole-v1-thật-100-ván))
-4. **Biểu đồ 4 — Boxplot DP Policy vs Random Agent trên `CartPole-v1` thật ([nb_10/eval_vs_random.png](../experiments/phase3_dp/plots/nb_10/eval_vs_random.png)):**
+4. **Biểu đồ 4 — Boxplot DP Policy vs Random Agent trên `CartPole-v1` thật ([nb_10/eval_vs_random.png](exp/phase3_dp/plots/nb_10/eval_vs_random.png)):**
    - **Hộp xanh dương bên trái (`Random Agent`, 10,000 ván):** Bẹp sát đáy ở mức **`22.3 ± 11.9`** (thoi đỏ = trung bình), kể cả ván ăn may nhất (chấm ngoại lệ cao nhất) cũng chỉ **`113`**, và **`0.0%`** chạm trần `500`.
    - **Hộp xanh lá bên phải (`DP Policy`, 100 ván):** Tách biệt hoàn toàn lên phía trên — trung bình **`329.2 ± 114.1`** (**gấp `14.8×` Random**), ván tệ nhất **`157`** vẫn cao hơn ván tốt nhất của Random (`113`), và **`17.0%`** số ván chạm thẳng vạch xanh đứt trần **`500`**.
    - **Vì sao nhiều ván chưa đạt 500?** Cả **`100/100` ván đều giữ gậy không đổ (`0%` đổ gậy)**; các ván dừng sớm chỉ vì xe trôi chạm biên ngang `±2.4` do lưới `10 bins` theo trục vị trí xe $x$ còn thô.
-5. **Biểu đồ 5 — Bản đồ nhiệt `V*` & ranh giới quyết định `π*` ([nb_10/heatmap_V_pi.png](../experiments/phase3_dp/plots/nb_10/heatmap_V_pi.png)):**
+5. **Biểu đồ 5 — Bản đồ nhiệt `V*` & ranh giới quyết định `π*` ([nb_10/heatmap_V_pi.png](exp/phase3_dp/plots/nb_10/heatmap_V_pi.png)):**
    - **Ý nghĩa lát cắt:** Cố định xe ở giữa ray và gần đứng yên (`x_bin = 5, v_bin = 5`), vẽ lưới `10 × 10` theo **góc gậy $\theta$ (`-12° → +12°`, trục ngang)** và **tốc độ nghiêng $\dot{\theta}$ (`-3 → +3 rad/s`, trục dọc)**.
    - **Màu nền (`V*(s)`):** Dải **vàng sáng** chạy chéo qua tâm (`V* ≈ 70–79`) là vùng an toàn nhất (gậy gần đứng thẳng hoặc đang tự quay hồi về giữa); hai góc **tím đậm** trên-phải và dưới-trái (`V* < 10`) là vùng nguy hiểm sắp thua (gậy vừa nghiêng lớn vừa lao nhanh thêm cùng chiều).
    - **Chữ `L`/`R` & đường gãy màu trắng (`π*(s)`):** Gậy nghiêng/đổ sang phải thì DP đẩy **`R` (Phải)**, nghiêng/đổ sang trái thì đẩy **`L` (Trái)** — đường trắng phân chia `L ↔ R` rất mượt, chứng tỏ DP **tự học ra đúng quy tắc vật lý chạy đón gậy** chỉ từ `500k` mẫu *(riêng 2 ô tím đậm góc trên-phải ghi `L` là vùng "hết cứu", bấm bên nào cũng gần như thua ngay nên $Q(s,L) \approx Q(s,R)$)*.

@@ -17,28 +17,17 @@ build/
 /data/*.pt
 /data/*.json
 
-# Experiment outputs (per-experiment subfolders: experiments/<experiment>/...)
-# Track plots, results & scripts; ignore heavy weights, run state & DBs
-/experiments/*/checkpoints/*.pt
-!/experiments/*/checkpoints/.gitkeep
-/experiments/*/runs/*
-!/experiments/*/runs/.gitkeep
-# Regenerable binary arrays (feature/probability caches) — scripts rebuild them
-/experiments/*/results/**/*.npz
-# Regenerable model weights (meta-model state dicts) — scripts rebuild them
-/experiments/*/results/**/*.pt
-/experiments/**/tb_logs/
-/experiments/**/*.db
-/experiments/**/*.sqlite
-/labs/*/experiments/*/checkpoints/*.pt
-!/labs/*/experiments/*/checkpoints/.gitkeep
-/labs/*/experiments/*/runs/*
-!/labs/*/experiments/*/runs/.gitkeep
-/labs/*/experiments/*/results/**/*.npz
-/labs/*/experiments/*/results/**/*.pt
-/labs/*/experiments/**/tb_logs/
-/labs/*/experiments/**/*.db
-/labs/*/experiments/**/*.sqlite
+# Unified experiment outputs (labs/<lab>/docs/exp/<experiment>/ or docs/exp/<experiment>/)
+# Track README.md, plots/, and lightweight results/; ignore heavy weights, caches, run state & DBs
+**/docs/exp/**/*.pt
+**/docs/exp/**/*.pth
+**/docs/exp/**/*.safetensors
+**/docs/exp/**/*.npz
+**/docs/exp/**/runs/
+**/docs/exp/**/checkpoints/
+**/docs/exp/**/tb_logs/
+**/docs/exp/**/*.db
+**/docs/exp/**/*.sqlite
 
 # Virtual environment
 .venv/

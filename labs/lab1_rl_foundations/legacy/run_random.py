@@ -19,7 +19,7 @@ from labs.lab1_rl_foundations.legacy.random_agent import rollouts
 from labs.lab1_rl_foundations.legacy.reporting import plot_baseline, reward_stats
 from src.utils.run_logger import RunLogger, write_json, write_text
 
-DEFAULT_OUTPUT_ROOT = Path(__file__).resolve().parents[1] / "experiments" / "random_baseline"
+DEFAULT_OUTPUT_ROOT = Path(__file__).resolve().parents[1] / "docs" / "exp" / "random_baseline"
 
 
 def _summarize_env(rows_by_seed):

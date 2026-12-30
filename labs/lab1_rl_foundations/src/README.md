@@ -61,7 +61,7 @@ flowchart LR
 | [empirical_model.py](empirical_model.py) | `discretizer`, `mdp` | `Transitions`, `TransitionSampler.sample`, `EmpiricalModel.fit`, `.coverage` | Lấy `500k` mẫu đều → đếm tần suất ra $\hat{P}$ (CSR) & $\hat{R}$ |
 | [dynamic_programming.py](dynamic_programming.py) | `mdp` | `Solution`, `DPSolver`, `ValueIteration`, `PolicyIteration` (`evaluate`, `improve`) | Tính `V*`, `Q*`, `π*` hoàn toàn offline bằng VI, PI-iter, PI-spsolve |
 | [agents.py](agents.py) | `discretizer` | `Agent`, `RandomAgent`, `PolicyAgent`, `describe_environment`, `play_episodes` | Khảo sát env & cho agent chơi thật trên Gymnasium (`O(1)` lookup `π*`) |
-| [plots.py](plots.py) | `dynamic_programming` | `plot_learning_curve`, `plot_convergence`, `plot_comparison` | Xuất 4 biểu đồ PNG vào `experiments/lab1_core/plots/` |
+| [plots.py](plots.py) | `dynamic_programming` | `plot_learning_curve`, `plot_convergence`, `plot_comparison` | Xuất 4 biểu đồ PNG vào `docs/exp/lab1_core/plots/` |
 | [main.py](main.py) | Cả 6 module trên | `Lab1Pipeline` (`run_random_agent`, `build_mdp`, `solve`, `evaluate`), `main` | Đọc `config_lab1_csr.yaml`, chạy đủ pipeline & lưu `summary.json` |
 
 > Muốn xem giá trị & `shape` thật của từng biến khi đi qua đủ 7 file (`bins=10`, `500k` mẫu, `seed=42`, ô `5595`), đọc thêm [SCRIPT_DATA_FLOW.md](../docs/SCRIPT_DATA_FLOW.md).
@@ -102,7 +102,7 @@ Tham số lấy từ [config_lab1_csr.yaml](../configs/config_lab1_csr.yaml).
 
 ## 4. Kết quả
 
-Lần chạy mặc định (`seed = 42`), lưu tại [summary.json](../experiments/lab1_core/results/summary.json):
+Lần chạy mặc định (`seed = 42`), lưu tại [summary.json](../docs/exp/lab1_core/results/summary.json):
 
 | Đại lượng | Giá trị |
 |---|---|
@@ -115,9 +115,9 @@ Lần chạy mặc định (`seed = 42`), lưu tại [summary.json](../experimen
 
 Báo cáo ghi Random là 22.3 vì ở đó đo trên 10,000 ván; ở đây Random chơi đúng 100 ván với cùng seed như DP.
 
-![Hội tụ của DP](../experiments/lab1_core/plots/dp_convergence.png)
+![Hội tụ của DP](../docs/exp/lab1_core/plots/dp_convergence.png)
 
-![So sánh Random và DP](../experiments/lab1_core/plots/dp_vs_random.png)
+![So sánh Random và DP](../docs/exp/lab1_core/plots/dp_vs_random.png)
 
 ---
 
