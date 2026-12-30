@@ -3,7 +3,7 @@
     python -m labs.lab2_single_agent_rl.docs.slides.build_slides
 
 - Code trên slide được trích từ src/ lúc build, nên luôn khớp với code thật.
-- Số liệu lấy từ experiments/lab2_td_control/results/summary.json.
+- Số liệu lấy từ docs/exp/lab2_td_control/results/summary.json.
 - Đường học lấy từ curves.json (trung bình 5 seed, cùng cấu hình và seed với báo cáo).
 - Công thức viết bằng LaTeX qua tex(), hiển thị bằng KaTeX nhúng sẵn (thư mục katex/).
 - Nội dung từng slide nằm trong slides_content.py; khung trình chiếu nằm trong template.html.
@@ -24,7 +24,7 @@ LAB = HERE.parents[1]
 OUTPUT = HERE.parent / "FINAL_REPORT_SLIDE.html"
 
 Q_COLOR, S_COLOR, INK, INK_2, LINE = "#1f6fc9", "#f47230", "#10222c", "#475b66", "#c9d7de"
-SUMMARY = json.loads((LAB / "experiments/lab2_td_control/results/summary.json").read_text())
+SUMMARY = json.loads((LAB / "docs/exp/lab2_td_control/results/summary.json").read_text())
 CURVES = json.loads((HERE / "curves.json").read_text())
 with np.load(LAB / "demo/best_q_tables.npz") as _tables:
     Q_TABLES = {name: _tables[name] for name in _tables.files}

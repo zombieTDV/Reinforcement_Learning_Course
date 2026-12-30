@@ -40,4 +40,3 @@ Fill out one row (or duplicate the structured block below) for each significant 
 - **Prompt Purpose:** `<What the prompt specified (Context + Small Scope + Eval Criteria)>`
 - **Student Modifications:** `<Bugs fixed, unnecessary abstractions removed, edge cases added>`
 - **Validation Methods:** `<Exact test commands run and verified results>`
-

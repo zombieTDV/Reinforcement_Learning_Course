@@ -1,0 +1,94 @@
+{
+  "5W1H": {
+    "what": "Uniform random episodic return, half-split trend, and termination breakdown",
+    "why": "Establish the Lab 1 Phase 1 Random Agent baseline and verify lack of learning convergence",
+    "when": "2026-12-15T23:13:05+07:00",
+    "where": "Gymnasium classic control on CPU",
+    "who": "Lab 1 team, for course evaluation",
+    "how": "200 episodes per environment with base seed 42 (reset_seed = seed + ep_idx, action_space.seed(seed)), moving average window=20."
+  },
+  "runtime": {
+    "python": "3.13.14",
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.1",
+    "matplotlib": "3.11.0"
+  },
+  "seed": 42,
+  "episodes": 200,
+  "window": 20,
+  "environments": {
+    "CartPole-v1": {
+      "environment": "CartPole-v1",
+      "observation_space": "Box([-4.8               -inf -0.41887903        -inf], [4.8               inf 0.41887903        inf], (4,), float32)",
+      "observation_dimensions": 4,
+      "state_type": "continuous",
+      "observation_coordinates": [
+        "cart position",
+        "cart velocity",
+        "pole angle",
+        "pole angular velocity"
+      ],
+      "action_space": "Discrete(2)",
+      "action_type": "discrete",
+      "actions": [
+        "push left",
+        "push right"
+      ],
+      "reward": "+1 per step, including the failure step",
+      "terminated": "|cart position| > 2.4 or |pole angle| > 12 degrees",
+      "truncated": "TimeLimit at 500 steps"
+    },
+    "MountainCar-v0": {
+      "environment": "MountainCar-v0",
+      "observation_space": "Box([-1.2  -0.07], [0.6  0.07], (2,), float32)",
+      "observation_dimensions": 2,
+      "state_type": "continuous",
+      "observation_coordinates": [
+        "car position",
+        "car velocity"
+      ],
+      "action_space": "Discrete(3)",
+      "action_type": "discrete",
+      "actions": [
+        "accelerate left",
+        "coast",
+        "accelerate right"
+      ],
+      "reward": "-1 per step, including the step that reaches the goal",
+      "terminated": "position >= 0.5 and velocity >= 0",
+      "truncated": "TimeLimit at 200 steps"
+    }
+  },
+  "results": {
+    "CartPole-v1": {
+      "episodes": 200,
+      "mean_reward": 23.765,
+      "std_reward": 14.054172867870951,
+      "median_reward": 20.0,
+      "p10_reward": 11.0,
+      "min_reward": 9.0,
+      "max_reward": 91.0,
+      "first_half_mean": 25.22,
+      "second_half_mean": 22.31,
+      "terminated_episodes": 200,
+      "truncated_episodes": 0,
+      "goal_reached_episodes": 0,
+      "goal_reached_pct": 0.0
+    },
+    "MountainCar-v0": {
+      "episodes": 200,
+      "mean_reward": -200.0,
+      "std_reward": 0.0,
+      "median_reward": -200.0,
+      "p10_reward": -200.0,
+      "min_reward": -200.0,
+      "max_reward": -200.0,
+      "first_half_mean": -200.0,
+      "second_half_mean": -200.0,
+      "terminated_episodes": 0,
+      "truncated_episodes": 200,
+      "goal_reached_episodes": 0,
+      "goal_reached_pct": 0.0
+    }
+  }
+}

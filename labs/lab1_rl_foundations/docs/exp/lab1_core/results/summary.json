@@ -1,0 +1,61 @@
+{
+  "seed": 42,
+  "bins": 10,
+  "samples": 500000,
+  "random_agent": {
+    "CartPole-v1": {
+      "mean": 23.765,
+      "std": 14.054172867870951,
+      "episodes": 200
+    },
+    "MountainCar-v0": {
+      "mean": -200.0,
+      "std": 0.0,
+      "episodes": 200
+    }
+  },
+  "model": {
+    "n_states": 10001,
+    "coverage": 1.0,
+    "min_N_sa": 9
+  },
+  "dp": {
+    "VI": {
+      "iterations": 969,
+      "v_updates": 969,
+      "seconds": 0.17544325004564598
+    },
+    "PI (lặp)": {
+      "iterations": 8,
+      "v_updates": 4676,
+      "seconds": 0.22592579195043072
+    },
+    "PI (giải hệ)": {
+      "iterations": 8,
+      "v_updates": 8,
+      "seconds": 4.252256916020997
+    }
+  },
+  "evaluation": {
+    "Random": {
+      "mean": 25.22,
+      "std": 14.115650888287085,
+      "episodes": 100
+    },
+    "VI": {
+      "mean": 329.22,
+      "std": 114.0865092813344,
+      "episodes": 100
+    },
+    "PI (lặp)": {
+      "mean": 329.22,
+      "std": 114.0865092813344,
+      "episodes": 100
+    },
+    "PI (giải hệ)": {
+      "mean": 329.22,
+      "std": 114.0865092813344,
+      "episodes": 100
+    }
+  }
+}

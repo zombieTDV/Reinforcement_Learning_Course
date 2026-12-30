@@ -1,0 +1,55 @@
+{
+  "raw_dataset": {
+    "file": "cartpole_500k.npz",
+    "sha256": "ba5e0a7e938df3cfd22f578a713f1637d0847ba76521d5b0e89ebc09b8790fa9",
+    "sampling": "uniform",
+    "seed": 42,
+    "terminated_rate_pct": 7.7198
+  },
+  "discretization": {
+    "nb": 18,
+    "n_states": 104976,
+    "terminal_state": 104976,
+    "total_states": 104977
+  },
+  "q1_coverage": {
+    "n_samples": 500000,
+    "lam": 2.381496723060509,
+    "nnz": 379826,
+    "visited_sa": 190528,
+    "coverage_pct": 90.74836153025453,
+    "coverage_theory_pct": 90.75878414600072,
+    "coverage_ge10_pct": 0.020480871818320378,
+    "n_min": 0,
+    "n_median": 2.0,
+    "se_mean": 0.324,
+    "se_worst": null,
+    "r_hat_min": 1.0,
+    "r_hat_mean": 1.0,
+    "r_hat_max": 1.0
+  },
+  "q2_random_rollout_comparison": {
+    "real_n": 10000.0,
+    "real_mean": 22.2557,
+    "real_std": 11.923863363440558,
+    "real_se": 0.11923863363440558,
+    "real_median": 19.0,
+    "real_min": 8.0,
+    "real_max": 113.0,
+    "model_n": 10000.0,
+    "model_mean": 9.0188,
+    "model_std": 6.7747506640466115,
+    "model_se": 0.06774750664046611,
+    "model_median": 8.0,
+    "model_min": 1.0,
+    "model_max": 59.0,
+    "mean_diff": -13.2369,
+    "ks_stat": 0.6099000000000001,
+    "ks_pvalue": 0.0,
+    "wasserstein_dist": 13.2369,
+    "term_stops": 1820,
+    "unseen_stops": 8180,
+    "unseen_stop_pct": 81.8,
+    "max_step_stops": 0
+  }
+}

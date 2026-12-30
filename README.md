@@ -6,7 +6,7 @@
 - **Team Members (7):** Vuong, Manh, Uyen, Tuan, Huy, Thanh, Nhat
 - **References**: `docs/DEFINE.md`, `docs/DESIGN.md`, `docs/assignments/`, `docs/AI-Human-logs/`, `agents/rules/`.
 - **Created**: 2026-12-09T16:30:00+07:00
-- **Last Updated**: 2026-12-10T18:30:00+07:00
+- **Last Updated**: 2026-12-13T19:35:00+07:00
 
 ---
 
@@ -35,7 +35,7 @@ flowchart LR
     GOV["agents/ (Constitutional Rules & Templates)"]
     SPECS["docs/ (DEFINE.md, DESIGN.md, assignments/, AI-Human-logs/)"]
     UTILS["src/utils/ (Shared Seed, RunLogger, Helpers)"]
-    LABS["labs/lab{1..4}_*/ (Isolated src/, tests/, configs/, experiments/)"]
+    LABS["labs/lab{1..4}_*/ (Isolated src/, tests/, configs/, docs/exp/)"]
 
     GOV --> LABS
     SPECS --> LABS
@@ -58,10 +58,10 @@ Reinforcement_Learning_Course/
 │   ├── references/                # Tool guides, API recipes, & Git/CI SOPs
 │   └── shared/                    # Agent setup SOP & handoff template
 ├── labs/                          # Multi-Track self-contained lab units
-│   ├── lab1_rl_foundations/       # src/, tests/, configs/, notebooks/, docs/, experiments/<exp>/
-│   ├── lab2_single_agent_rl/      # src/, tests/, configs/, notebooks/, docs/, experiments/<exp>/
-│   ├── lab3_value_based_rl/       # src/, tests/, configs/, notebooks/, docs/, experiments/<exp>/
-│   └── lab4_dqn/                  # src/, tests/, configs/, notebooks/, docs/, experiments/<exp>/
+│   ├── lab1_rl_foundations/       # src/, tests/, configs/, notebooks/, docs/, docs/exp/<exp>/
+│   ├── lab2_single_agent_rl/      # src/, tests/, configs/, notebooks/, docs/, docs/exp/<exp>/
+│   ├── lab3_value_based_rl/       # src/, tests/, configs/, notebooks/, docs/, docs/exp/<exp>/
+│   └── lab4_dqn/                  # src/, tests/, configs/, notebooks/, docs/, docs/exp/<exp>/
 ├── src/                           # Shared repository utilities (src/utils/)
 ├── requirements/                  # Dependency specs (base.txt includes gymnasium & torch)
 ├── pyproject.toml                 # Editable packaging discovering src* and labs*
@@ -108,10 +108,10 @@ python -c "import src, labs; print('Multi-track imports verified!')"
 ## 6. Example Input / Output
 
 ```bash
-# Example (once Lab 1 runner is implemented):
-python -m labs.lab1_rl_foundations.src.run_random --env CartPole-v1 --episodes 100 --seed 42
+python -m labs.lab1_rl_foundations.legacy.run_random --env CartPole-v1 --episodes 100 --seed 42
+python -m labs.lab1_rl_foundations.legacy.run_study
 ```
-- **Output Artifacts:** Run logs & JSONL history in `labs/lab1_rl_foundations/experiments/<exp>/runs/`, 5W1H summary JSON in `results/`, and reward curve PNG in `plots/`.
+- **Output Artifacts:** Run logs & JSONL history in `labs/lab1_rl_foundations/docs/exp/<exp>/runs/`, 5W1H summary JSON in `results/`, and reward curve PNG in `plots/`.
 
 ---
 
@@ -121,10 +121,10 @@ Populate as each lab milestone completes per [agents/rules/RESULTS_REPORTING.md]
 
 | Lab Track | Environment | Algorithm / Baseline | Key Metric | Artifact Path |
 | :--- | :--- | :--- | :---: | :--- |
-| Lab 1 | `CartPole-v1` / `MountainCar-v0` | Random vs. VI / PI | `TBD` | `labs/lab1_rl_foundations/experiments/` |
-| Lab 2 | `FrozenLake-v1` (`is_slippery=True`) | Q-Learning vs. SARSA | `TBD` | `labs/lab2_single_agent_rl/experiments/` |
-| Lab 3 | `CartPole-v1` | TD(0) / n-step / Q-Net | `TBD` | `labs/lab3_value_based_rl/experiments/` |
-| Lab 4 | `CartPole-v1` / `LunarLander-v3` | DQN + Ablations | `TBD` | `labs/lab4_dqn/experiments/` |
+| Lab 1 | `CartPole-v1` / `MountainCar-v0` | Random vs. VI / PI | [CartPole return, convergence, and model fit](labs/lab1_rl_foundations/docs/reports/ANALYSIS_ANSWERS.md) | [Study results](labs/lab1_rl_foundations/docs/exp/lab1_foundations/results/README.md) |
+| Lab 2 | `FrozenLake-v1` (`is_slippery=True`) | Q-Learning vs. SARSA | `TBD` | `labs/lab2_single_agent_rl/docs/exp/` |
+| Lab 3 | `CartPole-v1` | TD(0) / n-step / Q-Net | `TBD` | `labs/lab3_value_based_rl/docs/exp/` |
+| Lab 4 | `CartPole-v1` / `LunarLander-v3` | DQN + Ablations | `TBD` | `labs/lab4_dqn/docs/exp/` |
 
 ---
 

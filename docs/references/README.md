@@ -7,7 +7,7 @@
 | **Owner** | AI Agent & Repository Maintainers |
 | **Scope** | Global Reference Knowledge |
 | **Created** | 2026-09-06T21:05:00+07:00 |
-| **Last Updated** | 2026-09-06T21:05:00+07:00 |
+| **Last Updated** | 2026-12-21T11:40:00+07:00 |
 | **Reference** | [docs/README.md](../README.md), [agents/templates/REFERENCE_TEMPLATE.md](../../agents/templates/REFERENCE_TEMPLATE.md) |
 
 ---
@@ -26,3 +26,4 @@ To add a new reference, copy [agents/templates/REFERENCE_TEMPLATE.md](../../agen
 | :--- | :--- | :--- |
 | [GIT_AND_RELEASE_BEST_PRACTICES.md](GIT_AND_RELEASE_BEST_PRACTICES.md) | Git, CI, and Releases | Rules for conventional commits, human push approval gates, and artifact releases. |
 | [OPTUNA_DB_GUIDE.md](OPTUNA_DB_GUIDE.md) | Optuna HPO Persistence | Inspecting, filtering, and reporting on SQLite-persisted Optuna studies. |
+| [RL_KNOWLEDGE.md](RL_KNOWLEDGE.md) | Reinforcement Learning Overview | Standalone domain overview covering RL terminology, RL vs. DL differences, DP, project lifecycle, training/inference pipelines, and practical pitfalls. |

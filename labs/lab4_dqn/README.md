@@ -62,5 +62,5 @@
 - Tests: `labs/lab4_dqn/tests/`
 - Configs: `labs/lab4_dqn/configs/`
 - Notebooks (analysis/plots only): `labs/lab4_dqn/notebooks/`
-- Docs: `labs/lab4_dqn/docs/` (`phases/`, `progress/`, `experiments/`, `bugs/`)
-- Experiment outputs: `labs/lab4_dqn/experiments/<experiment>/` (`runs/`, `results/`, `plots/`, `checkpoints/`)
+- Docs: `labs/lab4_dqn/docs/` (`phases/`, `progress/`, `docs/exp/`, `bugs/`)
+- Experiment outputs: `labs/lab4_dqn/docs/exp/<experiment>/` (`runs/`, `results/`, `plots/`, `checkpoints/`)

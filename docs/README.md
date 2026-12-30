@@ -7,7 +7,7 @@
 | **Owner** | Research Team & AI Agent |
 | **Scope** | Global Research & Engineering Documentation |
 | **Created** | 2026-07-25T00:00:00+07:00 |
-| **Last Updated** | 2026-12-10T18:30:00+07:00 |
+| **Last Updated** | 2026-12-21T11:40:00+07:00 |
 | **Reference** | [agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md](../agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md), [agents/rules/MD_CONVENTION.md](../agents/rules/MD_CONVENTION.md) |
 
 ---
@@ -33,12 +33,13 @@ docs/
 └── references/                        # Tool guides, API recipes, & Git/CI SOPs
     ├── GIT_AND_RELEASE_BEST_PRACTICES.md # Git commits, human approval gate, & releases
     ├── ML_PIPELINE_REFERENCE_v4.md    # End-to-end ML engineering & statistical rigor guide
-    └── OPTUNA_DB_GUIDE.md             # Optuna SQLite persistence & analysis guide
+    ├── OPTUNA_DB_GUIDE.md             # Optuna SQLite persistence & analysis guide
+    └── RL_KNOWLEDGE.md                # Standalone overview of Reinforcement Learning concepts & pipelines
 ```
 
 ### Modular Track Documentation (For Multi-Lab / Multi-Feature Projects)
 
-- All lab-specific phase specs, status trackers, experiment writeups, and bug reports are **colocated** inside each lab track under `labs/<lab>/docs/` (`phases/`, `progress/`, `experiments/`, `bugs/`).
+- All lab-specific phase specs, status trackers, experiment writeups, and bug reports are **colocated** inside each lab track under `labs/<lab>/docs/` (`phases/`, `progress/`, `docs/exp/`, `bugs/`).
 - Universal SOPs, course-wide specs (`DEFINE.md`, `DESIGN.md`), assignments, references, and per-member AI logs remain in the global `/docs` root.
 - All unit-scoped documents MUST be indexed in [docs/DESIGN.md](DESIGN.md) so they remain discoverable from the repository root.
 

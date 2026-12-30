@@ -1,1 +1,1 @@
-﻿"""lab1_rl_foundations source modules."""
+"""Lab 1: mỗi file là một bước công thức, xem README.md."""

@@ -2,9 +2,9 @@
 
 - **Motivation/Background**: [Đề Lab 2](../../../docs/assignments/Lab2.pdf) yêu cầu cài Q-learning (Bài 1), SARSA (Bài 2), so sánh hai thuật toán và trả lời 5 câu hỏi ở phần C.
 - **Purpose**: Gom kết quả thí nghiệm và câu trả lời vào một file, xếp đúng thứ tự của đề, mọi con số đều trỏ về dữ liệu gốc.
-- **Overview Pipeline**: Chạy [run_lab2.py](../src/run_lab2.py) với 5 seed (EXP 1–5) → lấy số liệu từ [summary.json](../experiments/lab2_td_control/results/summary.json) và hình trong [plots/](../experiments/lab2_td_control/plots/) → viết phân tích.
+- **Overview Pipeline**: Chạy [run_lab2.py](../src/run_lab2.py) với 5 seed (EXP 1–5) → lấy số liệu từ [summary.json](../exp/lab2_td_control/results/summary.json) và hình trong [plots/](../exp/lab2_td_control/plots/) → viết phân tích.
 - **Detailed Plan**: Mục 0 Cách đọc kết quả; Mục 1 Bài 1 (Q-learning); Mục 2 Bài 2 (SARSA, so sánh, epsilon decay, an toàn); Mục 3 Trả lời câu hỏi phần C; Mục 4 Hạn chế.
-- **References**: [Đề Lab 2](../../../docs/assignments/Lab2.pdf), [README Lab 2](../README.md), [q_learning.py](../src/q_learning.py), [sarsa.py](../src/sarsa.py), [summary.json](../experiments/lab2_td_control/results/summary.json), Gymnasium `FrozenLake-v1` / `CliffWalking-v0`, Sutton & Barto (2018) §6.4–6.5.
+- **References**: [Đề Lab 2](../../../docs/assignments/Lab2.pdf), [README Lab 2](../README.md), [q_learning.py](../src/q_learning.py), [sarsa.py](../src/sarsa.py), [summary.json](../exp/lab2_td_control/results/summary.json), Gymnasium `FrozenLake-v1` / `CliffWalking-v0`, Sutton & Barto (2018) §6.4–6.5.
 - **Created**: 2026-12-20T20:50:00+07:00
 - **Last Updated**: 2026-12-29T11:45:00+07:00
 
@@ -18,7 +18,7 @@
 > - **What**: Q-learning và SARSA dạng bảng trên `FrozenLake-v1` (4x4 và 8x8, `is_slippery` False/True) và `CliffWalking-v0`.
 > - **Why**: Kiểm tra agent có học được đường đi tối ưu, Q-table có hội tụ, và khác biệt giữa off-policy và on-policy.
 > - **When**: Chạy ngày 2026-12-20, thư mục chạy `runs/20261220_202827_lab2_seeds5`, seeds 0–4. Riêng EXP 5 (8x8) chạy lại ngày 2026-12-29, thư mục `runs/20261229_113211_lab2_seeds5_8x8`.
-> - **Where**: CPU (macOS, Python 3.9, gymnasium 1.1.1, numpy 2.0.2). Hình ở [experiments/lab2_td_control/plots/](../experiments/lab2_td_control/plots/), số liệu ở [summary.json](../experiments/lab2_td_control/results/summary.json).
+> - **Where**: CPU (macOS, Python 3.9, gymnasium 1.1.1, numpy 2.0.2). Hình ở [docs/exp/lab2_td_control/plots/](../exp/lab2_td_control/plots/), số liệu ở [summary.json](../exp/lab2_td_control/results/summary.json).
 > - **Who**: Nhóm Lab 2, cho giảng viên và các thành viên trong nhóm.
 > - **How**: Siêu tham số FrozenLake 4x4: `episodes=20000, α=0.1, γ=0.99, ε: 1.0 → 0.01, decay=0.9995/episode`. Mỗi con số là trung bình ± độ lệch chuẩn qua 5 seed.
 
@@ -36,9 +36,9 @@
 
 ## Mục 1 · Bài 1: Q-learning với FrozenLake
 
-Code: [q_learning.py](../src/q_learning.py). Hình: [exp1_q_learning.png](../experiments/lab2_td_control/plots/exp1_q_learning.png).
+Code: [q_learning.py](../src/q_learning.py). Hình: [exp1_q_learning.png](../exp/lab2_td_control/plots/exp1_q_learning.png).
 
-![EXP 1](../experiments/lab2_td_control/plots/exp1_q_learning.png)
+![EXP 1](../exp/lab2_td_control/plots/exp1_q_learning.png)
 
 Đối chiếu với 3 yêu cầu "Kết quả cần đạt được" của đề:
 
@@ -60,7 +60,7 @@ Code: [sarsa.py](../src/sarsa.py). Cấu trúc giống hệt [q_learning.py](../
 
 ### 2.1 Learning curve của Q-learning và SARSA trên cùng biểu đồ, với `is_slippery` False và True
 
-![EXP 2](../experiments/lab2_td_control/plots/exp2_qlearning_vs_sarsa.png)
+![EXP 2](../exp/lab2_td_control/plots/exp2_qlearning_vs_sarsa.png)
 
 | FrozenLake 4x4 | Thuật toán | greedy win | train win (1k) | falls/run | len | \|V−V\*\| |
 |---|---|---|---|---|---|---|
@@ -72,7 +72,7 @@ Code: [sarsa.py](../src/sarsa.py). Cấu trúc giống hệt [q_learning.py](../
 Nhận xét:
 
 1. **Trơn trượt làm bài toán khó hơn rất nhiều.** Win rate giảm từ 1.0 xuống ~0.75, đường đi dài gấp ~7 lần (6 → 45 bước), và số lần rơi hố khi train tăng ~3.3 lần. Ngay cả chính sách tối ưu cũng chỉ thắng được khoảng 75% số lần, vì không có cách nào tránh hoàn toàn việc bị trượt.
-2. **Trên FrozenLake 4x4, hai thuật toán gần như hòa.** Learning curve chồng lên nhau, và chính sách cuối cùng giống hệt nhau ([exp2_policies_slippery.png](../experiments/lab2_td_control/plots/exp2_policies_slippery.png)). Có hai lý do:
+2. **Trên FrozenLake 4x4, hai thuật toán gần như hòa.** Learning curve chồng lên nhau, và chính sách cuối cùng giống hệt nhau ([exp2_policies_slippery.png](../exp/lab2_td_control/plots/exp2_policies_slippery.png)). Có hai lý do:
    - Rơi hố **không bị phạt** (reward = 0, chỉ là mất cơ hội nhận +1), nên SARSA không có động lực mạnh để né xa hố.
    - ε giảm tới 0.01. Khi ε → 0, a' của SARSA gần như luôn là `argmax`, nên SARSA tiến về Q-learning.
 3. **Q-learning hội tụ về V\* nhanh hơn** (cột 4: chỉ ~2500 episode, so với ~15000 của SARSA). Lý do: target `max Q(s',·)` lan truyền giá trị tốt về ngay lập tức, còn target của SARSA phải đợi chính sách ε-greedy tự đi qua những hành động tốt.
@@ -80,7 +80,7 @@ Nhận xét:
 
 ### 2.2 Thay đổi epsilon decay và phân tích
 
-![EXP 3](../experiments/lab2_td_control/plots/exp3_epsilon_decay.png)
+![EXP 3](../exp/lab2_td_control/plots/exp3_epsilon_decay.png)
 
 FrozenLake 4x4, `is_slippery=True`, 20 000 episode, ε bắt đầu từ 1.0, `ε ← max(0.01, ε × decay)` sau mỗi episode.
 
@@ -107,7 +107,7 @@ Phân tích:
 
 FrozenLake không phạt việc rơi hố, nên khác biệt khó thấy (Mục 2.1). Để thấy rõ, mình chạy thêm **CliffWalking**. Đây là môi trường kinh điển mà hình minh họa trong đề đang dùng (trục y là "Sum of rewards", từ −100 đến 0): mỗi bước bị −1, rơi xuống vực bị −100 và bị đưa về START. ε giữ cố định = 0.1, α = 0.5, 500 episode, 5 seed.
 
-![EXP 4](../experiments/lab2_td_control/plots/exp4_cliffwalking_safety.png)
+![EXP 4](../exp/lab2_td_control/plots/exp4_cliffwalking_safety.png)
 
 | CliffWalking | Đường đi greedy | Reward TB 100 ep cuối khi train | Số lần rơi vực / seed |
 |---|---|---|---|
@@ -216,7 +216,7 @@ Ba lỗi đầu đều có unit test riêng trong [test_td_agents.py](../tests/t
 
 ## Mục 4 · Mở rộng và hạn chế
 
-- **FrozenLake 8x8** (EXP 5, [exp5_frozenlake_8x8.png](../experiments/lab2_td_control/plots/exp5_frozenlake_8x8.png), 100 000 episode, giới hạn 200 bước, 5 seed): Q-learning đạt **0.891 ± 0.002**, SARSA đạt **0.886 ± 0.008**. So với bản chạy đầu tiên, chỉ đổi hai siêu tham số:
+- **FrozenLake 8x8** (EXP 5, [exp5_frozenlake_8x8.png](../exp/lab2_td_control/plots/exp5_frozenlake_8x8.png), 100 000 episode, giới hạn 200 bước, 5 seed): Q-learning đạt **0.891 ± 0.002**, SARSA đạt **0.886 ± 0.008**. So với bản chạy đầu tiên, chỉ đổi hai siêu tham số:
 
   | Cấu hình 8x8 | Q-learning | SARSA | Thắng tối đa của chính sách tối ưu theo γ |
   |---|---|---|---|

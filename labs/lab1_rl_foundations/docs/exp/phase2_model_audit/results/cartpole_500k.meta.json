@@ -1,0 +1,47 @@
+{
+  "env_id": "CartPole-v1",
+  "sampling": "uniform",
+  "seed": 42,
+  "bounds": [
+    [
+      -2.4,
+      2.4
+    ],
+    [
+      -3.0,
+      3.0
+    ],
+    [
+      -0.20943951023931956,
+      0.20943951023931956
+    ],
+    [
+      -3.0,
+      3.0
+    ]
+  ],
+  "n_samples": 500000,
+  "terminated_count": 38599,
+  "terminated_rate_pct": 7.7198,
+  "action0_rate_pct": 49.9482,
+  "out_of_bounds_pct": {
+    "x": 0.0,
+    "x_dot": 0.0,
+    "theta": 0.0,
+    "theta_dot": 0.0
+  },
+  "dtypes": {
+    "s": "float32",
+    "a": "uint8",
+    "r": "float32",
+    "s2": "float32",
+    "terminated": "bool"
+  },
+  "gymnasium_version": "1.4.0",
+  "numpy_version": "2.5.1",
+  "scipy_version": "1.18.0",
+  "git_commit": "50b3061dce9c5b0c411b2f7117c35736a70ba40b",
+  "file_name": "cartpole_500k.npz",
+  "file_size_bytes": 15128323,
+  "sha256": "ba5e0a7e938df3cfd22f578a713f1637d0847ba76521d5b0e89ebc09b8790fa9"
+}

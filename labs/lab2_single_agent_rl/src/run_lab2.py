@@ -13,7 +13,7 @@ Các thí nghiệm:
     EXP 5 (tùy chọn): Q-learning và SARSA trên FrozenLake 8x8 trơn trượt.
 
 Kết quả được lưu vào:
-    labs/lab2_single_agent_rl/experiments/lab2_td_control/runs/<thời gian>_<tên>/
+    labs/lab2_single_agent_rl/docs/exp/lab2_td_control/runs/<thời gian>_<tên>/
         plots/        các hình .png
         results/      summary.json (số liệu) + q_tables.npz (Q-table đã học)
 """
@@ -58,7 +58,7 @@ from labs.lab2_single_agent_rl.src.sarsa import train_sarsa
 from labs.lab2_single_agent_rl.src.value_iteration import optimal_state_values, value_error
 
 LAB_DIR = Path(__file__).resolve().parents[1]
-OUTPUT_ROOT = LAB_DIR / "experiments" / "lab2_td_control" / "runs"
+OUTPUT_ROOT = LAB_DIR / "docs" / "exp" / "lab2_td_control" / "runs"
 
 ALGORITHMS = {"Q-learning": train_q_learning, "SARSA": train_sarsa}
 

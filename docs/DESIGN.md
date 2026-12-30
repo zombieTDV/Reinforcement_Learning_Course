@@ -7,7 +7,7 @@
 | **Owner** | RL Team (Vuong, Manh, Uyen, Tuan, Huy, Thanh, Nhat) |
 | **Scope** | Global Course Repository (Archetype B: Multi-Track) |
 | **Created** | 2026-12-09T16:30:00+07:00 |
-| **Last Updated** | 2026-12-10T18:30:00+07:00 |
+| **Last Updated** | 2026-12-10T23:32:00+07:00 |
 | **Reference** | [docs/DEFINE.md](DEFINE.md), [docs/README.md](README.md), [agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md](../agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md) |
 
 ---
@@ -33,7 +33,7 @@ flowchart TB
     ROOT -->|"shared logging, seeding, rules"| L4
 ```
 
-- **Isolation Rule:** Each lab (`labs/lab*`) owns its own `src/`, `tests/`, `configs/`, `notebooks/`, `docs/`, and `experiments/<experiment>/`. Lab tracks never import internal modules from other lab tracks directly; any truly shared utility (seeding, plotting style, episode logger) lives in root `src/utils/`.
+- **Isolation Rule:** Each lab (`labs/lab*`) owns its own `src/`, `tests/`, `configs/`, `notebooks/`, and `docs/` (including `docs/exp/<experiment>/`). Lab tracks never import internal modules from other lab tracks directly; any truly shared utility (seeding, plotting style, episode logger) lives in root `src/utils/`.
 
 ---
 
@@ -60,17 +60,12 @@ flowchart TB
   ├── tests/                     # Unit & smoke tests for this lab
   ├── configs/                   # YAML hyperparameter configs
   ├── notebooks/                 # Analysis & report plotting notebooks ONLY
-  ├── docs/                      # Lab-scoped phase specs, trackers, experiments, & bugs
+  ├── docs/                      # Lab-scoped phase specs, trackers, unified exp/, & bugs
   │   ├── phases/
   │   ├── progress/
-  │   ├── experiments/
+  │   ├── exp/                   # Unified: <exp>/{README.md, plots/, results/} (runs/ gitignored)
+  │   │   └── <experiment>/      # e.g. example/ (checkpoints/ & runs/ stay local/gitignored)
   │   └── bugs/
-  └── experiments/
-      └── <experiment>/          # Isolated per-experiment artifacts (see example/)
-          ├── checkpoints/
-          ├── plots/
-          ├── results/README.md
-          └── runs/
   ```
 
 ---
@@ -80,7 +75,7 @@ flowchart TB
 1. **Config & Env Initialization:** Lab CLI loads YAML/CLI hyperparameters, calls `set_seed(seed)`, and constructs the Gymnasium environment.
 2. **Interaction Loop (MVP Script):** Agent selects actions (`random`, $\epsilon$-greedy, greedy) and collects transitions $(s, a, r, s', \text{done})$ inside a CLI runner script under `labs/<lab>/src/`.
 3. **Learning / Update Step:** Tabular updates ($V$, $Q$, VI/PI) or PyTorch mini-batch TD loss + Target Net sync execute cleanly per step/episode.
-4. **Automatic Persistence:** Episode histories (`.jsonl`), configs (`.json`), checkpoints (`.pt`), 5W1H summaries, and figures (`.png`) persist automatically to `labs/<lab>/experiments/<experiment>/`.
+4. **Automatic Persistence:** Episode histories (`.jsonl`), configs (`.json`), checkpoints (`.pt`), 5W1H summaries, and figures (`.png`) persist automatically to `labs/<lab>/docs/exp/<experiment>/` (`runs/` and `checkpoints/` gitignored).
 
 ---
 
@@ -92,7 +87,7 @@ Target clean, self-contained interfaces per lab:
 | :--- | :--- | :--- |
 | **Agent Interface** | `select_action(state, explore: bool = True) -> int`, `update(...) -> dict` | Decouples algorithm logic from the Gymnasium rollout loop |
 | **Buffer Interface** | `ReplayBuffer.push(s, a, r, s_next, done)`, `.sample(batch_size)` | Reusable between Lab 3 (§3.3) and Lab 4 (§4.3) without circular deps |
-| **CLI Runner** | `python -m labs.<lab>.src.<script> --seed 42 --episodes 500` | Every run creates `experiments/<exp>/runs/<ts>_<run>/` |
+| **CLI Runner** | `python -m labs.<lab>.src.<script> --seed 42 --episodes 500` | Every run creates `docs/exp/<exp>/runs/<ts>_<run>/` (gitignored) |
 | **Lab Test Suite** | `pytest labs/<lab>/tests -v` | Runs fast (<10s) synthetic/1-episode smoke tests on CPU |
 
 ---
@@ -103,7 +98,7 @@ Track detailed specs in `labs/<lab>/docs/phases/` and live progress in `labs/<la
 
 | Milestone | Lab Track | MVP Deliverable | Full / Ablation Deliverable | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| Milestone 1 | [Lab 1](../../labs/lab1_rl_foundations/README.md) | Env inspection + Random Agent (`>=100` eps) + 10-bin CartPole VI/PI | Bin resolution trade-off, sample budget, VI vs. PI benchmarks + all answers | Ready to Start |
+| Milestone 1 | [Lab 1](../labs/lab1_rl_foundations/README.md) | Env inspection + Random Agent (`>=100` eps) + 10-bin CartPole VI/PI | Bin resolution trade-off, sample budget, VI vs. PI benchmarks + all answers | [Completed](../labs/lab1_rl_foundations/docs/progress/LAB1_STATUS.md) |
 | Milestone 2 | [Lab 2](../../labs/lab2_single_agent_rl/README.md) | `FrozenLake-v1` Q-Learning & SARSA scripts + combined curve | `is_slippery=True` safety test + $\epsilon$-decay sweeps + all 5 answers | Ready to Start |
 | Milestone 3 | [Lab 3](../../labs/lab3_value_based_rl/README.md) | `TD(0)` vs. MC + `n-step` (`n=1,3,5`) + basic MLP `Q_\theta` | Hyperparameter plots + all §3.1/3.2/3.3 analysis answers | Ready to Start |
 | Milestone 4 | [Lab 4](../../labs/lab4_dqn/README.md) | PyTorch DQN (`Replay` + `Target Net`) solving `CartPole-v1` | Replay/Target ablations, `lr`/`decay`/`batch` sweeps, `LunarLander-v3` | Ready to Start |

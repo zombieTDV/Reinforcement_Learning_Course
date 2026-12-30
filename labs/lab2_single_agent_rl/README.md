@@ -59,8 +59,8 @@
 - Tests: `labs/lab2_single_agent_rl/tests/`
 - Configs: `labs/lab2_single_agent_rl/configs/`
 - Notebooks (analysis/plots only): `labs/lab2_single_agent_rl/notebooks/`
-- Docs: `labs/lab2_single_agent_rl/docs/` (`phases/`, `progress/`, `experiments/`, `bugs/`)
-- Experiment outputs: `labs/lab2_single_agent_rl/experiments/<experiment>/` (`runs/`, `results/`, `plots/`, `checkpoints/`)
+- Docs: `labs/lab2_single_agent_rl/docs/` (`phases/`, `progress/`, `exp/`, `bugs/`)
+- Experiment outputs: `labs/lab2_single_agent_rl/docs/exp/<experiment>/` (`README.md`, `plots/`, `results/`; `runs/` and `checkpoints/` gitignored)
 
 ---
 
@@ -85,7 +85,7 @@ python -m labs.lab2_single_agent_rl.src.run_lab2 --only-8x8
 python -m pytest labs/lab2_single_agent_rl/tests -q
 ```
 
-Each run writes a new timestamped folder `experiments/lab2_td_control/runs/<YYYYMMDD_HHMMSS>_<name>/` containing `plots/*.png`, `results/summary.json`, and `results/q_tables.npz`.
+Each run writes a new timestamped folder `docs/exp/lab2_td_control/runs/<YYYYMMDD_HHMMSS>_<name>/` (gitignored) containing `plots/*.png`, `results/summary.json`, and `results/q_tables.npz`.
 
 | Experiment | Assignment item | Plot |
 |---|---|---|
